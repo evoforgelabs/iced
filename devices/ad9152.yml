@@ -2,7 +2,7 @@
 # Analog Devices Dual 16-Bit 2.25 GSPS TxDAC+
 # Datasheet: Rev. B
 
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 device:
   metadata:

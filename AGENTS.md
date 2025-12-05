@@ -59,8 +59,8 @@ iced/
 
 ## Version Management
 
-- Current version: v1.0.0
-- All files use `iced_version: "1.0.0"`
+- Current version: v0.1.0
+- All files use `iced_version: "0.1.0"`
 - Update spec/CHANGELOG.md for breaking changes
 - Maintain backward compatibility when possible
 

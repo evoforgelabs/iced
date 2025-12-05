@@ -1,6 +1,6 @@
 # ICED Specification
 
-**Version:** v1.0.0  
+**Version:** v0.1.0  
 **Status:** Current implementation  
 **Last Updated:** 2025-12
 
@@ -58,7 +58,7 @@ ICED uses a three-layer architecture:
 ### Root Structure
 
 ```yaml
-iced_version: "1.0.0" # Required: ICED version
+iced_version: "0.1.0" # Required: ICED version
 
 imports: # Optional: Import protocol/template files
   - "ice:std/protocols/i2c"
@@ -96,7 +96,7 @@ features: [...] # Optional: Feature descriptions
 Version of the ICED specification this file conforms to.
 
 ```yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 ```
 
 **Format**: Semantic versioning (major.minor.patch)  
@@ -173,7 +173,7 @@ device:
 
   template_instantiation: # Optional: Template usage
     base_template: "ti_tac5xxx_audio_codec"
-    template_version: "1.0.0"
+    template_version: "0.1.0"
     parameters: # Template parameter values
       part_number: "TAC5212"
       adc_channels: 2
@@ -806,7 +806,7 @@ Templates are defined in separate ICED files with a `template:` section instead 
 
 ```yaml
 # ti_tac5xxx_template_v1.0.yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 namespace: "io.evoware.iced.templates.ti"
 
 imports:
@@ -815,7 +815,7 @@ imports:
 template:
   template_id: "ti_tac5xxx_audio_codec"
   template_name: "TI TAC5xxx Audio Codec Family Template"
-  template_version: "1.0.0"
+  template_version: "0.1.0"
   vendor: "Texas Instruments"
   family: "TAC5xxx"
 
@@ -857,7 +857,7 @@ Device ICED files instantiate templates by providing parameter values:
 
 ```yaml
 # tac5212_iced_v1.0.yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 imports:
   - "../templates/ti_tac5xxx_template_v1.0.yaml"
@@ -865,7 +865,7 @@ imports:
 device:
   template_instantiation:
     base_template: "ti_tac5xxx_audio_codec"
-    template_version: "1.0.0"
+    template_version: "0.1.0"
 
     parameters:
       part_number: "TAC5212"
@@ -1076,7 +1076,7 @@ iced/v1/
 ### Example 1: Simple I2C Device (No Template)
 
 ```yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 imports:
   - "../protocols/iced_protocols_v1.0.yaml"
@@ -1137,7 +1137,7 @@ register_map:
 Complete example demonstrating all SystemRDL-inspired properties:
 
 ```yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 imports:
   - "../protocols/iced_protocols_v1.0.yaml"

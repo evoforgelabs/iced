@@ -7,12 +7,12 @@ All notable changes to ICED will be documented in this file.
 ## [1.0.0] - 2025-12
 
 ### Current Implementation
-- YAML-based device descriptors with `iced_version: "1.0.0"`
+- YAML-based device descriptors with `iced_version: "0.1.0"`
 - Parsed by `loadiced` crate in evoforge
 - Device files: tac5212, tac5112, mcf8329a, ad9152
 
 ### Structure
-- `iced_version`: Version field (required, "1.0.0")
+- `iced_version`: Version field (required, "0.1.0")
 - `device.metadata`: Part number, vendor, family, datasheet
 - `device.classification`: Category, sub-category, application domain
 - `interfaces`: Communication interfaces (I2C, SPI, etc.)

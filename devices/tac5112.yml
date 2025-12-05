@@ -2,7 +2,7 @@
 # Texas Instruments High-Performance Stereo Audio ADC
 # Datasheet: SLASF24 (January 2025)
 
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 device:
   metadata:

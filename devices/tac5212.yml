@@ -2,7 +2,7 @@
 # Texas Instruments Ultra-High-Performance Stereo Audio Codec
 # Datasheet: SLASF23A (January 2025)
 
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 device:
   metadata:

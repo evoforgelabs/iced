@@ -2,7 +2,7 @@
 # Texas Instruments Sensorless FOC Three-phase BLDC Gate Driver
 # Datasheet: SLLSFQ7 (November 2023)
 
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 device:
   metadata:

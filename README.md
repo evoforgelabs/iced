@@ -4,7 +4,7 @@ IC Evaluation Configuration & Description - YAML-based format for IC register ma
 
 ## Status
 
-**v1.0.0** - Current implementation used by evoforge ecosystem.
+**v0.1.0** - Current implementation used by evoforge ecosystem.
 
 ## Features
 
@@ -17,7 +17,7 @@ IC Evaluation Configuration & Description - YAML-based format for IC register ma
 ## Quick Start
 
 ```yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 device:
   metadata:
@@ -66,7 +66,7 @@ jsonschema -i device.yaml schema/ice_v0.1.0.json
 
 ## Documentation
 
-- [Specification](spec/SPECIFICATION.md) - Current v1.0.0 format
+- [Specification](spec/SPECIFICATION.md) - Current v0.1.0 format
 - [Changelog](spec/CHANGELOG.md)
 - [Protocol Library](std/README.md)
 

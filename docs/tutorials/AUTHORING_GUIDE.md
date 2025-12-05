@@ -1,6 +1,6 @@
 # ICED Authoring Guide
 
-**Version**: v1.0.0  
+**Version**: v0.1.0  
 **For**: ICED device file authors and contributors
 
 ## Quick Start
@@ -8,7 +8,7 @@
 ### 1. File Structure
 
 ```yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 imports:
   - "ice:std/protocols/i2c"
@@ -66,14 +66,14 @@ touch new_device.ice
 ### Step 3: Add Metadata
 
 ```yaml
-iced_version: "1.0.0"
+iced_version: "0.1.0"
 
 imports:
   - "ice:std/protocols/i2c"
 
 meta:
   name: "new_device"
-  version: "1.0.0"
+  version: "0.1.0"
   manufacturer: "Company Name"
   description: "Brief device description"
   datasheet: "https://link-to-datasheet.pdf"

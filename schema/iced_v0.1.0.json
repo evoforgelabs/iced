@@ -1,0 +1,397 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://evoware.io/schemas/iced/v0.1",
+  "title": "ICED - IC Evaluation Configuration & Description",
+  "description": "Domain-Specific Language for IC evaluation and configuration",
+  "version": "0.1.0",
+  "type": "object",
+  "required": [
+    "iced_version",
+    "device"
+  ],
+  "properties": {
+    "iced_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "ICED specification version (e.g., 0.1.0)"
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": [
+        "metadata",
+        "classification"
+      ],
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/metadata"
+        },
+        "classification": {
+          "$ref": "#/definitions/classification"
+        },
+        "template_instantiation": {
+          "$ref": "#/definitions/template_instantiation"
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/interface"
+      }
+    },
+    "pins": {
+      "$ref": "#/definitions/pins"
+    },
+    "register_map": {
+      "$ref": "#/definitions/register_map"
+    },
+    "functional_blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/functional_block"
+      }
+    },
+    "power_management": {
+      "$ref": "#/definitions/power_management"
+    },
+    "sequences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/sequence"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/constraint"
+      }
+    }
+  },
+  "definitions": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "part_number",
+        "vendor"
+      ],
+      "properties": {
+        "part_number": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "datasheet_reference": {
+          "type": "object"
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "sub_category": {
+          "type": "string"
+        },
+        "application_domain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "template_instantiation": {
+      "type": "object",
+      "properties": {
+        "base_template": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "required": [
+        "interface_id",
+        "interface_type"
+      ],
+      "properties": {
+        "interface_id": {
+          "type": "string"
+        },
+        "interface_type": {
+          "type": "string"
+        },
+        "protocol_reference": {
+          "type": "string"
+        }
+      }
+    },
+    "pins": {
+      "type": "object",
+      "properties": {
+        "total_count": {
+          "type": "integer"
+        },
+        "package_type": {
+          "type": "string"
+        },
+        "pin_groups": {
+          "type": "array"
+        }
+      }
+    },
+    "register_map": {
+      "type": "object",
+      "properties": {
+        "addressing": {
+          "type": "object",
+          "properties": {
+            "address_width_bits": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "data_width_bits": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "page_based": {
+              "type": "boolean"
+            },
+            "pages_total": {
+              "type": "integer"
+            },
+            "default_page": {
+              "type": "integer"
+            },
+            "access_method": {
+              "type": "string",
+              "enum": ["I2C", "SPI", "I2C_SPI", "I2C_PAGED", "I2C_DIRECT", "SPI_DIRECT", "CUSTOM"]
+            },
+            "byte_order": {
+              "type": "string",
+              "enum": ["little_endian", "big_endian", "LITTLE_ENDIAN", "BIG_ENDIAN"]
+            },
+            "bit_order": {
+              "type": "string",
+              "enum": ["lsb0", "msb0"]
+            }
+          }
+        },
+        "page_select_register": {
+          "$ref": "#/definitions/register"
+        },
+        "address_blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/address_block"
+          }
+        }
+      }
+    },
+    "address_block": {
+      "type": "object",
+      "required": ["name", "base_address"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "base_address": {
+          "oneOf": [
+            {"type": "integer"},
+            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "description": "Total size of address block in bytes"
+        },
+        "description": {
+          "type": "string"
+        },
+        "registers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/register"
+          }
+        }
+      }
+    },
+    "register": {
+      "type": "object",
+      "required": ["name", "address"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "oneOf": [
+            {"type": "integer"},
+            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
+          ]
+        },
+        "width_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Register width in bits (overrides default)"
+        },
+        "access": {
+          "type": "string",
+          "enum": ["R", "W", "RW", "RC", "RW1C", "RW1S", "W1C", "W1S", "RO", "WO"]
+        },
+        "reset_value": {
+          "oneOf": [
+            {"type": "integer"},
+            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
+          ]
+        },
+        "reset_type": {
+          "type": "string",
+          "enum": ["ASYNC", "SYNC", "POWER_ON"],
+          "description": "Type of reset for this register"
+        },
+        "description": {
+          "type": "string"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["SELF_CLEARING", "VOLATILE", "RESERVED"]
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/field"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name", "bit_range"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "bit_range": {
+          "type": "string",
+          "pattern": "^[0-9]+(:[0-9]+)?$",
+          "description": "Bit range in format n or m:n (e.g., '7' or '7:0')"
+        },
+        "access": {
+          "type": "string",
+          "enum": ["R", "W", "RW", "RC", "RW1C", "RW1S", "W1C", "W1S", "RO", "WO"]
+        },
+        "reset_value": {
+          "oneOf": [
+            {"type": "integer"},
+            {"type": "string"}
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "onread": {
+          "type": "string",
+          "enum": ["CLEAR", "SET", "NONE"],
+          "description": "Behavior on read operation"
+        },
+        "onwrite": {
+          "type": "string",
+          "enum": ["CLEAR", "SET", "TOGGLE", "SELF_CLEAR", "NONE"],
+          "description": "Behavior on write operation"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["SELF_CLEARING", "VOLATILE", "RESERVED", "STICKY"]
+          }
+        },
+        "enum_values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {"type": "integer"},
+              "name": {"type": "string"},
+              "description": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "functional_block": {
+      "type": "object",
+      "properties": {
+        "block_id": {
+          "type": "string"
+        },
+        "block_type": {
+          "type": "string"
+        },
+        "specifications": {
+          "type": "array"
+        }
+      }
+    },
+    "power_management": {
+      "type": "object",
+      "properties": {
+        "supply_domains": {
+          "type": "array"
+        },
+        "power_modes": {
+          "type": "array"
+        }
+      }
+    },
+    "sequence": {
+      "type": "object",
+      "properties": {
+        "sequence_id": {
+          "type": "string"
+        },
+        "sequence_type": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array"
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "properties": {
+        "constraint_id": {
+          "type": "string"
+        },
+        "constraint_type": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
