@@ -1,0 +1,668 @@
+# AD9152 ICED Descriptor
+# Analog Devices Dual 16-Bit 2.25 GSPS TxDAC+
+# Datasheet: Rev. B
+
+iced_version: "1.0.0"
+
+device:
+  metadata:
+    part_number: "AD9152"
+    vendor: "Analog Devices"
+    vendor_id: "ADI"
+    family: "TxDAC+"
+    variant: "Dual High-Speed"
+    datasheet_reference:
+      document_id: "AD9152"
+      title: "Dual, 16-Bit, 2.25 GSPS, TxDAC+ Digital-to-Analog Converter"
+      revision: "Rev. B"
+      url: "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9152.pdf"
+    package:
+      type: "LFCSP"
+      pins: 56
+      pitch_mm: 0.5
+      dimensions:
+        length_mm: 8.0
+        width_mm: 8.0
+        height_mm: 0.9
+      thermal_pad: true
+      thermal_pad_connection: "GND"
+
+  classification:
+    category: "DAC"
+    sub_category: "HIGH_SPEED_DUAL"
+    application_domain:
+      - "Wireless Communications"
+      - "Base Stations"
+      - "Software Defined Radio"
+      - "Test Equipment"
+
+interfaces:
+  - interface_id: "spi_control"
+    interface_name: "SPI Control Interface"
+    interface_type: "SPI"
+    role: "TARGET"
+    modes:
+      - "3-wire"
+      - "4-wire"
+    max_frequency_mhz: 10
+    word_size_bits: 8
+    msb_first: true
+
+  - interface_id: "jesd204b"
+    interface_name: "JESD204B Serial Data Interface"
+    interface_type: "JESD204B"
+    role: "TARGET"
+    subclass: 1
+    lanes: 4
+    lane_rate_min_gbps: 1.44
+    lane_rate_max_gbps: 12.38
+    encoding: "8B10B"
+
+  - interface_id: "sysref"
+    interface_name: "SYSREF Input"
+    interface_type: "CLOCK"
+    role: "TARGET"
+    description: "System reference for deterministic latency"
+
+pins:
+  total_count: 56
+  package_type: "LFCSP-56"
+  thermal_pad:
+    connection: "GND"
+  pin_mapping:
+    - { pin: 1, signal: "SERDIN3+", type: "LVDS", description: "Serial data lane 3 positive", direction: "INPUT" }
+    - { pin: 2, signal: "SERDIN3-", type: "LVDS", description: "Serial data lane 3 negative", direction: "INPUT" }
+    - { pin: 3, signal: "SVDD12", type: "POWER", description: "Serializer 1.2V supply" }
+    - { pin: 4, signal: "SERDIN2+", type: "LVDS", description: "Serial data lane 2 positive", direction: "INPUT" }
+    - { pin: 5, signal: "SERDIN2-", type: "LVDS", description: "Serial data lane 2 negative", direction: "INPUT" }
+    - { pin: 6, signal: "SGND", type: "GROUND", description: "Serializer ground" }
+    - { pin: 7, signal: "SVDD12", type: "POWER", description: "Serializer 1.2V supply" }
+    - { pin: 8, signal: "SERDIN1+", type: "LVDS", description: "Serial data lane 1 positive", direction: "INPUT" }
+    - { pin: 9, signal: "SERDIN1-", type: "LVDS", description: "Serial data lane 1 negative", direction: "INPUT" }
+    - { pin: 10, signal: "SGND", type: "GROUND", description: "Serializer ground" }
+    - { pin: 11, signal: "SVDD12", type: "POWER", description: "Serializer 1.2V supply" }
+    - { pin: 12, signal: "SERDIN0+", type: "LVDS", description: "Serial data lane 0 positive", direction: "INPUT" }
+    - { pin: 13, signal: "SERDIN0-", type: "LVDS", description: "Serial data lane 0 negative", direction: "INPUT" }
+    - { pin: 14, signal: "SGND", type: "GROUND", description: "Serializer ground" }
+    - { pin: 38, signal: "SDO", type: "DIGITAL", description: "SPI data output", direction: "OUTPUT" }
+    - { pin: 39, signal: "SDIO", type: "DIGITAL", description: "SPI data I/O", direction: "BIDIR" }
+    - { pin: 40, signal: "SCLK", type: "DIGITAL", description: "SPI clock", direction: "INPUT" }
+    - { pin: 41, signal: "CS", type: "DIGITAL", description: "SPI chip select (active low)", direction: "INPUT" }
+    - { pin: 42, signal: "SYSREF+", type: "LVDS", description: "System reference positive", direction: "INPUT" }
+    - { pin: 43, signal: "SYSREF-", type: "LVDS", description: "System reference negative", direction: "INPUT" }
+    - { pin: 44, signal: "SYNC+", type: "LVDS", description: "JESD204B sync positive", direction: "OUTPUT" }
+    - { pin: 45, signal: "SYNC-", type: "LVDS", description: "JESD204B sync negative", direction: "OUTPUT" }
+    - { pin: 50, signal: "OUT1+", type: "ANALOG", description: "DAC 1 output positive" }
+    - { pin: 51, signal: "OUT1-", type: "ANALOG", description: "DAC 1 output negative" }
+    - { pin: 54, signal: "OUT2+", type: "ANALOG", description: "DAC 2 output positive" }
+    - { pin: 55, signal: "OUT2-", type: "ANALOG", description: "DAC 2 output negative" }
+
+register_map:
+  addressing:
+    address_width_bits: 16
+    data_width_bits: 8
+    page_based: false
+    access_method: "SPI"
+    byte_order: "BIG_ENDIAN"
+
+  address_blocks:
+    - name: "SPI Configuration"
+      base_address: 0x000
+      registers:
+        - name: "SPI_INTFCONFA"
+          address: 0x000
+          access: RW
+          reset_value: 0x00
+          description: "SPI interface configuration A"
+          width_bits: 8
+          fields:
+            - name: "SOFTRESET"
+              bit_range: "7"
+              access: RW
+              description: "Soft reset (self-clearing)"
+              onwrite: SELF_CLEAR
+              modifiers:
+                - "SELF_CLEARING"
+            - name: "LSBFIRST"
+              bit_range: "6"
+              access: RW
+              description: "LSB first mode"
+              enumerations:
+                - { value: 0, name: "MSB_FIRST", description: "MSB first (default)" }
+                - { value: 1, name: "LSB_FIRST", description: "LSB first" }
+            - name: "ADDRINC"
+              bit_range: "5"
+              access: RW
+              description: "Address increment mode"
+            - name: "SDOACTIVE"
+              bit_range: "4"
+              access: RW
+              description: "SDO pin active"
+              enumerations:
+                - { value: 0, name: "DISABLED", description: "3-wire mode" }
+                - { value: 1, name: "ENABLED", description: "4-wire mode" }
+
+        - name: "SPI_INTFCONFB"
+          address: 0x001
+          access: RW
+          reset_value: 0x00
+          description: "SPI interface configuration B"
+          width_bits: 8
+          fields:
+            - name: "SINGLEINS"
+              bit_range: "7"
+              access: RW
+              description: "Single instruction mode"
+            - name: "CSBSTALL"
+              bit_range: "6"
+              access: RW
+              description: "CSB stall enable"
+
+        - name: "CHIPTYPE"
+          address: 0x003
+          access: R
+          reset_value: 0x04
+          description: "Chip type identifier"
+          width_bits: 8
+
+        - name: "PRODIDL"
+          address: 0x004
+          access: R
+          reset_value: 0x52
+          description: "Product ID low byte"
+          width_bits: 8
+
+        - name: "PRODIDH"
+          address: 0x005
+          access: R
+          reset_value: 0x91
+          description: "Product ID high byte (0x9152)"
+          width_bits: 8
+
+        - name: "CHIPGRADE"
+          address: 0x006
+          access: R
+          reset_value: 0x00
+          description: "Chip grade"
+          width_bits: 8
+
+    - name: "Power and Clock"
+      base_address: 0x008
+      registers:
+        - name: "SPI_PAGEINDX"
+          address: 0x008
+          access: RW
+          reset_value: 0x00
+          description: "SPI page index"
+          width_bits: 8
+
+        - name: "PWRCNTRL0"
+          address: 0x011
+          access: RW
+          reset_value: 0x00
+          description: "Power control 0"
+          width_bits: 8
+          fields:
+            - name: "PD_DAC1"
+              bit_range: "7"
+              access: RW
+              description: "Power down DAC 1"
+            - name: "PD_DAC0"
+              bit_range: "6"
+              access: RW
+              description: "Power down DAC 0"
+            - name: "PD_BG"
+              bit_range: "5"
+              access: RW
+              description: "Power down bandgap"
+
+        - name: "TXENMASK"
+          address: 0x012
+          access: RW
+          reset_value: 0x00
+          description: "TX enable mask"
+          width_bits: 8
+
+        - name: "CLKCFG0"
+          address: 0x080
+          access: RW
+          reset_value: 0x00
+          description: "Clock configuration 0"
+          width_bits: 8
+          fields:
+            - name: "REF_CLK_DIV"
+              bit_range: "2:0"
+              access: RW
+              description: "Reference clock divider"
+
+    - name: "JESD204B Configuration"
+      base_address: 0x200
+      registers:
+        - name: "ILS_DID"
+          address: 0x200
+          access: RW
+          reset_value: 0x00
+          description: "Device ID"
+          width_bits: 8
+
+        - name: "ILS_BID"
+          address: 0x201
+          access: RW
+          reset_value: 0x00
+          description: "Bank ID"
+          width_bits: 8
+          fields:
+            - name: "BID"
+              bit_range: "3:0"
+              access: RW
+              description: "Bank ID value"
+            - name: "ADJCNT"
+              bit_range: "7:4"
+              access: R
+              description: "Adjacent device count"
+
+        - name: "ILS_LID0"
+          address: 0x202
+          access: RW
+          reset_value: 0x00
+          description: "Lane 0 ID"
+          width_bits: 8
+
+        - name: "ILS_SCR_L"
+          address: 0x203
+          access: RW
+          reset_value: 0x83
+          description: "Scrambling and lanes config"
+          width_bits: 8
+          fields:
+            - name: "L"
+              bit_range: "4:0"
+              access: RW
+              description: "Number of lanes minus 1"
+            - name: "SCR"
+              bit_range: "7"
+              access: RW
+              description: "Scrambling enable"
+              enumerations:
+                - { value: 0, name: "DISABLED", description: "Scrambling disabled" }
+                - { value: 1, name: "ENABLED", description: "Scrambling enabled" }
+
+        - name: "ILS_F"
+          address: 0x204
+          access: RW
+          reset_value: 0x00
+          description: "Octets per frame minus 1"
+          width_bits: 8
+
+        - name: "ILS_K"
+          address: 0x205
+          access: RW
+          reset_value: 0x1F
+          description: "Frames per multiframe minus 1"
+          width_bits: 8
+          fields:
+            - name: "K"
+              bit_range: "4:0"
+              access: RW
+              description: "K value (frames per multiframe - 1)"
+
+        - name: "ILS_M"
+          address: 0x206
+          access: RW
+          reset_value: 0x01
+          description: "Converters minus 1"
+          width_bits: 8
+
+        - name: "ILS_CS_N"
+          address: 0x207
+          access: RW
+          reset_value: 0x0F
+          description: "Control bits and resolution"
+          width_bits: 8
+          fields:
+            - name: "N"
+              bit_range: "4:0"
+              access: RW
+              description: "Converter resolution minus 1"
+            - name: "CS"
+              bit_range: "7:6"
+              access: RW
+              description: "Control bits per sample"
+
+        - name: "ILS_NP"
+          address: 0x208
+          access: RW
+          reset_value: 0x0F
+          description: "Bits per sample minus 1"
+          width_bits: 8
+          fields:
+            - name: "NP"
+              bit_range: "4:0"
+              access: RW
+              description: "Total bits per sample minus 1"
+            - name: "SUBCLASSV"
+              bit_range: "7:5"
+              access: RW
+              description: "JESD204B subclass version"
+
+        - name: "ILS_S"
+          address: 0x209
+          access: RW
+          reset_value: 0x00
+          description: "Samples per frame minus 1"
+          width_bits: 8
+          fields:
+            - name: "S"
+              bit_range: "4:0"
+              access: RW
+              description: "Samples per converter per frame - 1"
+            - name: "JESDV"
+              bit_range: "7:5"
+              access: R
+              description: "JESD204 version"
+
+        - name: "ILS_HD_CF"
+          address: 0x20A
+          access: RW
+          reset_value: 0x80
+          description: "High density and control words"
+          width_bits: 8
+          fields:
+            - name: "CF"
+              bit_range: "4:0"
+              access: RW
+              description: "Control words per frame"
+            - name: "HD"
+              bit_range: "7"
+              access: RW
+              description: "High density mode"
+              enumerations:
+                - { value: 0, name: "DISABLED", description: "Standard density" }
+                - { value: 1, name: "ENABLED", description: "High density enabled" }
+
+        - name: "LANEENABLE"
+          address: 0x230
+          access: RW
+          reset_value: 0x0F
+          description: "Lane enable register"
+          width_bits: 8
+          fields:
+            - name: "LANE0_EN"
+              bit_range: "0"
+              access: RW
+              description: "Lane 0 enable"
+            - name: "LANE1_EN"
+              bit_range: "1"
+              access: RW
+              description: "Lane 1 enable"
+            - name: "LANE2_EN"
+              bit_range: "2"
+              access: RW
+              description: "Lane 2 enable"
+            - name: "LANE3_EN"
+              bit_range: "3"
+              access: RW
+              description: "Lane 3 enable"
+
+        - name: "SYNCMODE"
+          address: 0x231
+          access: RW
+          reset_value: 0x09
+          description: "Sync mode configuration"
+          width_bits: 8
+
+        - name: "SYNC_STATUS"
+          address: 0x238
+          access: R
+          reset_value: 0x00
+          description: "Synchronization status"
+          width_bits: 8
+          fields:
+            - name: "SYNC_LOCK"
+              bit_range: "0"
+              access: R
+              description: "SYNC locked"
+            - name: "CODE_GRP_SYNC"
+              bit_range: "4"
+              access: R
+              description: "Code group sync achieved"
+
+    - name: "DAC Configuration"
+      base_address: 0x100
+      registers:
+        - name: "DACGAIN0"
+          address: 0x140
+          access: RW
+          reset_value: 0x00
+          description: "DAC 0 gain LSB"
+          width_bits: 8
+
+        - name: "DACGAIN1"
+          address: 0x141
+          access: RW
+          reset_value: 0x00
+          description: "DAC 0 gain MSB"
+          width_bits: 8
+          fields:
+            - name: "GAIN_MSB"
+              bit_range: "3:0"
+              access: RW
+              description: "Gain MSB (12-bit total)"
+
+        - name: "DACGAIN2"
+          address: 0x142
+          access: RW
+          reset_value: 0x00
+          description: "DAC 1 gain LSB"
+          width_bits: 8
+
+        - name: "DACGAIN3"
+          address: 0x143
+          access: RW
+          reset_value: 0x00
+          description: "DAC 1 gain MSB"
+          width_bits: 8
+
+power_management:
+  supply_domains:
+    - domain_name: "AVDD33"
+      voltage_typ: 3.3
+      current_typ_ma: 100
+      description: "Analog 3.3V supply"
+    - domain_name: "DVDD12"
+      voltage_typ: 1.2
+      current_typ_ma: 500
+      description: "Digital 1.2V supply"
+    - domain_name: "SVDD12"
+      voltage_typ: 1.2
+      current_typ_ma: 400
+      description: "Serializer 1.2V supply"
+    - domain_name: "CVDD12"
+      voltage_typ: 1.2
+      current_typ_ma: 150
+      description: "Clock 1.2V supply"
+
+  power_modes:
+    - mode_name: "ACTIVE"
+      mode_type: "NORMAL"
+      power_w_typ: 2.5
+    - mode_name: "STANDBY"
+      mode_type: "LOW_POWER"
+      power_mw_typ: 100
+
+sequences:
+  - sequence_id: "power_up"
+    sequence_name: "Power-Up and Initialization"
+    sequence_type: "INITIALIZATION"
+    steps:
+      - step: 1
+        action: "wait"
+        description: "Apply power supplies"
+        delay_ms: 10
+
+      - step: 2
+        action: "write"
+        description: "Soft reset"
+        register: "SPI_INTFCONFA"
+        address: 0x000
+        value: 0x80
+
+      - step: 3
+        action: "wait"
+        description: "Reset settling"
+        delay_ms: 1
+
+      - step: 4
+        action: "read"
+        description: "Verify product ID"
+        register: "PRODIDH"
+        address: 0x005
+        expected: 0x91
+
+      - step: 5
+        action: "write"
+        description: "Enable 4-wire SPI"
+        register: "SPI_INTFCONFA"
+        address: 0x000
+        value: 0x18
+
+      - step: 6
+        action: "write"
+        description: "Power up DACs"
+        register: "PWRCNTRL0"
+        address: 0x011
+        value: 0x00
+
+  - sequence_id: "configure_jesd204b_mode4"
+    sequence_name: "Configure JESD204B Mode 4"
+    sequence_type: "CONFIGURATION"
+    prerequisites:
+      - "power_up"
+    steps:
+      - step: 1
+        action: "write"
+        description: "Set L=4, SCR=1"
+        register: "ILS_SCR_L"
+        address: 0x203
+        value: 0x83
+
+      - step: 2
+        action: "write"
+        description: "Set F=1"
+        register: "ILS_F"
+        address: 0x204
+        value: 0x00
+
+      - step: 3
+        action: "write"
+        description: "Set K=32"
+        register: "ILS_K"
+        address: 0x205
+        value: 0x1F
+
+      - step: 4
+        action: "write"
+        description: "Set M=2"
+        register: "ILS_M"
+        address: 0x206
+        value: 0x01
+
+      - step: 5
+        action: "write"
+        description: "Set N=16, CS=0"
+        register: "ILS_CS_N"
+        address: 0x207
+        value: 0x0F
+
+      - step: 6
+        action: "write"
+        description: "Set NP=16, Subclass 1"
+        register: "ILS_NP"
+        address: 0x208
+        value: 0x2F
+
+      - step: 7
+        action: "write"
+        description: "Set S=1, HD=1"
+        register: "ILS_S"
+        address: 0x209
+        value: 0x00
+
+      - step: 8
+        action: "write"
+        description: "Enable HD mode"
+        register: "ILS_HD_CF"
+        address: 0x20A
+        value: 0x80
+
+      - step: 9
+        action: "write"
+        description: "Enable all 4 lanes"
+        register: "LANEENABLE"
+        address: 0x230
+        value: 0x0F
+
+  - sequence_id: "software_reset"
+    sequence_name: "Software Reset"
+    sequence_type: "RESET"
+    steps:
+      - step: 1
+        action: "write"
+        register: "SPI_INTFCONFA"
+        address: 0x000
+        value: 0x80
+
+      - step: 2
+        action: "wait"
+        delay_ms: 1
+
+functional_blocks:
+  - block_id: "dac"
+    block_name: "Digital-to-Analog Converters"
+    block_type: "DAC"
+    channels: 2
+    resolution_bits: 16
+    sample_rate_max_gsps: 2.25
+    sfdr_db: 82
+    output_type: "differential current"
+
+  - block_id: "jesd204b_rx"
+    block_name: "JESD204B Receiver"
+    block_type: "SERIAL_INTERFACE"
+    lanes: 4
+    max_lane_rate_gbps: 12.38
+    subclass_support: [0, 1]
+
+  - block_id: "nco"
+    block_name: "Numerically Controlled Oscillator"
+    block_type: "DSP"
+    channels: 2
+    resolution_bits: 48
+    frequency_tuning: true
+
+  - block_id: "interpolation"
+    block_name: "Interpolation Filters"
+    block_type: "DSP"
+    interpolation_factors: [1, 2, 4, 8]
+
+features:
+  - feature_id: "jesd204b_subclass1"
+    feature_name: "JESD204B Subclass 1"
+    description: "Deterministic latency with SYSREF synchronization"
+
+  - feature_id: "nco"
+    feature_name: "Digital Upconversion"
+    description: "48-bit NCO for frequency shifting"
+
+  - feature_id: "interpolation"
+    feature_name: "Interpolation"
+    description: "Up to 8x interpolation for oversampling"
+
+constraints:
+  - constraint_id: "lane_rate"
+    constraint_type: "ELECTRICAL"
+    description: "Lane rate must be between 1.44 and 12.38 Gbps"
+
+  - constraint_id: "sysref_timing"
+    constraint_type: "TIMING"
+    description: "SYSREF must be aligned with device clock for Subclass 1"

@@ -1,0 +1,2495 @@
+# MCF8329A ICED Descriptor
+# Texas Instruments Sensorless FOC Three-phase BLDC Gate Driver
+# Datasheet: SLLSFQ7 (November 2023)
+
+iced_version: "1.0.0"
+
+device:
+  metadata:
+    part_number: "MCF8329A"
+    vendor: "Texas Instruments"
+    vendor_id: "TI"
+    family: "MCx83xx"
+    variant: "MCF8329A1IREER"
+    datasheet_reference:
+      document_id: "SLLSFQ7"
+      title: "MCF8329A Sensorless Field Oriented Control (FOC) Three-phase BLDC Gate Driver"
+      revision: "November 2023"
+      url: "https://www.ti.com/lit/ds/symlink/mcf8329a.pdf"
+    package:
+      type: "VQFN"
+      pins: 36
+      pitch_mm: 0.5
+      dimensions:
+        length_mm: 5.0
+        width_mm: 4.0
+        height_mm: 1.0
+      thermal_pad: true
+      thermal_pad_connection: "GND"
+
+  classification:
+    category: "MOTOR_DRIVER"
+    sub_category: "BLDC_FOC"
+    application_domain:
+      - "Automotive"
+      - "Electric Power Steering"
+      - "HVAC Blower"
+      - "Coolant Pumps"
+
+interfaces:
+  - interface_id: "i2c_control"
+    interface_name: "I2C Control Interface"
+    interface_type: "I2C"
+    role: "TARGET"
+    target_address: 0x01
+    speed_modes:
+      - "standard"
+      - "fast"
+    max_frequency_khz: 400
+    crc_support: true
+    crc_polynomial: "x^8 + x^2 + x + 1"
+
+  - interface_id: "speed_control"
+    interface_name: "Speed Control Input"
+    interface_type: "PWM_ANALOG"
+    role: "TARGET"
+    description: "SPEED/WAKE pin accepts PWM or analog voltage"
+    pwm_frequency_range_khz: [1, 100]
+    analog_voltage_range_v: [0, 3.3]
+
+  - interface_id: "fault_output"
+    interface_name: "Fault Output"
+    interface_type: "GPIO"
+    role: "CONTROLLER"
+    description: "nFAULT open-drain output"
+    active_low: true
+
+pins:
+  total_count: 36
+  package_type: "VQFN-36"
+  thermal_pad:
+    connection: "GND"
+  pin_mapping:
+    - { pin: 1, signal: "DGND", type: "GROUND", description: "Device digital ground" }
+    - { pin: 2, signal: "VREG", type: "POWER", description: "Voltage regulator input supply for internal DVDD LDO (3-5.5V)" }
+    - { pin: 3, signal: "GCTRL", type: "DIGITAL", description: "Gate control for external MOSFET regulator", direction: "OUTPUT" }
+    - { pin: 4, signal: "GND", type: "GROUND", description: "Device power ground" }
+    - { pin: 5, signal: "PVDD", type: "POWER", description: "Gate driver power supply input (4.5-60V)" }
+    - { pin: 6, signal: "CPL", type: "POWER", description: "Charge pump switching node low" }
+    - { pin: 7, signal: "CPH", type: "POWER", description: "Charge pump switching node high" }
+    - { pin: 8, signal: "GVDD", type: "POWER", description: "Gate driver power supply output" }
+    - { pin: 9, signal: "BSTA", type: "POWER", description: "Bootstrap output pin phase A" }
+    - { pin: 10, signal: "SHA", type: "ANALOG", description: "High-side source pin phase A" }
+    - { pin: 11, signal: "GHA", type: "DIGITAL", description: "High-side gate driver output phase A", direction: "OUTPUT" }
+    - { pin: 12, signal: "GLA", type: "DIGITAL", description: "Low-side gate driver output phase A", direction: "OUTPUT" }
+    - { pin: 13, signal: "BSTB", type: "POWER", description: "Bootstrap output pin phase B" }
+    - { pin: 14, signal: "SHB", type: "ANALOG", description: "High-side source pin phase B" }
+    - { pin: 15, signal: "GHB", type: "DIGITAL", description: "High-side gate driver output phase B", direction: "OUTPUT" }
+    - { pin: 16, signal: "GLB", type: "DIGITAL", description: "Low-side gate driver output phase B", direction: "OUTPUT" }
+    - { pin: 17, signal: "BSTC", type: "POWER", description: "Bootstrap output pin phase C" }
+    - { pin: 18, signal: "SHC", type: "ANALOG", description: "High-side source pin phase C" }
+    - { pin: 19, signal: "GHC", type: "DIGITAL", description: "High-side gate driver output phase C", direction: "OUTPUT" }
+    - { pin: 20, signal: "GLC", type: "DIGITAL", description: "Low-side gate driver output phase C", direction: "OUTPUT" }
+    - { pin: 21, signal: "LSS", type: "POWER", description: "Low side source pin (all low-side MOSFET sources)" }
+    - { pin: 22, signal: "SP", type: "ANALOG", description: "Current sense amplifier input (high-side of shunt)" }
+    - { pin: 23, signal: "SN", type: "ANALOG", description: "Current sense amplifier input (low-side of shunt)" }
+    - { pin: 24, signal: "DRVOFF", type: "DIGITAL", description: "Independent driver shutdown path", direction: "INPUT" }
+    - { pin: 25, signal: "AGND", type: "GROUND", description: "Device analog ground" }
+    - { pin: 26, signal: "AVDD", type: "POWER", description: "3.3V regulator output (50mA)" }
+    - { pin: 27, signal: "SPEED_WAKE", type: "DIGITAL", description: "Sleep/wake and control input (analog/PWM/freq)", direction: "INPUT" }
+    - { pin: 28, signal: "FG", type: "DIGITAL", description: "Motor speed indicator (open-drain)", direction: "OUTPUT" }
+    - { pin: 29, signal: "SDA", type: "DIGITAL", description: "I2C data line", direction: "BIDIR" }
+    - { pin: 30, signal: "SCL", type: "DIGITAL", description: "I2C clock input", direction: "INPUT" }
+    - { pin: 31, signal: "DIR", type: "DIGITAL", description: "Direction of motor spinning", direction: "INPUT" }
+    - { pin: 32, signal: "EXT_CLK", type: "DIGITAL", description: "External clock reference input", direction: "INPUT" }
+    - { pin: 33, signal: "DACOUT_SOx_SPEED_ANA", type: "ANALOG", description: "DAC output / CSA output / analog reference input" }
+    - { pin: 34, signal: "BRAKE", type: "DIGITAL", description: "Brake input (high = brake)", direction: "INPUT" }
+    - { pin: 35, signal: "nFAULT", type: "DIGITAL", description: "Fault indicator (open-drain, active low)", direction: "OUTPUT" }
+    - { pin: 36, signal: "DVDD", type: "POWER", description: "1.5V internal regulator output" }
+
+register_map:
+  addressing:
+    address_width_bits: 16
+    data_width_bits: 32
+    page_based: false
+    access_method: "I2C"
+    byte_order: "LITTLE_ENDIAN"
+
+  address_blocks:
+    - name: "EEPROM (Non-Volatile) Registers"
+      base_address: 0x0080
+      registers:
+        - name: "ISD_CONFIG"
+          address: 0x0080
+          access: RW
+          reset_value: 0x00000000
+          description: "ISD_CONFIG register"
+          width_bits: 32
+          fields:
+            - name: "ISD_EN"
+              bit_range: "30"
+              access: RW
+              description: "ISD Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "BRAKE_EN"
+              bit_range: "29"
+              access: RW
+              description: "Brake enable during MSS"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "HIZ_EN"
+              bit_range: "28"
+              access: RW
+              description: "Hi-Z enable during MSS"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "RVS_DR_EN"
+              bit_range: "27"
+              access: RW
+              description: "Reverse Drive Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "RESYNC_EN"
+              bit_range: "26"
+              access: RW
+              description: "Resynchronization Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "FW_DRV_RESYN_THR"
+              bit_range: "25:22"
+              access: RW
+              description: "Minimum Speed threshold to resynchronize to close loop (% of MAX_SPEED)"
+            - name: "SINGLE_SHUNT_BLANKING_TIME"
+              bit_range: "20:17"
+              access: RW
+              description: "Blanking time before current is sampled from the PWM Edge"
+            - name: "BRK_TIME"
+              bit_range: "16:13"
+              access: RW
+              description: "Brake time during MSS"
+            - name: "HIZ_TIME"
+              bit_range: "12:9"
+              access: RW
+              description: "Hi-Z time during MSS"
+            - name: "STAT_DETECT_THR"
+              bit_range: "8:6"
+              access: RW
+              description: "BEMF threshold to detect if motor is stationary"
+              enumerations:
+                - { value: 0, name: "100 mV" }
+                - { value: 1, name: "150 mV" }
+                - { value: 2, name: "200 mV" }
+                - { value: 3, name: "500 mV" }
+                - { value: 4, name: "1000 mV" }
+                - { value: 5, name: "1500 mV" }
+                - { value: 6, name: "2000 mV" }
+                - { value: 7, name: "3000 mV" }
+            - name: "REV_DRV_HANDOFF_THR"
+              bit_range: "5:2"
+              access: RW
+              description: "Speed threshold used to transition to open loop during reverse drive (% of MAX_SPEED)"
+            - name: "REV_DRV_OPEN_LOOP_CURRENT"
+              bit_range: "1:0"
+              access: RW
+              description: "Open loop current limit during reverse drive (% of BASE_CURRENT)"
+              enumerations:
+                - { value: 0, name: "15%" }
+                - { value: 1, name: "25%" }
+                - { value: 2, name: "35%" }
+                - { value: 3, name: "50%" }
+        - name: "REV_DRIVE_CONFIG"
+          address: 0x0082
+          access: RW
+          reset_value: 0x00000000
+          description: "REV_DRIVE_CONFIG register"
+          width_bits: 32
+          fields:
+            - name: "REV_DRV_OPEN_LOOP_ACCEL_A1"
+              bit_range: "30:27"
+              access: RW
+              description: "Open loop acceleration coefficient A1 during reverse drive"
+            - name: "REV_DRV_OPEN_LOOP_ACCEL_A2"
+              bit_range: "26:23"
+              access: RW
+              description: "Open loop acceleration coefficient A2 during reverse drive"
+            - name: "ACTIVE_BRAKE_CURRENT_LIMIT"
+              bit_range: "22:20"
+              access: RW
+              description: "Bus current limit during active braking (% of BASE_CURRENT)"
+              enumerations:
+                - { value: 0, name: "10%" }
+                - { value: 1, name: "20 %" }
+                - { value: 2, name: "30 %" }
+                - { value: 3, name: "40 %" }
+                - { value: 4, name: "50 %" }
+                - { value: 5, name: "60 %" }
+                - { value: 6, name: "70 %" }
+                - { value: 7, name: "80 %" }
+            - name: "ACTIVE_BRAKE_KP"
+              bit_range: "19:10"
+              access: RW
+              description: "10-bit value for active braking PI loop Kp. Kp = ACTIVE_BRAKE_KP / 27"
+            - name: "ACTIVE_BRAKE_KI"
+              bit_range: "9:0"
+              access: RW
+              description: "10-bit value for active braking PI loop Ki. Ki = ACTIVE_BRAKE_KI / 29"
+        - name: "MOTOR_STARTUP1"
+          address: 0x0084
+          access: RW
+          reset_value: 0x00000000
+          description: "MOTOR_STARTUP1 register"
+          width_bits: 32
+          fields:
+            - name: "MTR_STARTUP"
+              bit_range: "30:29"
+              access: RW
+              description: "Motor startup option"
+              enumerations:
+                - { value: 0, name: "Align" }
+                - { value: 1, name: "Double Align" }
+                - { value: 2, name: "IPD" }
+                - { value: 3, name: "Slow first cycle" }
+            - name: "ALIGN_SLOW_RAMP_RATE"
+              bit_range: "28:25"
+              access: RW
+              description: "Align, slow first cycle and open loop current ramp rate"
+            - name: "ALIGN_TIME"
+              bit_range: "24:21"
+              access: RW
+              description: "Align time"
+            - name: "ALIGN_OR_SLOW_CURRENT_ILIMIT"
+              bit_range: "20:17"
+              access: RW
+              description: "Align or slow first cycle current limit (% of BASE_CURRENT)"
+            - name: "IPD_CLK_FREQ"
+              bit_range: "16:14"
+              access: RW
+              description: "IPD Clock Frequency"
+              enumerations:
+                - { value: 0, name: "50 Hz" }
+                - { value: 1, name: "100 Hz" }
+                - { value: 2, name: "250 Hz" }
+                - { value: 3, name: "500 Hz" }
+                - { value: 4, name: "1000 Hz" }
+                - { value: 5, name: "2000 Hz" }
+                - { value: 6, name: "5000 Hz" }
+                - { value: 7, name: "10000 Hz" }
+            - name: "IPD_CURR_THR"
+              bit_range: "13:9"
+              access: RW
+              description: "IPD Current Threshold (% of BASE_CURRENT)"
+            - name: "IPD_ADV_ANGLE"
+              bit_range: "7:6"
+              access: RW
+              description: "IPD advance angle"
+              enumerations:
+                - { value: 0, name: "0°" }
+                - { value: 1, name: "30°" }
+                - { value: 2, name: "60°" }
+                - { value: 3, name: "90°" }
+            - name: "IPD_REPEAT"
+              bit_range: "5:4"
+              access: RW
+              description: "Number of times IPD is executed"
+              enumerations:
+                - { value: 0, name: "1 time" }
+                - { value: 1, name: "average of 2 times" }
+                - { value: 2, name: "average of 3 times" }
+                - { value: 3, name: "average of 4 times" }
+            - name: "OL_ILIMIT_CONFIG"
+              bit_range: "3"
+              access: RW
+              description: "Open loop current limit configuration"
+              enumerations:
+                - { value: 0, name: "Open loop current limit defined by OL_ILIMIT" }
+                - { value: 1, name: "Open loop current limit defined by ILIMIT" }
+            - name: "IQ_RAMP_DOWN_EN"
+              bit_range: "2"
+              access: RW
+              description: "Iq ramp down for transition from open loop to closed loop"
+              enumerations:
+                - { value: 0, name: "Disable Iq ramp down" }
+                - { value: 1, name: "Enable Iq ramp down" }
+            - name: "ACTIVE_BRAKE_EN"
+              bit_range: "1"
+              access: RW
+              description: "Enable active braking during deceleration"
+              enumerations:
+                - { value: 0, name: "Disable Active Brake" }
+                - { value: 1, name: "Enable Active Brake" }
+            - name: "REV_DRV_CONFIG"
+              bit_range: "0"
+              access: RW
+              description: "Open loop Configuration setting for reverse drive"
+              enumerations:
+                - { value: 0, name: "Open loop current, A1, A2 based on forward drive" }
+                - { value: 1, name: "Open loop current, A1, A2 based on reverse drive" }
+        - name: "MOTOR_STARTUP2"
+          address: 0x0086
+          access: RW
+          reset_value: 0x00000000
+          description: "MOTOR_STARTUP2 register"
+          width_bits: 32
+          fields:
+            - name: "OL_ILIMIT"
+              bit_range: "30:27"
+              access: RW
+              description: "Open Loop current limit (% of BASE_CURRENT)"
+            - name: "OL_ACC_A1"
+              bit_range: "26:23"
+              access: RW
+              description: "Open loop acceleration coefficient A1"
+            - name: "OL_ACC_A2"
+              bit_range: "22:19"
+              access: RW
+              description: "Open loop acceleration coefficient A2"
+            - name: "AUTO_HANDOFF_EN"
+              bit_range: "18"
+              access: RW
+              description: "Auto Handoff Enable"
+              enumerations:
+                - { value: 0, name: "Disable Auto Handoff (and use OPN_CL_HANDOFF_THR)" }
+                - { value: 1, name: "Enable Auto Handoff" }
+            - name: "OPN_CL_HANDOFF_THR"
+              bit_range: "17:13"
+              access: RW
+              description: "Open to Close loop Handoff Threshold (% of MAX_SPEED)"
+            - name: "ALIGN_ANGLE"
+              bit_range: "12:8"
+              access: RW
+              description: "Align Angle"
+            - name: "SLOW_FIRST_CYC_FREQ"
+              bit_range: "7:4"
+              access: RW
+              description: "Frequency of first cycle in slow first cycle startup (% of MAX_SPEED)"
+            - name: "FIRST_CYCLE_FREQ_SEL"
+              bit_range: "3"
+              access: RW
+              description: "First cycle frequency in open loop for align, double align and IPD startup options"
+              enumerations:
+                - { value: 0, name: "0 Hz" }
+                - { value: 1, name: "Defined by SLOW_FIRST_CYC_FREQ" }
+            - name: "THETA_ERROR_RAMP_RATE"
+              bit_range: "2:0"
+              access: RW
+              description: "Ramp rate for reducing difference between estimated angle and open loop angle"
+              enumerations:
+                - { value: 0, name: "0.01 deg/ms" }
+                - { value: 1, name: "0.05 deg/ms" }
+                - { value: 2, name: "0.1 deg/ms" }
+                - { value: 3, name: "0.15 deg/ms" }
+                - { value: 4, name: "0.2 deg / ms" }
+                - { value: 5, name: "0.5 deg/ms" }
+                - { value: 6, name: "1 deg/ms" }
+                - { value: 7, name: "2 deg/ms" }
+        - name: "CLOSED_LOOP1"
+          address: 0x0088
+          access: RW
+          reset_value: 0x00000000
+          description: "CLOSED_LOOP1 register"
+          width_bits: 32
+          fields:
+            - name: "CL_ACC"
+              bit_range: "29:25"
+              access: RW
+              description: "Closed loop acceleration Speed Mode ( Hz/s) Power Mode (W/s) Current Mode (A/s) Voltage Mode(0.1% modulation index per second)"
+            - name: "CL_DEC_CONFIG"
+              bit_range: "24"
+              access: RW
+              description: "Closed loop deceleration configuration"
+              enumerations:
+                - { value: 0, name: "Closed loop deceleration defined by CL_DEC" }
+                - { value: 1, name: "Closed loop deceleration defined by CL_ACC" }
+            - name: "CL_DEC"
+              bit_range: "23:19"
+              access: RW
+              description: "Closed loop deceleration. Speed Mode ( Hz/s) Power Mode (W/s) Current Mode (A/s) Voltage Mode(0.1% modulation index per second) Note: This configuration bits are not used if AVS is enabled in speed mode or CL_DEC_CONFIG is set to '1'"
+            - name: "PWM_FREQ_OUT"
+              bit_range: "18:15"
+              access: RW
+              description: "PWM output frequency"
+            - name: "FG_SEL"
+              bit_range: "13:12"
+              access: RW
+              description: "FG select"
+              enumerations:
+                - { value: 0, name: "Output FG in ISD, open loop and closed loop (HW config)" }
+                - { value: 1, name: "Output FG in only closed loop" }
+                - { value: 2, name: "Output FG in open loop for the first try." }
+                - { value: 3, name: "Not Defined" }
+        - name: "CLOSED_LOOP2"
+          address: 0x008A
+          access: RW
+          reset_value: 0x00000000
+          description: "CLOSED_LOOP2 register"
+          width_bits: 32
+          fields:
+            - name: "MTR_STOP"
+              bit_range: "30:28"
+              access: RW
+              description: "Motor stop option"
+              enumerations:
+                - { value: 0, name: "Hi-z" }
+                - { value: 1, name: "Recirculation Mode" }
+                - { value: 2, name: "Low side braking" }
+                - { value: 3, name: "Low side braking" }
+                - { value: 4, name: "Active spin down" }
+                - { value: 5, name: "Not Defined" }
+                - { value: 6, name: "Not Defined" }
+                - { value: 7, name: "Not Defined" }
+            - name: "MTR_STOP_BRK_TIME"
+              bit_range: "27:24"
+              access: RW
+              description: "Brake time during motor stop"
+            - name: "ACT_SPIN_THR"
+              bit_range: "23:20"
+              access: RW
+              description: "Speed threshold for active spin down (% of MAX_SPEED)"
+            - name: "BRAKE_SPEED_THRESHOLD"
+              bit_range: "19:16"
+              access: RW
+              description: "Speed threshold below which brake is applied for BRAKE pin and Motor stop options (Low side Braking) (% of MAX_SPEED)"
+            - name: "MOTOR_RES"
+              bit_range: "15:8"
+              access: RW
+              description: "8-bit values for motor phase resistance"
+            - name: "MOTOR_IND"
+              bit_range: "7:0"
+              access: RW
+              description: "8-bit values for motor phase inductance"
+        - name: "CLOSED_LOOP3"
+          address: 0x008C
+          access: RW
+          reset_value: 0x00000000
+          description: "CLOSED_LOOP3 register"
+          width_bits: 32
+          fields:
+            - name: "MOTOR_BEMF_CONST"
+              bit_range: "30:23"
+              access: RW
+              description: "8-bit values for motor BEMF Constant"
+            - name: "CURR_LOOP_KP"
+              bit_range: "22:13"
+              access: RW
+              description: "10-bit Kp value for Iq and Id PI loop. CURR_LOOP_KP is divided in 2 sections. SCALE(9:8) and VALUE(7:0). Kp = VALUE / 10^SCALE Set to 0 for auto calculation of current Kp and Ki"
+            - name: "CURR_LOOP_KI"
+              bit_range: "12:3"
+              access: RW
+              description: "10-bit Ki value for Iq and Id PI loop. CURR_LOOP_KI is divided in 2 sections. SCALE(9:8) and VALUE(7:0). Ki = 1000 × VALUE / 10^SCALE Set to 0 for auto calculation of current Kp and Ki"
+            - name: "SPD_LOOP_KP"
+              bit_range: "2:0"
+              access: RW
+              description: "3 MSB bits for speed loop Kp. SPD_LOOP_KP is divided in 2 sections SCALE(9:8) and VALUE(7:0). Kp = 0.01 × VALUE / 10^SCALE."
+        - name: "CLOSED_LOOP4"
+          address: 0x008E
+          access: RW
+          reset_value: 0x00000000
+          description: "CLOSED_LOOP4 register"
+          width_bits: 32
+          fields:
+            - name: "SPD_LOOP_KP"
+              bit_range: "30:24"
+              access: RW
+              description: "7 LSB bits for speed loop Kp. SPD_LOOP_KP is divided in 2 sections SCALE(10:9) and VALUE(8:0). Kp = 0.01 × VALUE / 10^SCALE."
+            - name: "SPD_LOOP_KI"
+              bit_range: "23:14"
+              access: RW
+              description: "10 bit value for speed loop Ki. SPD_LOOP_KI is divided in 2 sections SCALE(9:8) and VALUE(7:0). Ki = 0.1 × VALUE / 10^SCALE."
+            - name: "MAX_SPEED"
+              bit_range: "13:0"
+              access: RW
+              description: "14-bit value for setting maximum value of Speed in electrical Hz. 0 - 9600d = MAX_SPEED/6 9601d - 16383d = (MAX_SPEED/4 - 800) For example, if MAX_SPEED is 0x5DC(1500d), then maximum motor speed (Hz) is 1500/6 is equal to 250Hz If MAX_SPEED is 0x2710(10000d), then maximum motor speed (Hz) is (10000/4) - 800 is equal to 1700 Hz"
+              enumerations:
+                - { value: 614413, name: "MAX_SPEED/6 9601d -" }
+                - { value: 1456189, name: "(MAX_SPEED/4 - 800) For example, if MAX_SPEED is 0x5DC(1500d), then maximum motor speed (Hz) is 1500/6 is equal to 250Hz If MAX_SPEED is 0x2710(10000d), then maximum motor speed (Hz) is (10000/4) - 800 is equal to 1700 Hz" }
+        - name: "FAULT_CONFIG1"
+          address: 0x0090
+          access: RW
+          reset_value: 0x00000000
+          description: "FAULT_CONFIG1 register"
+          width_bits: 32
+          fields:
+            - name: "ILIMIT"
+              bit_range: "30:27"
+              access: RW
+              description: "Phase Current Peak Limit (% of BASE_CURRENT)"
+            - name: "HW_LOCK_ILIMIT"
+              bit_range: "26:23"
+              access: RW
+              description: "Comparator based lock detection current limit (% of BASE_CURRENT)"
+            - name: "LOCK_ILIMIT"
+              bit_range: "22:19"
+              access: RW
+              description: "ADC based lock detection current threshold (% of BASE_CURRENT)"
+            - name: "LOCK_ILIMIT_MODE"
+              bit_range: "18:15"
+              access: RW
+              description: "Lock current Limit Mode"
+            - name: "LOCK_ILIMIT_DEG"
+              bit_range: "14:11"
+              access: RW
+              description: "Lock detection current limit deglitch time"
+            - name: "LCK_RETRY"
+              bit_range: "10:7"
+              access: RW
+              description: "Lock detection retry time"
+            - name: "MTR_LCK_MODE"
+              bit_range: "6:3"
+              access: RW
+              description: "Motor Lock Mode"
+            - name: "IPD_TIMEOUT_FAULT_EN"
+              bit_range: "2"
+              access: RW
+              description: "IPD timeout fault Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "IPD_FREQ_FAULT_EN"
+              bit_range: "1"
+              access: RW
+              description: "IPD frequency fault Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "SATURATION_FLAGS_EN"
+              bit_range: "0"
+              access: RW
+              description: "Enable indication of current loop and speed loop saturation"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+        - name: "FAULT_CONFIG2"
+          address: 0x0092
+          access: RW
+          reset_value: 0x00000000
+          description: "FAULT_CONFIG2 register"
+          width_bits: 32
+          fields:
+            - name: "LOCK1_EN"
+              bit_range: "30"
+              access: RW
+              description: "Lock 1 (Abnormal Speed) Enable 0h = Disable 1h = Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "LOCK2_EN"
+              bit_range: "29"
+              access: RW
+              description: "Lock 2 (Abnormal BEMF) Enable 0h = Disable 1h = Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "LOCK3_EN"
+              bit_range: "28"
+              access: RW
+              description: "Lock 3 (No Motor) Enable 0h = Disable 1h = Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "LOCK_ABN_SPEED"
+              bit_range: "27:25"
+              access: RW
+              description: "Abnormal speed lock threshold (% of MAX_SPEED)"
+              enumerations:
+                - { value: 0, name: "130%" }
+                - { value: 1, name: "140%" }
+                - { value: 2, name: "150%" }
+                - { value: 3, name: "160%" }
+                - { value: 4, name: "170%" }
+                - { value: 5, name: "180%" }
+                - { value: 6, name: "190%" }
+                - { value: 7, name: "200%" }
+            - name: "ABNORMAL_BEMF_THR"
+              bit_range: "24:22"
+              access: RW
+              description: "Abnormal BEMF lock threshold (% of expected BEMF) Expected BEMF = MOTOR_BEMF_CONST × Estimated Speed"
+              enumerations:
+                - { value: 15, name: "MOTOR_BEMF_CONST × Estimated Speed" }
+                - { value: 0, name: "40%" }
+                - { value: 1, name: "45%" }
+                - { value: 2, name: "50%" }
+                - { value: 3, name: "55%" }
+                - { value: 4, name: "60%" }
+                - { value: 5, name: "65%" }
+                - { value: 6, name: "67.5%" }
+                - { value: 7, name: "70%" }
+            - name: "NO_MTR_THR"
+              bit_range: "21:19"
+              access: RW
+              description: "No motor lock threshold (% of BASE_CURRENT)"
+              enumerations:
+                - { value: 0, name: "1 %" }
+                - { value: 1, name: "2 %" }
+                - { value: 2, name: "3 %" }
+                - { value: 3, name: "4 %" }
+                - { value: 4, name: "5 %" }
+                - { value: 5, name: "7.5 %" }
+                - { value: 6, name: "10 %" }
+                - { value: 7, name: "20 %" }
+            - name: "HW_LOCK_ILIMIT_DEG"
+              bit_range: "14:12"
+              access: RW
+              description: "Ah = Hardware ILIMIT lock detection is disabled Bh = Hardware ILIMIT lock detection is disabled Ch = Hardware ILIMIT lock detection is disabled Dh = Hardware ILIMIT lock detection is disabled Eh = Hardware ILIMIT lock detection is disabled Fh = Hardware ILIMIT lock detection is disabled Hardware Lock Detection current limit deglitch time"
+            - name: "VM_UV_OV_HYS"
+              bit_range: "11"
+              access: RW
+              description: "7h = 7 us Hysteresis for DC bus under voltage and over voltage auto recovery"
+              enumerations:
+                - { value: 7, name: "7 us Hysteresis for DC bus under voltage and over voltage auto recovery" }
+                - { value: 0, name: "0.5V for UV and 1V for OV" }
+                - { value: 1, name: "1V for UV and 2V for OV" }
+            - name: "MIN_VM_MOTOR"
+              bit_range: "10:8"
+              access: RW
+              description: "DC Bus Undervoltage for running motor (V)"
+              enumerations:
+                - { value: 0, name: "No Limit" }
+                - { value: 1, name: "5.0 V" }
+                - { value: 2, name: "6.0 V" }
+                - { value: 3, name: "7.0 V" }
+                - { value: 4, name: "8.0 V" }
+                - { value: 5, name: "10.0 V" }
+                - { value: 6, name: "12.0 V" }
+                - { value: 7, name: "15.0 V" }
+            - name: "MIN_VM_MODE"
+              bit_range: "7"
+              access: RW
+              description: "DC Bus Undervoltage Fault Recovery Mode"
+              enumerations:
+                - { value: 0, name: "Latch on Undervoltage" }
+                - { value: 1, name: "Automatic clear if voltage in bounds" }
+            - name: "MAX_VM_MOTOR"
+              bit_range: "6:4"
+              access: RW
+              description: "DC Bus Overvoltage for running motor"
+              enumerations:
+                - { value: 0, name: "No Limit" }
+                - { value: 1, name: "10.0 V" }
+                - { value: 2, name: "15.0 V" }
+                - { value: 3, name: "22.0 V" }
+                - { value: 4, name: "32.0 V" }
+                - { value: 5, name: "40.0 V" }
+                - { value: 6, name: "50.0 V" }
+                - { value: 7, name: "60.0 V" }
+            - name: "MAX_VM_MODE"
+              bit_range: "3"
+              access: RW
+              description: "DC Bus Overvoltage Fault Recovery Mode"
+              enumerations:
+                - { value: 0, name: "Latch on Overvoltage" }
+                - { value: 1, name: "Automatic clear if voltage in bounds" }
+            - name: "AUTO_RETRY_TIMES"
+              bit_range: "2:0"
+              access: RW
+              description: "Automatic retry attempts. This is used only if any of the fault mode is configured as 'retry'"
+              enumerations:
+                - { value: 0, name: "No Limit" }
+                - { value: 1, name: "2" }
+                - { value: 2, name: "3" }
+                - { value: 3, name: "5" }
+                - { value: 4, name: "7" }
+                - { value: 5, name: "10" }
+                - { value: 6, name: "15" }
+                - { value: 7, name: "20" }
+        - name: "REF_PROFILES1"
+          address: 0x0094
+          access: RW
+          reset_value: 0x00000000
+          description: "REF_PROFILES1 register"
+          width_bits: 32
+          fields:
+            - name: "REF_PROFILE_CONFIG"
+              bit_range: "30:29"
+              access: RW
+              description: "Configuration for Reference profiles"
+              enumerations:
+                - { value: 0, name: "Reference Mode" }
+                - { value: 1, name: "Linear Mode" }
+                - { value: 2, name: "Staircase Mode" }
+                - { value: 3, name: "Forward Reverse Mode" }
+            - name: "DUTY_ON1"
+              bit_range: "28:21"
+              access: RW
+              description: "Duty_ON1 Configuration Turn On Duty Cycle (%) = {(DUTY_ON1/255) × 100}"
+            - name: "DUTY_OFF1"
+              bit_range: "20:13"
+              access: RW
+              description: "Duty_OFF1 Configuration Turn Off Duty Cycle (%) = {(DUTY_OFF1/255) × 100}"
+            - name: "DUTY_CLAMP1"
+              bit_range: "12:5"
+              access: RW
+              description: "Duty_CLAMP1 Configuration Duty Cycle for clamping (%) = {(DUTY_CLAMP1/255) ×100}"
+            - name: "DUTY_A"
+              bit_range: "4:0"
+              access: RW
+              description: "5 MSB bits for Duty Cycle A"
+        - name: "REF_PROFILES2"
+          address: 0x0096
+          access: RW
+          reset_value: 0x00000000
+          description: "REF_PROFILES2 register"
+          width_bits: 32
+          fields:
+            - name: "DUTY_A"
+              bit_range: "30:28"
+              access: RW
+              description: "3 LSB bits for Duty Cycle A Configuration Duty Cycle A (%) = {(DUTY_A/255) × 100}"
+            - name: "DUTY_B"
+              bit_range: "27:20"
+              access: RW
+              description: "Duty_B Configuration Duty Cycle B (%) = {(DUTY_B/255) × 100}"
+            - name: "DUTY_C"
+              bit_range: "19:12"
+              access: RW
+              description: "Duty_C Configuration Duty Cycle C (%) = {(DUTY_C/255) × 100}"
+            - name: "DUTY_D"
+              bit_range: "11:4"
+              access: RW
+              description: "Duty_D Configuration Duty Cycle D (%) = {(DUTY_D/255) × 100}"
+            - name: "DUTY_E"
+              bit_range: "3:0"
+              access: RW
+              description: "4 MSB bits for Duty Cycle E"
+        - name: "REF_PROFILES3"
+          address: 0x0098
+          access: RW
+          reset_value: 0x00000000
+          description: "REF_PROFILES3 register"
+          width_bits: 32
+          fields:
+            - name: "DUTY_E"
+              bit_range: "30:27"
+              access: RW
+              description: "4 LSB bits for Duty Cycle E Configuration Duty Cycle E (%) = {(DUTY_E/255) × 100}"
+            - name: "DUTY_ON2"
+              bit_range: "26:19"
+              access: RW
+              description: "Duty_ON2 Configuration Turn On Duty Cycle (%) = {(DUTY_ON2/255) × 100}"
+            - name: "DUTY_OFF2"
+              bit_range: "18:11"
+              access: RW
+              description: "Duty_OFF2 Configuration Turn Off Duty Cycle (%) = {(DUTY_OFF2/255) × 100}"
+            - name: "DUTY_CLAMP2"
+              bit_range: "10:3"
+              access: RW
+              description: "Duty_CLAMP2 Configuration Duty Cycle for clamping (%) = {(DUTY_CLAMP2/255) × 100}"
+            - name: "DUTY_HYS"
+              bit_range: "2:1"
+              access: RW
+              description: "Duty hysteresis"
+              enumerations:
+                - { value: 0, name: "0%" }
+                - { value: 1, name: "0.8%" }
+                - { value: 2, name: "2%" }
+                - { value: 3, name: "4%" }
+        - name: "REF_PROFILES4"
+          address: 0x009A
+          access: RW
+          reset_value: 0x00000000
+          description: "REF_PROFILES4 register"
+          width_bits: 32
+          fields:
+            - name: "REF_OFF1"
+              bit_range: "30:23"
+              access: RW
+              description: "Turn off ref Configuration Turn off reference (% of Maximum Reference) = {(REF_OFF1/255) × 100}"
+            - name: "REF_CLAMP1"
+              bit_range: "22:15"
+              access: RW
+              description: "Ref Clamp1 Configuration Clamp Ref (% of Maximum Reference) = {(REF_CLAMP1/255) × 100}"
+            - name: "REF_A"
+              bit_range: "14:7"
+              access: RW
+              description: "Ref A configuration Ref A (% of Maximum Reference) = {(REF_A/255) × 100}"
+            - name: "REF_B"
+              bit_range: "6:0"
+              access: RW
+              description: "7 MSB of REF_B configuration"
+        - name: "REF_PROFILES5"
+          address: 0x009C
+          access: RW
+          reset_value: 0x00000000
+          description: "REF_PROFILES5 register"
+          width_bits: 32
+          fields:
+            - name: "REF_B"
+              bit_range: "30"
+              access: RW
+              description: "1 LSB of REF_B configuration Ref B(% of Maximum Reference) = {(REF_B/255) × 100}"
+            - name: "REF_C"
+              bit_range: "29:22"
+              access: RW
+              description: "Ref C configuration Ref C (% of Maximum Reference) = {(REF_C/255) × 100}"
+            - name: "REF_D"
+              bit_range: "21:14"
+              access: RW
+              description: "Ref D configuration Ref D (% of Maximum Reference) = {(REF_D/255) × 100}"
+            - name: "REF_E"
+              bit_range: "13:6"
+              access: RW
+              description: "Ref E Configuration Ref E(% of Maximum Reference) = {(REF_E/255)*100}"
+        - name: "REF_PROFILES6"
+          address: 0x009E
+          access: RW
+          reset_value: 0x00000000
+          description: "REF_PROFILES6 register"
+          width_bits: 32
+          fields:
+            - name: "REF_OFF2"
+              bit_range: "30:23"
+              access: RW
+              description: "Turn off Ref Configuration Turn off Ref (% of Maximum Reference)) = {(REF_OFF2/255) × 100}"
+            - name: "REF_CLAMP2"
+              bit_range: "22:15"
+              access: RW
+              description: "Clamp Ref Configuration Clamp Ref (% of Maximum Reference) = {(REF_CLAMP2/255) ×100}"
+        - name: "INT_ALGO_1"
+          address: 0x00A0
+          access: RW
+          reset_value: 0x00000000
+          description: "INT_ALGO_1 register"
+          width_bits: 32
+          fields:
+            - name: "ACTIVE_BRAKE_SPEED_DELTA_LIMIT_EXIT"
+              bit_range: "30:29"
+              access: RW
+              description: "Speed Reference difference (% of MAX_SPEED) to come out of Active Brake state"
+              enumerations:
+                - { value: 0, name: "2.5%" }
+                - { value: 1, name: "5%" }
+                - { value: 2, name: "7.5%" }
+                - { value: 3, name: "10%" }
+            - name: "SPEED_PIN_GLITCH_FILTER"
+              bit_range: "28:27"
+              access: RW
+              description: "Glitch filter applied on SPEED/WAKE pin in PWM and Frequency input mode"
+              enumerations:
+                - { value: 0, name: "No Glitch Filter" }
+                - { value: 1, name: "0.2 µs" }
+                - { value: 2, name: "0.5 µs" }
+                - { value: 3, name: "1.0 µs" }
+            - name: "FAST_ISD_EN"
+              bit_range: "26"
+              access: RW
+              description: "Enable fast speed detection during ISD"
+              enumerations:
+                - { value: 0, name: "Disable Fast ISD" }
+                - { value: 1, name: "Enable Fast ISD" }
+            - name: "ISD_STOP_TIME"
+              bit_range: "25:24"
+              access: RW
+              description: "Persistence time for declaring motor has stopped"
+              enumerations:
+                - { value: 0, name: "1 ms" }
+                - { value: 1, name: "5 ms" }
+                - { value: 2, name: "50 ms" }
+                - { value: 3, name: "100 ms" }
+            - name: "ISD_RUN_TIME"
+              bit_range: "23:22"
+              access: RW
+              description: "Persistence time for declaring motor is running"
+              enumerations:
+                - { value: 0, name: "1 ms" }
+                - { value: 1, name: "5 ms" }
+                - { value: 2, name: "50 ms" }
+                - { value: 3, name: "100 ms" }
+            - name: "ISD_TIMEOUT"
+              bit_range: "21:20"
+              access: RW
+              description: "Timeout in case ISD is unable to reliably detect speed or direction"
+              enumerations:
+                - { value: 0, name: "500ms" }
+                - { value: 1, name: "750 ms" }
+                - { value: 2, name: "1000 ms" }
+                - { value: 3, name: "2000 ms" }
+            - name: "AUTO_HANDOFF_MIN_BEMF"
+              bit_range: "19:17"
+              access: RW
+              description: "Minimum BEMF for auto handoff"
+              enumerations:
+                - { value: 0, name: "0 mV" }
+                - { value: 1, name: "100 mV" }
+                - { value: 2, name: "200 mV" }
+                - { value: 3, name: "500 mV" }
+                - { value: 4, name: "1000 mV" }
+                - { value: 5, name: "2000 mV" }
+                - { value: 6, name: "2500 mV" }
+                - { value: 7, name: "3000 mV" }
+            - name: "MPET_OPEN_LOOP_CURR_REF"
+              bit_range: "10:8"
+              access: RW
+              description: "Open Loop Current Reference for MPET (% of BASE_CURRENT)"
+              enumerations:
+                - { value: 0, name: "10%" }
+                - { value: 1, name: "20%" }
+                - { value: 2, name: "30%" }
+                - { value: 3, name: "40%" }
+                - { value: 4, name: "50%" }
+                - { value: 5, name: "60%" }
+                - { value: 6, name: "70%" }
+                - { value: 7, name: "80%" }
+            - name: "MPET_OPEN_LOOP_SPEED_REF"
+              bit_range: "7:6"
+              access: RW
+              description: "Open Loop Speed Reference for MPET (% of MAXIMUM_SPEED)"
+              enumerations:
+                - { value: 0, name: "15%" }
+                - { value: 1, name: "25%" }
+                - { value: 2, name: "35%" }
+                - { value: 3, name: "50%" }
+            - name: "MPET_OPEN_LOOP_SLEW_RATE"
+              bit_range: "5:3"
+              access: RW
+              description: "Open loop acceleration for MPET"
+              enumerations:
+                - { value: 0, name: "0.1 Hz/s" }
+                - { value: 1, name: "0.5 Hz/s" }
+                - { value: 2, name: "1 Hz/s" }
+                - { value: 3, name: "2 Hz/s" }
+                - { value: 4, name: "3 Hz/s" }
+                - { value: 5, name: "5 Hz/s" }
+                - { value: 6, name: "10 Hz/s" }
+                - { value: 7, name: "20 Hz/s" }
+            - name: "REV_DRV_OPEN_LOOP_DEC"
+              bit_range: "2:0"
+              access: RW
+              description: "% of open loop acceleration to be applied during open loop deceleration in reverse drive"
+              enumerations:
+                - { value: 0, name: "50%" }
+                - { value: 1, name: "60%" }
+                - { value: 2, name: "70%" }
+                - { value: 3, name: "80%" }
+                - { value: 4, name: "90%" }
+                - { value: 5, name: "100%" }
+                - { value: 6, name: "125%" }
+                - { value: 7, name: "150%" }
+        - name: "INT_ALGO_2"
+          address: 0x00A2
+          access: RW
+          reset_value: 0x00000000
+          description: "INT_ALGO_2 register"
+          width_bits: 32
+          fields:
+            - name: "FLUX_WEAKENING_KP"
+              bit_range: "30:21"
+              access: RW
+              description: "10-bit value for flux weakening Kp FLUX_WEAKENING_KP is divided in 2 sections SCALE(9:8) and VALUE(7:0) Kp = 0.1 × VALUE / 10^SCALE."
+            - name: "FLUX_WEAKENING_KI"
+              bit_range: "20:11"
+              access: RW
+              description: "10-bit value for flux weakening Ki FLUX_WEAKENING_KI is divided in 2 sections SCALE(9:8) and VALUE(7:0) Ki = 10.0 × VALUE / 10^SCALE)."
+            - name: "FLUX_WEAKENING_EN"
+              bit_range: "10"
+              access: RW
+              description: "Flux Weakening Enable"
+              enumerations:
+                - { value: 0, name: "Flux Weakening Disabled" }
+                - { value: 1, name: "Flux Weakening Enabled" }
+            - name: "CL_SLOW_ACC"
+              bit_range: "9:6"
+              access: RW
+              description: "Close loop acceleration when estimator is not yet fully aligned just after transition to closed loop Speed Mode ( Hz/s) Power Mode (W/s) Current Mode (A/s) Voltage Mode(0.1% modulation index per second)"
+            - name: "ACTIVE_BRAKE_BUS_CURRENT_SLEW_RATE"
+              bit_range: "5:3"
+              access: RW
+              description: "Bus Current slew rate during active braking (A/s)"
+              enumerations:
+                - { value: 0, name: "10 A/s" }
+                - { value: 1, name: "50 A/s" }
+                - { value: 2, name: "100 A/s" }
+                - { value: 3, name: "250 A/s" }
+                - { value: 4, name: "500 A/s" }
+                - { value: 5, name: "1000 A/s" }
+                - { value: 6, name: "5000 A/s" }
+                - { value: 7, name: "No Limit" }
+            - name: "MPET_KE_MEAS_PARAMETER_SELECT"
+              bit_range: "1"
+              access: RW
+              description: "MPET parameters selection"
+              enumerations:
+                - { value: 0, name: "Configured parameters for normal motor operation (OL_ACC_A1, OL_ACC_A2 for slew rate, OL_ILIMIT for current reference and OPN_CL_HANDOFF_THR for speed reference)." }
+                - { value: 1, name: "MPET specific parameters (MPET_OPEN_LOOP_SLEW_RATE for slew rate, MPET_OPEN_LOOP_CURR_REF for current reference, MPET_OPEN_LOOP_SPEED_REF for speed reference)." }
+            - name: "IPD_HIGH_RESOLUTION_EN"
+              bit_range: "0"
+              access: RW
+              description: "IPD high resolution enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+        - name: "PIN_CONFIG"
+          address: 0x00A4
+          access: RW
+          reset_value: 0x00000000
+          description: "PIN_CONFIG register"
+          width_bits: 32
+          fields:
+            - name: "FLUX_WEAKENING_CURRENT_RATIO"
+              bit_range: "30:28"
+              access: RW
+              description: "Max value of Flux Weakening Current Reference as % of ILIMIT"
+              enumerations:
+                - { value: 0, name: "Only circular limit in place" }
+                - { value: 1, name: "80%" }
+                - { value: 2, name: "70%" }
+                - { value: 3, name: "60%" }
+                - { value: 4, name: "50%" }
+                - { value: 5, name: "40%" }
+                - { value: 6, name: "30%" }
+                - { value: 7, name: "20%" }
+            - name: "VdcFilterDisable"
+              bit_range: "27"
+              access: RW
+              description: "Vdc filter disable"
+              enumerations:
+                - { value: 0, name: "Vdc filter Enable" }
+                - { value: 1, name: "Vdc filter Disable" }
+            - name: "LEAD_ANGLE"
+              bit_range: "26:22"
+              access: RW
+              description: "Lead Angle (deg) 0- 15 = 1 × Bit Value 15 - 31 = 2 × (Bit Value -15) + 15"
+              enumerations:
+                - { value: 21, name: "1 × Bit Value 15 -" }
+                - { value: 49, name: "2 × (Bit Value -15) + 15" }
+            - name: "MAX_POWER"
+              bit_range: "21:11"
+              access: RW
+              description: "Maximum power (Watts) 0- 1023 = 1 × Bit Value 1024 - 2047 = 2 × (Bit Value -1024) + 1024"
+              enumerations:
+                - { value: 4131, name: "1 × Bit Value 1024 -" }
+                - { value: 8263, name: "2 × (Bit Value -1024) + 1024" }
+            - name: "FG_IDLE_CONFIG"
+              bit_range: "10:9"
+              access: RW
+              description: "FG Configuration During Stop"
+              enumerations:
+                - { value: 0, name: "FG continues and end state not defined, provided FG_CONFIG (defining FG during coasting)" }
+                - { value: 1, name: "FG is Hi-Z (Externally Pulled up)" }
+                - { value: 2, name: "FG is pulled to Low" }
+                - { value: 3, name: "FG is Hi-Z (Externally Pulled up)" }
+            - name: "FG_FAULT_CONFIG"
+              bit_range: "8:7"
+              access: RW
+              description: "FG signal behavior during fault"
+              enumerations:
+                - { value: 0, name: "FG is Hi-Z (Externally Pulled up)" }
+                - { value: 1, name: "FG is Hi-Z (Externally Pulled up)" }
+                - { value: 2, name: "FG is pulled to Low" }
+                - { value: 3, name: "FG active till BEMF drops below BEMF threshold defined by FG_BEMF_THR if FG_CONFIG is1" }
+            - name: "BRAKE_PIN_MODE"
+              bit_range: "5"
+              access: RW
+              description: "Brake Pin Mode"
+              enumerations:
+                - { value: 0, name: "Low side Brake" }
+                - { value: 1, name: "Reserved" }
+            - name: "BRAKE_INPUT"
+              bit_range: "3:2"
+              access: RW
+              description: "Brake pin override"
+              enumerations:
+                - { value: 0, name: "Hardware Pin BRAKE" }
+                - { value: 1, name: "Override pin and brake according to BRAKE_PIN_MODE" }
+                - { value: 2, name: "Override pin and do not brake / align" }
+                - { value: 3, name: "Hardware Pin BRAKE" }
+            - name: "SPEED_MODE"
+              bit_range: "1:0"
+              access: RW
+              description: "Configure Reference Command mode from Speed pin"
+              enumerations:
+                - { value: 0, name: "Analog Mode" }
+                - { value: 1, name: "Controlled by Duty Cycle of SPEED Input Pin" }
+                - { value: 2, name: "Register Override mode" }
+                - { value: 3, name: "Controlled by Frequency of SPEED Input Pin" }
+        - name: "DEVICE_CONFIG1"
+          address: 0x00A6
+          access: RW
+          reset_value: 0x00000000
+          description: "DEVICE_CONFIG1 register"
+          width_bits: 32
+          fields:
+            - name: "MTPA_EN"
+              bit_range: "30"
+              access: RW
+              description: "Enable Maximum Torque Per Ampere Operation"
+              enumerations:
+                - { value: 0, name: "MTPA disabled" }
+                - { value: 1, name: "MTPA enabled" }
+            - name: "I2C_SLAVE_ADDR"
+              bit_range: "26:20"
+              access: RW
+              description: "I2C slave address"
+            - name: "SLEW_RATE_I2C_PINS"
+              bit_range: "4:3"
+              access: RW
+              description: "Slew Rate Control for I2C Pins 0h = 4.8 mA 1h = 3.9 mA 2h = 1.86 mA 3h = 30.8 mA"
+              enumerations:
+                - { value: 0, name: "4.8 mA" }
+                - { value: 1, name: "3.9 mA" }
+                - { value: 2, name: "1.86 mA" }
+                - { value: 3, name: "30.8 mA" }
+            - name: "PULLUP_ENABLE"
+              bit_range: "2"
+              access: RW
+              description: "Internal Pull up Enable for nFault and FG Pins"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "BUS_VOLT"
+              bit_range: "1:0"
+              access: RW
+              description: "Maximum DC Bus Voltage Configuration (V)"
+              enumerations:
+                - { value: 0, name: "15 V" }
+                - { value: 1, name: "30 V" }
+                - { value: 2, name: "60 V" }
+                - { value: 3, name: "Not defined" }
+        - name: "DEVICE_CONFIG2"
+          address: 0x00A8
+          access: RW
+          reset_value: 0x00000000
+          description: "DEVICE_CONFIG2 register"
+          width_bits: 32
+          fields:
+            - name: "SLEEP_ENTRY_TIME"
+              bit_range: "15:14"
+              access: RW
+              description: "Device enters sleep mode when input source is held at or below the sleep entry threshold for SLEEP_ENTRY_TIME"
+              enumerations:
+                - { value: 0, name: "Sleep entry when SPEED pin remains low for 50µs" }
+                - { value: 1, name: "Sleep entry when SPEED pin remains low for 200µs" }
+                - { value: 2, name: "Sleep entry when SPEED pin remains low for 20ms" }
+                - { value: 3, name: "Sleep entry when SPEED pin remains low for 200ms" }
+            - name: "DYNAMIC_VOLTAGE_GAIN_EN"
+              bit_range: "12"
+              access: RW
+              description: "Adjust voltage gain at 1ms rate for optimal voltage resolution at all voltage levels"
+              enumerations:
+                - { value: 0, name: "Dynamic Voltage Gain is Disabled" }
+                - { value: 1, name: "Dynamic Voltage Gain is Enabled" }
+            - name: "DEV_MODE"
+              bit_range: "11"
+              access: RW
+              description: "Device mode select"
+              enumerations:
+                - { value: 0, name: "Standby Mode" }
+                - { value: 1, name: "Sleep Mode" }
+            - name: "CLK_SEL"
+              bit_range: "10:9"
+              access: RW
+              description: "Clock Source"
+              enumerations:
+                - { value: 0, name: "Internal Oscillator" }
+                - { value: 1, name: "N/A" }
+                - { value: 2, name: "NA" }
+                - { value: 3, name: "External Clock input" }
+            - name: "EXT_CLK_EN"
+              bit_range: "8"
+              access: RW
+              description: "Enable External Clock mode"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "EXT_CLK_CONFIG"
+              bit_range: "7:5"
+              access: RW
+              description: "External Clock Configuration"
+              enumerations:
+                - { value: 0, name: "8KHz" }
+                - { value: 1, name: "16KHz" }
+                - { value: 2, name: "32KHz" }
+                - { value: 3, name: "64KHz" }
+                - { value: 4, name: "128 KHz" }
+                - { value: 5, name: "256 KHz" }
+                - { value: 6, name: "512KHz" }
+                - { value: 7, name: "1024 KHz" }
+            - name: "EXT_WD_EN"
+              bit_range: "4"
+              access: RW
+              description: "Enable external Watch Dog"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "EXT_WD_CONFIG"
+              bit_range: "3:2"
+              access: RW
+              description: "External Watchdog Configuration in I2C mode 0h = 1s 1h = 2s 2h = 5s 3h = 10s"
+              enumerations:
+                - { value: 0, name: "1s" }
+                - { value: 1, name: "2s" }
+                - { value: 2, name: "5s" }
+                - { value: 3, name: "10s" }
+            - name: "EXT_WD_FAULT_MODE"
+              bit_range: "0"
+              access: RW
+              description: "External Watchdog Fault Mode"
+              enumerations:
+                - { value: 0, name: "Report Only" }
+                - { value: 1, name: "Latch with Hi-z" }
+        - name: "PERI_CONFIG1"
+          address: 0x00AA
+          access: RW
+          reset_value: 0x40000000
+          description: "PERI_CONFIG1 register"
+          width_bits: 32
+          fields:
+            - name: "SPREAD_SPECTRUM_MODULATION_DIS"
+              bit_range: "30"
+              access: RW
+              description: "Spread Spectrum Modulation Disable"
+              enumerations:
+                - { value: 0, name: "SSM is Enabled" }
+                - { value: 1, name: "SSM is Disabled" }
+            - name: "DIG_DEAD_TIME"
+              bit_range: "29:26"
+              access: RW
+              description: "Dead time"
+            - name: "BUS_CURRENT_LIMIT"
+              bit_range: "25:22"
+              access: RW
+              description: "Bus Current Limit (% of BASE_CURRENT)"
+            - name: "BUS_CURRENT_LIMIT_ENABLE"
+              bit_range: "21"
+              access: RW
+              description: "Bus Current Limit Enable"
+              enumerations:
+                - { value: 0, name: "Disable" }
+                - { value: 1, name: "Enable" }
+            - name: "DIR_INPUT"
+              bit_range: "20:19"
+              access: RW
+              description: "DIR pin override"
+              enumerations:
+                - { value: 0, name: "Hardware Pin DIR" }
+                - { value: 1, name: "Override DIR pin with clockwise rotation OUTA-OUTB-OUTC" }
+                - { value: 2, name: "Override DIR pin with counter clockwise rotation OUTA-OUTC OUTB" }
+                - { value: 3, name: "Hardware Pin DIR" }
+            - name: "DIR_CHANGE_MODE"
+              bit_range: "18"
+              access: RW
+              description: "Response to change of DIR pin status"
+              enumerations:
+                - { value: 0, name: "Follow motor stop options and ISD routine on detecting DIR change" }
+                - { value: 1, name: "Change the direction through Reverse Drive while continuously driving the motor" }
+            - name: "ACTIVE_BRAKE_SPEED_DELTA_LIMIT_ENTRY"
+              bit_range: "16:13"
+              access: RW
+              description: "Speed Reference difference(% of MAX_SPEED) to enter Active Brake state"
+            - name: "ACTIVE_BRAKE_MOD_INDEX_LIMIT"
+              bit_range: "12:10"
+              access: RW
+              description: "Modulation Index limit below which active braking will be applied"
+              enumerations:
+                - { value: 0, name: "0%" }
+                - { value: 1, name: "40%" }
+                - { value: 2, name: "50%" }
+                - { value: 3, name: "60%" }
+                - { value: 4, name: "70%" }
+                - { value: 5, name: "80%" }
+                - { value: 6, name: "90%" }
+                - { value: 7, name: "100%" }
+            - name: "SPD_RANGE_SELECT"
+              bit_range: "9"
+              access: RW
+              description: "SPEED/WAKE pin PWM input frequency selection"
+              enumerations:
+                - { value: 0, name: "325Hz to 100KHz speed PWM input" }
+                - { value: 1, name: "10Hz to 325Hz speed PWM input" }
+            - name: "FLUX_WEAKENING_REFERENCE"
+              bit_range: "7:6"
+              access: RW
+              description: "Modulation Index Reference to be tracked in Flux Weakening mode"
+              enumerations:
+                - { value: 0, name: "70%" }
+                - { value: 1, name: "80%" }
+                - { value: 2, name: "90%" }
+                - { value: 3, name: "95%" }
+            - name: "CTRL_MODE"
+              bit_range: "5:4"
+              access: RW
+              description: "Control mode"
+              enumerations:
+                - { value: 0, name: "Speed Control" }
+                - { value: 1, name: "Power Control" }
+                - { value: 2, name: "Current Control" }
+                - { value: 3, name: "Modulation index Control" }
+            - name: "SALIENCY_PERCENTAGE"
+              bit_range: "3:0"
+              access: RW
+              description: "Saliency Percentage calculated as ((Lq-Ld) × 100)/(4 × (Lq+Ld))"
+        - name: "GD_CONFIG1"
+          address: 0x00AC
+          access: RW
+          reset_value: 0x00000000
+          description: "GD_CONFIG1 register"
+          width_bits: 32
+          fields:
+            - name: "BST_CHRG_TIME"
+              bit_range: "25:24"
+              access: RW
+              description: "Bootstrap Capacitor Charging Time"
+              enumerations:
+                - { value: 0, name: "0 ms" }
+                - { value: 1, name: "3 ms" }
+                - { value: 2, name: "6 ms" }
+                - { value: 3, name: "12 ms" }
+            - name: "SNS_FLT_MODE"
+              bit_range: "23"
+              access: RW
+              description: "Sense Over Current Fault Mode"
+              enumerations:
+                - { value: 0, name: "Latch Mode" }
+                - { value: 1, name: "Retry after tLCK_RETRY" }
+            - name: "VDS_FLT_MODE"
+              bit_range: "22"
+              access: RW
+              description: "VDS Over Current Fault Mode"
+              enumerations:
+                - { value: 0, name: "Latch Mode" }
+                - { value: 1, name: "Retry after tLCK_RETRY" }
+            - name: "BST_UV_MODE"
+              bit_range: "21"
+              access: RW
+              description: "BST Under Voltage Fault Mode"
+              enumerations:
+                - { value: 0, name: "Latch Mode" }
+                - { value: 1, name: "Retry after tLCK_RETRY" }
+            - name: "GVDD_UV_MODE"
+              bit_range: "20"
+              access: RW
+              description: "GVDD Under Voltage Fault Mode"
+              enumerations:
+                - { value: 0, name: "Latch Mode" }
+                - { value: 1, name: "Retry after tLCK_RETRY" }
+            - name: "DIS_BST_FLT"
+              bit_range: "16"
+              access: RW
+              description: "Disable BST Fault"
+              enumerations:
+                - { value: 0, name: "Enable BST Fault" }
+                - { value: 1, name: "Disable BST Fault" }
+            - name: "OTS_AUTO_RECOVERY"
+              bit_range: "15"
+              access: RW
+              description: "OTS Auto recovery"
+              enumerations:
+                - { value: 0, name: "OTS Latched Fault" }
+                - { value: 1, name: "OTS Auto Recovery" }
+            - name: "DIS_SNS_FLT"
+              bit_range: "9"
+              access: RW
+              description: "Disable Sense Fault"
+              enumerations:
+                - { value: 0, name: "Enable SNS OCP Fault" }
+                - { value: 1, name: "Disable SNS OCP Fault" }
+            - name: "DIS_VDS_FLT"
+              bit_range: "8"
+              access: RW
+              description: "Disable VDS Fault"
+              enumerations:
+                - { value: 0, name: "Enable VDS Fault" }
+                - { value: 1, name: "Disable VDS Fault" }
+            - name: "SEL_VDS_LVL"
+              bit_range: "6:3"
+              access: RW
+              description: "Select the VDS_OCP Levels"
+            - name: "CSA_GAIN"
+              bit_range: "1:0"
+              access: RW
+              description: "Current Sense Amplifier (CSA) Gain"
+              enumerations:
+                - { value: 0, name: "5 V/V" }
+                - { value: 1, name: "10 V/V" }
+                - { value: 2, name: "20 V/V" }
+                - { value: 3, name: "40 V/V" }
+        - name: "GD_CONFIG2"
+          address: 0x00AE
+          access: RW
+          reset_value: 0x00000000
+          description: "GD_CONFIG2 register"
+          width_bits: 32
+          fields:
+            - name: "BASE_CURRENT"
+              bit_range: "14:0"
+              access: RW
+              description: "Base current (15 bit value) calculated based on gain settings Base Current in Ampere = 1.5/(RSENSE × CSA_GAIN) BASE_CURRENT = Base Current in Ampere × 32768/1200 Example: for 15A, enter 15 × 32768 / 1200"
+              enumerations:
+                - { value: 14, name: "1.5/(RSENSE × CSA_GAIN) BASE_CURRENT = Base Current in Ampere × 32768/1200 Example: for 15A, enter 15 × 32768 / 1200" }
+
+    - name: "RAM (Volatile) Registers"
+      base_address: 0x00E0
+      registers:
+        - name: "GATE_DRIVER_FAULT_STATUS"
+          address: 0x00E0
+          access: R
+          reset_value: 0x00000000
+          description: "GATE_DRIVER_FAULT_STATUS register"
+          width_bits: 32
+          fields:
+            - name: "DRIVER_FAULT"
+              bit_range: "31"
+              access: R
+              description: "Logic OR of driver fault registers"
+              enumerations:
+                - { value: 0, name: "No Gate Driver fault condition is detected" }
+                - { value: 1, name: "Gate Driver fault condition is detected" }
+            - name: "OTS_FAULT"
+              bit_range: "29"
+              access: R
+              description: "Over Temperature Fault"
+              enumerations:
+                - { value: 0, name: "No overtemperature warning / shutdown is detected" }
+                - { value: 1, name: "Overtemperature warning / shutdown is detected" }
+            - name: "OCP_VDS_FAULT"
+              bit_range: "28"
+              access: R
+              description: "Overcurrent VDS Fault status"
+              enumerations:
+                - { value: 0, name: "No overcurrent condition is detected" }
+                - { value: 1, name: "Overcurrent condition is detected" }
+            - name: "OCP_SNS_FAULT"
+              bit_range: "27"
+              access: R
+              description: "Overcurrent Sense Fault status"
+              enumerations:
+                - { value: 0, name: "No overcurrent condition is detected" }
+                - { value: 1, name: "Overcurrent condition is detected" }
+            - name: "BST_UV_FAULT"
+              bit_range: "26"
+              access: R
+              description: "Boot Strap UV protection status"
+              enumerations:
+                - { value: 0, name: "No BST undervoltage condition is detected on VM" }
+                - { value: 1, name: "BST undervoltage condition is detected on VM" }
+            - name: "GVDD_UV_FLT"
+              bit_range: "25"
+              access: R
+              description: "GVDD UV fault status"
+              enumerations:
+                - { value: 0, name: "No GVDD undervoltage condition is detected on VM" }
+                - { value: 1, name: "GVDD undervoltage condition is detected on VM" }
+            - name: "DRV_OFF"
+              bit_range: "24"
+              access: R
+              description: "DRV OFF STATUS"
+              enumerations:
+                - { value: 0, name: "DRV is ON" }
+                - { value: 1, name: "DRVOff state detected" }
+        - name: "CONTROLLER_FAULT_STATUS"
+          address: 0x00E2
+          access: R
+          reset_value: 0x00000000
+          description: "CONTROLLER_FAULT_STATUS register"
+          width_bits: 32
+          fields:
+            - name: "CONTROLLER_FAULT"
+              bit_range: "31"
+              access: R
+              description: "Logic OR of Controller FAULT status registers"
+            - name: "IPD_FREQ_FAULT"
+              bit_range: "29"
+              access: R
+              description: "Indicates IPD frequency fault"
+            - name: "IPD_T1_FAULT"
+              bit_range: "28"
+              access: R
+              description: "Indicates IPD T1 fault"
+            - name: "BUS_CURRENT_LIMIT_STATUS"
+              bit_range: "26"
+              access: R
+              description: "Indicates status of Bus Current limit"
+            - name: "MPET_BEMF_FAULT"
+              bit_range: "24"
+              access: R
+              description: "Indicates error during BEMF constant measurement"
+            - name: "ABN_SPEED"
+              bit_range: "23"
+              access: R
+              description: "Indicates Abnormal speed motor lock condition"
+            - name: "ABN_BEMF"
+              bit_range: "22"
+              access: R
+              description: "Indicates Abnormal BEMF motor lock condition"
+            - name: "NO_MTR"
+              bit_range: "21"
+              access: R
+              description: "Indicates No Motor fault"
+            - name: "MTR_LCK"
+              bit_range: "20"
+              access: R
+              description: "Indicates when one of the motor lock is triggered"
+            - name: "LOCK_LIMIT"
+              bit_range: "19"
+              access: R
+              description: "Indicates Lock Ilimit fault"
+            - name: "HW_LOCK_LIMIT"
+              bit_range: "18"
+              access: R
+              description: "Indicates Hardware Lock Ilimit fault"
+            - name: "DCBUS_UNDER_VOLTAGE"
+              bit_range: "17"
+              access: R
+              description: "Indicates DC bus undervoltage fault"
+            - name: "DCBUS_OVER_VOLTAGE"
+              bit_range: "16"
+              access: R
+              description: "Indicates DC bus overvoltage fault"
+            - name: "SPEED_LOOP_SATURATION"
+              bit_range: "15"
+              access: R
+              description: "Indicates speed loop saturation"
+            - name: "CURRENT_LOOP_SATURATION"
+              bit_range: "14"
+              access: R
+              description: "Indicates current loop saturation"
+            - name: "WATCHDOG_FAULT"
+              bit_range: "3"
+              access: R
+              description: "indicates Watchdog fault"
+        - name: "ALGO_STATUS"
+          address: 0x00E4
+          access: R
+          reset_value: 0x00000000
+          description: "ALGO_STATUS register"
+          width_bits: 32
+          fields:
+            - name: "VOLT_MAG"
+              bit_range: "31:16"
+              access: R
+              description: "16-bit value indicating applied Modulation index Modulation index applied = VOLT_MAG * 100 / 32768 %"
+              enumerations:
+                - { value: 237, name: "VOLT_MAG * 100 / 32768 %" }
+            - name: "DUTY_CMD"
+              bit_range: "15:4"
+              access: R
+              description: "12-bit value indicating decoded Duty command in PWM/Analog mode DUTY_CMD (%) = DUTY_CMD/4096 * 100%."
+            - name: "SYS_ENABLE_FLAG"
+              bit_range: "2"
+              access: R
+              description: "1 indicates GUI can control the register 0 indicates GUI is still copying default parameters from shadow memory"
+        - name: "MTR_PARAMS"
+          address: 0x00E6
+          access: R
+          reset_value: 0x00000000
+          description: "MTR_PARAMS register"
+          width_bits: 32
+          fields:
+            - name: "MOTOR_BEMF_CONST"
+              bit_range: "23:16"
+              access: R
+              description: "8-bit value indicating measured BEMF constant"
+        - name: "ALGO_STATUS_MPET"
+          address: 0x00E8
+          access: R
+          reset_value: 0x00000000
+          description: "ALGO_STATUS_MPET register"
+          width_bits: 32
+          fields:
+            - name: "MPET_KE_STATUS"
+              bit_range: "29"
+              access: R
+              description: "Indicates status of BEMF constant measurement"
+            - name: "MPET_MECH_STATUS"
+              bit_range: "28"
+              access: R
+              description: "Indicates status of mechanical parameter measurement"
+            - name: "MPET_PWM_FREQ"
+              bit_range: "27:24"
+              access: R
+              description: "4-bit value indicating PWM frequency used during BEMF constant measurement"
+        - name: "ALGO_CTRL1"
+          address: 0x00EA
+          access: RW
+          reset_value: 0x00000000
+          description: "ALGO_CTRL1 register"
+          width_bits: 32
+          fields:
+            - name: "EEPROM_WRT"
+              bit_range: "31"
+              access: RW
+              description: "Write the configuration to EEPROM"
+            - name: "EEPROM_READ"
+              bit_range: "30"
+              access: RW
+              description: "Read the default configuration from EEPROM"
+            - name: "CLR_FLT"
+              bit_range: "29"
+              access: RW
+              description: "Clears all faults"
+            - name: "CLR_FLT_RETRY_COUNT"
+              bit_range: "28"
+              access: RW
+              description: "Clears fault retry count"
+            - name: "EEPROM_WRITE_ACCESS_KEY"
+              bit_range: "27:20"
+              access: RW
+              description: "EEPROM write access key"
+            - name: "WATCHDOG_TICKLE"
+              bit_range: "10"
+              access: RW
+              description: "RAM bit to tickle watchdog in I2C mode. This bit should be written to 1b by external controller with in every EXT_WD_CONFIG. MCF8329 will reset this bit to 0b."
+            - name: "FLUX_MODE_REFERENCE"
+              bit_range: "9:0"
+              access: RW
+              description: "Sets ID Ref (% of BASE_CURRENT) when motor is in closed loop operation idRef = (FLUX_MODE_REFERENCE/500) * BASE_CURRENT if FLUX_MODE_REFERENCE idRef = (FLUX_MODE_REFERENCE - 1024)/500 * BASE_CURRENT if FLUX_MODE_REFERENCE > 524 Valid values are 0 to 500 and 524 to 1024"
+              enumerations:
+                - { value: 239, name: "(FLUX_MODE_REFERENCE/500) * BASE_CURRENT if FLUX_MODE_REFERENCE idR" }
+                - { value: 239, name: "(FLUX_MODE_REFERENCE - 1024)/500 * BASE_CURRENT if FLUX_MODE_REFERENCE > 524 Valid values are 0 to 500 and 524 to 1024" }
+        - name: "ALGO_DEBUG1"
+          address: 0x00EC
+          access: RW
+          reset_value: 0x00000000
+          description: "ALGO_DEBUG1 register"
+          width_bits: 32
+          fields:
+            - name: "SPEED_OVER_RIDE"
+              bit_range: "31"
+              access: RW
+              description: "Use to control the SPEED_MODE bits. If SPEED_OVER_RIDE = '1', Duty command can be written by the user through I2C serial interface."
+              enumerations:
+                - { value: 222, name: "'1', Duty command can be written by the user through I2C serial interface." }
+                - { value: 0, name: "SPEED_MODE using Analog/PWM mode" }
+                - { value: 1, name: "SPEED_MODE using DIGITAL_SPEED_CTRL" }
+            - name: "DIGITAL_SPEED_CTRL"
+              bit_range: "30:16"
+              access: RW
+              description: "Digital Duty Command through I2C If OVERRIDE = 1, then SPEED_MODE is using DIGITAL_SPEED_CTRL"
+              enumerations:
+                - { value: 222, name: "1, then SPEED_MODE is using DIGITAL_SPEED_CTRL" }
+            - name: "CLOSED_LOOP_DIS"
+              bit_range: "15"
+              access: RW
+              description: "Use to disable Closed loop"
+              enumerations:
+                - { value: 0, name: "Enable Closed Loop" }
+                - { value: 1, name: "Disable Closed loop, motor commutation in open loop" }
+            - name: "FORCE_ALIGN_EN"
+              bit_range: "14"
+              access: RW
+              description: "Force Align State Enable"
+              enumerations:
+                - { value: 0, name: "Disable Force Align state, device comes out of align state if MTR_STARTUP is selected as ALIGN or DOUBLE ALIGN" }
+                - { value: 1, name: "Enable Force Align state, device stays in align state if MTR_STARTUP is selected as ALIGN or DOUBLE ALIGN" }
+            - name: "FORCE_SLOW_FIRST_CYCLE_EN"
+              bit_range: "13"
+              access: RW
+              description: "Force Slow First Cycle Enable"
+              enumerations:
+                - { value: 0, name: "Disable Force Slow First Cycle state, device comes out of slow first cycle state if MTR_STARTUP is selected as SLOW FIRST CYCLE" }
+                - { value: 1, name: "Enable Force Slow First Cycle state, device stays in slow first cycle state if MTR_STARTUP is selected as SLOW FIRST CYCLE" }
+            - name: "FORCE_IPD_EN"
+              bit_range: "12"
+              access: RW
+              description: "Force IPD Enable"
+              enumerations:
+                - { value: 0, name: "Disable Force IPD state, device comes out of IPD state if MTR_STARTUP is selected as IPD" }
+                - { value: 1, name: "Enable Force IPD state, device stays in IPD state if MTR_STARTUP is selected as IPD" }
+            - name: "FORCE_ISD_EN"
+              bit_range: "11"
+              access: RW
+              description: "Force ISD enable"
+              enumerations:
+                - { value: 0, name: "Disable Force ISD state, device comes out of ISD state if ISD_EN is set" }
+                - { value: 1, name: "Enable Force ISD state, device stays in ISD state if ISD_EN is set" }
+            - name: "FORCE_ALIGN_ANGLE_SRC_SEL"
+              bit_range: "10"
+              access: RW
+              description: "Force Align Angle State Source Select"
+              enumerations:
+                - { value: 0, name: "Force Align Angle defined by ALIGN_ANGLE" }
+                - { value: 1, name: "Force Align Angle defined by FORCED_ALIGN_ANGLE" }
+        - name: "ALGO_DEBUG2"
+          address: 0x00EE
+          access: RW
+          reset_value: 0x00000000
+          description: "ALGO_DEBUG2 register"
+          width_bits: 32
+          fields:
+            - name: "FORCE_RECIRCULATE_STOP_SECTOR"
+              bit_range: "30:28"
+              access: RW
+              description: "use to do the recirculation at specific sector during force motor stop condition"
+              enumerations:
+                - { value: 0, name: "The last sector before stop condition" }
+                - { value: 1, name: "Sector1" }
+                - { value: 2, name: "Sector2" }
+                - { value: 3, name: "Sector3" }
+                - { value: 4, name: "Sector4" }
+                - { value: 5, name: "Sector5" }
+                - { value: 6, name: "Sector6" }
+                - { value: 7, name: "The last sector before stop condition" }
+            - name: "FORCE_RECIRCULATE_STOP_EN"
+              bit_range: "27"
+              access: RW
+              description: "Force recirculate stop Enable"
+              enumerations:
+                - { value: 0, name: "Enable Force recirculate stop" }
+                - { value: 1, name: "Disable Force recirculate stop" }
+            - name: "CURRENT_LOOP_DIS"
+              bit_range: "26"
+              access: RW
+              description: "Use to control the FORCE_VD_CURRENT_LOOP_DIS and FORCE_VQ_CURRENT_LOOP_DIS. If CURRENT_LOOP_DIS = '1', Current loop and speed loop are disabled"
+              enumerations:
+                - { value: 0, name: "Enable Current Loop" }
+                - { value: 1, name: "Disable Current Loop" }
+            - name: "FORCE_VD_CURRENT_LOOP_DIS"
+              bit_range: "25:16"
+              access: RW
+              description: "Sets Vd when current loop and speed loop are disabled If CURRENT_LOOP_DIS = 0b1, then Vd is control using FORCE_VD_CURRENT_LOOP_DIS mdRef = (FORCE_VD_CURRENT_LOOP_DIS /500) if FORCE_VD_CURRENT_LOOP_DIS (FORCE_VD_CURRENT_LOOP_DIS - 1024)/500 if FORCE_VD_CURRENT_LOOP_DIS > 524 Valid values: 0 to 500 and 524 to 1024"
+              enumerations:
+                - { value: 239, name: "(FORCE_VD_CURRENT_LOOP_DIS /500) if FORCE_VD_CURRENT_LOOP_DIS (FORCE_VD_CURRENT_LOOP_DIS - 1024)/500 if FORCE_VD_CURRENT_LOOP_DIS > 524 Valid values: 0 to 500 and 524 to 1024" }
+            - name: "FORCE_VQ_CURRENT_LOOP_DIS"
+              bit_range: "15:6"
+              access: RW
+              description: "Sets Vq when current loop and speed loop are disabled If CURRENT_LOOP_DIS = 0b1, then Vq is control using FORCE_VQ_CURRENT_LOOP_DIS mqRef = (FORCE_VQ_CURRENT_LOOP_DIS /500) if FORCE_VQ_CURRENT_LOOP_DIS (FORCE_VQ_CURRENT_LOOP_DIS - 1024)/500 if FORCE_VQ_CURRENT_LOOP_DIS > 524 Valid values: 0 to 500 and 524 to 1024"
+              enumerations:
+                - { value: 239, name: "(FORCE_VQ_CURRENT_LOOP_DIS /500) if FORCE_VQ_CURRENT_LOOP_DIS (FORCE_VQ_CURRENT_LOOP_DIS - 1024)/500 if FORCE_VQ_CURRENT_LOOP_DIS > 524 Valid values: 0 to 500 and 524 to 1024" }
+            - name: "MPET_CMD"
+              bit_range: "5"
+              access: RW
+              description: "Initiates motor parameter measurement routine when set to 1"
+            - name: "MPET_KE"
+              bit_range: "2"
+              access: RW
+              description: "Enables motor BEMF constant measurement during motor parameter measurement routine"
+              enumerations:
+                - { value: 0, name: "Disables Motor BEMF constant measurement during motor parameter measurement routine" }
+                - { value: 1, name: "Enable Motor BEMF constant measurement during motor parameter measurement routine" }
+            - name: "MPET_MECH"
+              bit_range: "1"
+              access: RW
+              description: "Enables motor mechanical parameter measurement during motor parameter measurement routine"
+              enumerations:
+                - { value: 0, name: "Disables Motor mechanical parameter measurement during motor parameter measurement routine" }
+                - { value: 1, name: "Enable Motor mechanical parameter measurement during motor parameter measurement routine" }
+            - name: "MPET_WRITE_SHADOW"
+              bit_range: "0"
+              access: RW
+              description: "Write measured parameters to shadow register when set to 1"
+        - name: "CURRENT_PI"
+          address: 0x00F0
+          access: R
+          reset_value: 0x00000000
+          description: "CURRENT_PI register"
+          width_bits: 32
+          fields:
+            - name: "CURRENT_LOOP_KI"
+              bit_range: "31:16"
+              access: R
+              description: "10 bit for current loop ki Same Scaling as CURR_LOOP_KI"
+            - name: "CURRENT_LOOP_KP"
+              bit_range: "15:0"
+              access: R
+              description: "10 bit for current loop kp Same Scaling as CURR_LOOP_KP"
+        - name: "SPEED_PI"
+          address: 0x00F2
+          access: R
+          reset_value: 0x00000000
+          description: "SPEED_PI register"
+          width_bits: 32
+          fields:
+            - name: "SPEED_LOOP_KI"
+              bit_range: "31:16"
+              access: R
+              description: "10 bit for speed loop ki Same Scaling as SPD_LOOP_KI"
+        - name: "DAC_1"
+          address: 0x00F4
+          access: RW
+          reset_value: 0x00000000
+          description: "DAC_1 register"
+          width_bits: 32
+          fields:
+            - name: "DACOUT1_ENUM_SCALING"
+              bit_range: "20:17"
+              access: RW
+              description: "Multiplication Factor for DACOUT1 Algorithm Variable extracted from the address contained in DACOUT1_VAR_ADDR multiplied with 2DACOUT1_ENUM_SCALING DACOUT1_ENUM_SCALING comes into effect only if DACOUT1_SCALING is zero"
+            - name: "DACOUT1_SCALING"
+              bit_range: "16:13"
+              access: RW
+              description: "Scaling factor for DACOUT1 Algorithm Variable extracted from the address contained in DACOUT1_VAR_ADDR scaled with DACOUT1_SCALING / 8. Actual voltage depends on DACOUT1_UNIPOLAR If DACOUT1_UNIPOLAR = 1, 0V == 0pu of algorithm Variable * DACOUT1_SCALING / 8, 3V == 1pu of algorithm Variable * DACOUT1_SCALING / 8 If DACOUT1_UNIPOLAR = 0, 0V == -1pu of algorithm Variable * DACOUT1_SCALING / 8, 3V == 1pu of algorithm Variable * DACOUT1_SCALING / 8"
+            - name: "DACOUT1_UNIPOLAR"
+              bit_range: "12"
+              access: RW
+              description: "Configures output of DACOUT1 If DACOUT1_UNIPOLAR = 1, 0V == 0pu of algorithm Variable * DACOUT1_SCALING / 16, 3V == 1pu of algorithm Variable * DACOUT1_SCALING / 16 If DACOUT1_UNIPOLAR = 0, 0V == -1pu of algorithm Variable * DACOUT1_SCALING / 16, 3V == 1pu of algorithm Variable * DACOUT1_SCALING / 16"
+              enumerations:
+                - { value: 0, name: "Bipolar (Offset of 1.5 V)" }
+                - { value: 1, name: "Unipolar (No Offset)" }
+            - name: "DACOUT1_VAR_ADDR"
+              bit_range: "11:0"
+              access: RW
+              description: "12-bit address of variable to be monitored"
+        - name: "ALGORITHM_STATE"
+          address: 0x0196
+          access: R
+          reset_value: 0x00000000
+          description: "ALGORITHM_STATE register"
+          width_bits: 16
+          fields:
+            - name: "ALGORITHM_STATE"
+              bit_range: "15:0"
+              access: R
+              description: "16-bit value indicating current state of device"
+        - name: "FG_SPEED_FDBK"
+          address: 0x019C
+          access: R
+          reset_value: 0x00000000
+          description: "FG_SPEED_FDBK register"
+          width_bits: 32
+          fields:
+            - name: "FG_SPEED_FDBK"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit unsigned value indicating absolute value of estimated rotor speed Estimated Speed = (FG_SPEED_FDBK / 27)*MAXIMUM_SPEED_HZ 2"
+              enumerations:
+                - { value: 3821, name: "(FG_SPEED_FDBK / 27)*MAXIMUM_SPEED_HZ 2" }
+        - name: "BUS_CURRENT"
+          address: 0x040E
+          access: R
+          reset_value: 0x00000000
+          description: "BUS_CURRENT register"
+          width_bits: 32
+          fields:
+            - name: "BUS_CURRENT"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating bus current. Negative value is represented in two's complement IBus = (BUS_CURRENT / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+        - name: "PHASE_CURRENT_A"
+          address: 0x043C
+          access: R
+          reset_value: 0x00000000
+          description: "PHASE_CURRENT_A register"
+          width_bits: 32
+          fields:
+            - name: "PHASE_CURRENT_A"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating measured current on Phase A. Negative value is represented in two's complement Ia = (PHASE_CURRENT_A / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)"
+              enumerations:
+                - { value: 10, name: "(PHASE_CURRENT_A / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)" }
+        - name: "PHASE_CURRENT_B"
+          address: 0x043E
+          access: R
+          reset_value: 0x00000000
+          description: "PHASE_CURRENT_B register"
+          width_bits: 32
+          fields:
+            - name: "PHASE_CURRENT_B"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating measured current on Phase B. Negative value is represented in two's complement IB = (PHASE_CURRENT_B / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)"
+              enumerations:
+                - { value: 11, name: "(PHASE_CURRENT_B / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)" }
+        - name: "PHASE_CURRENT_C"
+          address: 0x0440
+          access: R
+          reset_value: 0x00000000
+          description: "PHASE_CURRENT_C register"
+          width_bits: 32
+          fields:
+            - name: "PHASE_CURRENT_C"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating measured current on Phase C. Negative value is represented in two's complement IC = (PHASE_CURRENT_C / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)"
+              enumerations:
+                - { value: 12, name: "(PHASE_CURRENT_C / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)" }
+        - name: "CSA_GAIN_FEEDBACK"
+          address: 0x0450
+          access: R
+          reset_value: 0x00000000
+          description: "CSA_GAIN_FEEDBACK register"
+          width_bits: 16
+          fields:
+            - name: "CSA_GAIN_FEEDBACK"
+              bit_range: "15:0"
+              access: R
+              description: "16-bit value indicating current sense gain 0h = 40V/V 1h = 20V/V 2h = 10V/V 3h = 5V/V"
+              enumerations:
+                - { value: 0, name: "40V/V" }
+                - { value: 1, name: "20V/V" }
+                - { value: 2, name: "10V/V" }
+                - { value: 3, name: "5V/V" }
+        - name: "VOLTAGE_GAIN_FEEDBACK"
+          address: 0x0458
+          access: R
+          reset_value: 0x00000000
+          description: "VOLTAGE_GAIN_FEEDBACK register"
+          width_bits: 16
+          fields:
+            - name: "VOLTAGE_GAIN_FEEDBACK"
+              bit_range: "15:0"
+              access: R
+              description: "16-bit value indicating voltage gain 0h = 15V 1h = 30V 2h = 60V"
+              enumerations:
+                - { value: 0, name: "15V" }
+                - { value: 1, name: "30V" }
+                - { value: 2, name: "60V" }
+        - name: "VM_VOLTAGE"
+          address: 0x045C
+          access: R
+          reset_value: 0x00000000
+          description: "VM_VOLTAGE register"
+          width_bits: 32
+          fields:
+            - name: "VM_VOLTAGE"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit value indicating dc bus voltage DC Bus Voltage = VM_VOLTAGE * 60 / 227"
+              enumerations:
+                - { value: 14, name: "VM_VOLTAGE * 60 / 227" }
+        - name: "PHASE_VOLTAGE_VA"
+          address: 0x0460
+          access: R
+          reset_value: 0x00000000
+          description: "PHASE_VOLTAGE_VA register"
+          width_bits: 32
+          fields:
+            - name: "PHASE_VOLTAGE_VA"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit value indicating Phase Voltage Va during ISD Phase A voltage = PHASE_VOLTAGE_VA * 60 / (sqrt(3) * 227)"
+              enumerations:
+                - { value: 14, name: "PHASE_VOLTAGE_VA * 60 / (sqrt(3) * 227)" }
+        - name: "PHASE_VOLTAGE_VB"
+          address: 0x0462
+          access: R
+          reset_value: 0x00000000
+          description: "PHASE_VOLTAGE_VB register"
+          width_bits: 32
+          fields:
+            - name: "PHASE_VOLTAGE_VB"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit value indicating Phase Voltage Vb during ISD Phase B voltage = PHASE_VOLTAGE_VB * 60 / (sqrt(3) * 227)"
+              enumerations:
+                - { value: 14, name: "PHASE_VOLTAGE_VB * 60 / (sqrt(3) * 227)" }
+        - name: "PHASE_VOLTAGE_VC"
+          address: 0x0464
+          access: R
+          reset_value: 0x00000000
+          description: "PHASE_VOLTAGE_VC register"
+          width_bits: 16
+          fields:
+            - name: "PHASE_VOLTAGE_VC"
+              bit_range: "2"
+              access: R
+              description: "32-bit value indicating Phase Voltage Vc during ISD Phase C voltage = PHASE_VOLTAGE_VC * 60 / (sqrt(3) * 227)"
+              enumerations:
+                - { value: 14, name: "PHASE_VOLTAGE_VC * 60 / (sqrt(3) * 227)" }
+        - name: "SIN_COMMUTATION_ANGLE"
+          address: 0x04AA
+          access: R
+          reset_value: 0x00000000
+          description: "SIN_COMMUTATION_ANGLE register"
+          width_bits: 32
+          fields:
+            - name: "SIN_COMMUTATION_ANGLE"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating sine of commutation Angle. Negative value is represented in two's complement SinCommutationAngle = (SIN_COMMUTATION_ANGLE / 227)"
+              enumerations:
+                - { value: 14, name: "(SIN_COMMUTATION_ANGLE / 227)" }
+        - name: "COS_COMMUTATION_ANGLE"
+          address: 0x04AC
+          access: R
+          reset_value: 0x00000000
+          description: "COS_COMMUTATION_ANGLE register"
+          width_bits: 32
+          fields:
+            - name: "COS_COMMUTATION_ANGLE"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating cosine of commutation Angle. Negative value is represented in two's complement CosCommutationAngle = (COS_COMMUTATION_ANGLE / 227)"
+              enumerations:
+                - { value: 14, name: "(COS_COMMUTATION_ANGLE / 227)" }
+        - name: "IALPHA"
+          address: 0x04CC
+          access: R
+          reset_value: 0x00000000
+          description: "IALPHA register"
+          width_bits: 32
+          fields:
+            - name: "IALPHA"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating calculated IALPHA. Negative value is represented in two's complement IAlpha = (IALPHA / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+              enumerations:
+                - { value: 10, name: "(IALPHA / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)" }
+        - name: "IBETA"
+          address: 0x04CE
+          access: R
+          reset_value: 0x00000000
+          description: "IBETA register"
+          width_bits: 32
+          fields:
+            - name: "IBETA"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating calculated IBETA. Negative value is represented in two's complement IBeta = (IBETA / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+              enumerations:
+                - { value: 10, name: "(IBETA / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)" }
+        - name: "VALPHA"
+          address: 0x04D0
+          access: R
+          reset_value: 0x00000000
+          description: "VALPHA register"
+          width_bits: 32
+          fields:
+            - name: "VALPHA"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating calculated VALPHA. Negative value is represented in two's complement VAlpha = (VALPHA / 227) * 60 / sqrt(3)"
+              enumerations:
+                - { value: 10, name: "(VALPHA / 227) * 60 / sqrt(3)" }
+        - name: "VBETA"
+          address: 0x04D2
+          access: R
+          reset_value: 0x00000000
+          description: "VBETA register"
+          width_bits: 32
+          fields:
+            - name: "VBETA"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating calculated VBETA. Negative value is represented in two's complement VBeta = (VBETA / 227) * 60 / sqrt(3)"
+              enumerations:
+                - { value: 10, name: "(VBETA / 227) * 60 / sqrt(3)" }
+        - name: "ID"
+          address: 0x04DC
+          access: R
+          reset_value: 0x00000000
+          description: "ID register"
+          width_bits: 32
+          fields:
+            - name: "ID"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating estimated Id. Negative value is represented in two's complement Id = (ID / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+              enumerations:
+                - { value: 13, name: "(ID / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)" }
+        - name: "IQ"
+          address: 0x04DE
+          access: R
+          reset_value: 0x00000000
+          description: "IQ register"
+          width_bits: 32
+          fields:
+            - name: "IQ"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating estimated Iq. Negative value is represented in two's complement Iq = (IQ / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+        - name: "VD"
+          address: 0x04E0
+          access: R
+          reset_value: 0x00000000
+          description: "VD register"
+          width_bits: 32
+          fields:
+            - name: "VD"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating applied Vd. Negative value is represented in two's complement Vd = (VD / 227) * 60 / sqrt(3)"
+              enumerations:
+                - { value: 13, name: "(VD / 227) * 60 / sqrt(3)" }
+        - name: "VQ"
+          address: 0x04E2
+          access: R
+          reset_value: 0x00000000
+          description: "VQ register"
+          width_bits: 32
+          fields:
+            - name: "VQ"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating applied Vq. Negative value is represented in two's complement Vq = (VQ / 227) * 60 / sqrt(3)"
+        - name: "IQ_REF_ROTOR_ALIGN"
+          address: 0x051A
+          access: R
+          reset_value: 0x00000000
+          description: "IQ_REF_ROTOR_ALIGN register"
+          width_bits: 32
+          fields:
+            - name: "IQ_REF_ROTOR_ALIGN"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating Align Current Reference. Negative value is represented in two's complement IqRefRotorAlign = (IQ_REF_ROTOR_ALIGN / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)"
+        - name: "SPEED_REF_OPEN_LOOP"
+          address: 0x0532
+          access: R
+          reset_value: 0x00000000
+          description: "SPEED_REF_OPEN_LOOP register"
+          width_bits: 32
+          fields:
+            - name: "SPEED_REF_OPEN_LOOP"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating Open Loop Speed. The value is positive for OUTA-OUTB-OUTC and Negative and represented in two's complement for OUTA-OUTC-OUTB OpenLoopSpeedRef = (SPEED_REF_OPEN_LOOP / 227) * max_Speed- In Hz"
+              enumerations:
+                - { value: 239, name: "(SPEED_REF_OPEN_LOOP / 227) * max_Speed- In Hz" }
+        - name: "IQ_REF_OPEN_LOOP"
+          address: 0x0542
+          access: R
+          reset_value: 0x00000000
+          description: "IQ_REF_OPEN_LOOP register"
+          width_bits: 32
+          fields:
+            - name: "IQ_REF_OPEN_LOOP"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating Open Loop Current Reference. Negative value is represented in two's complement IqRefOpenLoop = (IQ_REF_OPEN_LOOP / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)"
+        - name: "SPEED_REF_CLOSED_LOOP"
+          address: 0x05D0
+          access: R
+          reset_value: 0x00000000
+          description: "SPEED_REF_CLOSED_LOOP register"
+          width_bits: 32
+          fields:
+            - name: "SPEED_REF_CLOSED_LOOP"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating reference for closed loop. Negative and represented in two's complement In Speed Control mode, Speed Reference in closed loop (Hz) = (SPEED_REF_CLOSED_LOOP/ 227) * MAX_SPEED (Hz) In Power Control mode, Power Reference in closed loop (watts ) = (SPEED_REF_CLOSED_LOOP/ 227) * MAX_POWER (Watts) In Current Control mode, IQ current reference in closed loop (A) = (SPEED_REF_CLOSED_LOOP / 227) * Base_Current/ (2CSA_GAIN_FEEDBACK)"
+        - name: "ID_REF_CLOSED_LOOP"
+          address: 0x060A
+          access: R
+          reset_value: 0x00000000
+          description: "ID_REF_CLOSED_LOOP register"
+          width_bits: 32
+          fields:
+            - name: "ID_REF_CLOSED_LOOP"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating Id_ref for flux loop. Negative value is represented in two's complement IdRefClosedLoop = (ID_REF_CLOSED_LOOP / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+        - name: "IQ_REF_CLOSED_LOOP"
+          address: 0x060C
+          access: R
+          reset_value: 0x00000000
+          description: "IQ_REF_CLOSED_LOOP register"
+          width_bits: 32
+          fields:
+            - name: "IQ_REF_CLOSED_LOOP"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating Iq_ref for torque loop. Negative value is represented in two's complement IqRefClosedLoop = (IQ_REF_CLOSED_LOOP / 227) * Base_Current/(2CSA_GAIN_FEEDBACK)"
+        - name: "ISD_STATE"
+          address: 0x06B0
+          access: R
+          reset_value: 0x00000000
+          description: "ISD_STATE register"
+          width_bits: 16
+        - name: "ISD_SPEED"
+          address: 0x06BA
+          access: R
+          reset_value: 0x00000000
+          description: "ISD_SPEED register"
+          width_bits: 32
+          fields:
+            - name: "ISD_SPEED"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit value indicating calculated absolute speed during ISD state Isd speed = (ISD_SPEED / 227) * max_Speed- In Hz"
+              enumerations:
+                - { value: 3821, name: "(ISD_SPEED / 227) * max_Speed- In Hz" }
+        - name: "IPD_STATE"
+          address: 0x06E4
+          access: R
+          reset_value: 0x00000000
+          description: "IPD_STATE register"
+          width_bits: 16
+          fields:
+            - name: "IPD_STATE"
+              bit_range: "15:0"
+              access: R
+              description: "16-bit value indicating current IPD state"
+        - name: "IPD_ANGLE"
+          address: 0x071A
+          access: R
+          reset_value: 0x00000000
+          description: "IPD_ANGLE register"
+          width_bits: 32
+          fields:
+            - name: "IPD_ANGLE"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit value indicating measured IPD angle IpdAngle = (IPD_ANGLE / 227) * 360 (Degree)"
+              enumerations:
+                - { value: 14, name: "(IPD_ANGLE / 227) * 360 (Degree)" }
+        - name: "ED"
+          address: 0x075C
+          access: R
+          reset_value: 0x00000000
+          description: "ED register"
+          width_bits: 32
+          fields:
+            - name: "ED"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating estimated ED. Negative value is represented in two's complement Ed = (ED / 227) * 60 / sqrt(3)"
+              enumerations:
+                - { value: 237, name: "(ED / 227) * 60 / sqrt(3)" }
+        - name: "EQ"
+          address: 0x075E
+          access: R
+          reset_value: 0x00000000
+          description: "EQ register"
+          width_bits: 32
+          fields:
+            - name: "EQ"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating estimated EQ. Negative value is represented in two's complement Eq = (EQ / 227) * 60 / sqrt(3)"
+        - name: "SPEED_FDBK"
+          address: 0x076E
+          access: R
+          reset_value: 0x00000000
+          description: "SPEED_FDBK register"
+          width_bits: 32
+          fields:
+            - name: "SPEED_FDBK"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating estimated rotor speed. The value is positive for OUTA-OUTB-OUTC and Negative and represented in two's complement for OUTA-OUTC-OUTB Estimated speed = (SPEED_FDBK / 227)*MAXIMUM_SPEED_HZ"
+              enumerations:
+                - { value: 3821, name: "(SPEED_FDBK / 227)*MAXIMUM_SPEED_HZ" }
+        - name: "THETA_EST"
+          address: 0x0774
+          access: R
+          reset_value: 0x00000000
+          description: "THETA_EST register"
+          width_bits: 32
+          fields:
+            - name: "THETA_EST"
+              bit_range: "31:0"
+              access: R
+              description: "32-bit signed value indicating estimated rotor angle. Negative value is represented in two's complement Estimated angle = (THETA_EST / 227)*360 (Degree)"
+              enumerations:
+                - { value: 14, name: "(THETA_EST / 227)*360 (Degree)" }
+
+power_management:
+  supply_domains:
+    - domain_name: "VPVDD"
+      voltage_min: 4.5
+      voltage_max: 60.0
+      voltage_typ: 12.0
+      description: "Main power supply"
+    - domain_name: "AVDD"
+      voltage_typ: 3.3
+      internal_ldo: true
+      description: "Analog supply (internal regulator)"
+
+  power_modes:
+    - mode_name: "ACTIVE"
+      mode_type: "NORMAL"
+      description: "Motor running"
+    - mode_name: "STANDBY"
+      mode_type: "LOW_POWER"
+      description: "Motor stopped, logic active"
+      power_ua_typ: 100
+    - mode_name: "SLEEP"
+      mode_type: "ULTRA_LOW_POWER"
+      description: "Minimum power, wake via SPEED pin"
+      power_ua_typ: 10
+
+sequences:
+  - sequence_id: "power_up"
+    sequence_name: "Power-Up Sequence"
+    sequence_type: "INITIALIZATION"
+    steps:
+      - step: 1
+        action: "wait"
+        description: "Apply VPVDD supply"
+        delay_ms: 10
+
+      - step: 2
+        action: "read"
+        description: "Verify device ID"
+        register: "DEV_ID"
+        address: 0x07FC
+        expected_mask: 0xFFFFFF00
+        expected_value: 0x83290000
+
+      - step: 3
+        action: "write"
+        description: "Clear any startup faults"
+        register: "DEV_CTRL"
+        address: 0x07F0
+        value: 0x00000001
+
+      - step: 4
+        action: "wait"
+        delay_ms: 1
+
+  - sequence_id: "configure_motor"
+    sequence_name: "Configure Motor Parameters"
+    sequence_type: "CONFIGURATION"
+    prerequisites:
+      - "power_up"
+    steps:
+      - step: 1
+        action: "write"
+        description: "Set pole pairs (e.g., 4 for 8-pole motor)"
+        register: "MOTOR_PARAMS1"
+        address: 0x00C0
+        value: 0x00000004
+
+      - step: 2
+        action: "write"
+        description: "Set PWM frequency to 25kHz"
+        register: "PWM_FREQ"
+        address: 0x00C8
+        value: 0x00000001
+
+      - step: 3
+        action: "write"
+        description: "Set current sense gain and limit"
+        register: "CURRENT_LIMIT"
+        address: 0x0088
+        value: 0x00008001
+
+      - step: 4
+        action: "write"
+        description: "Configure for I2C speed control, closed loop"
+        register: "ALGO_CTRL1"
+        address: 0x0080
+        value: 0x00000001
+
+  - sequence_id: "start_motor"
+    sequence_name: "Start Motor"
+    sequence_type: "OPERATION"
+    prerequisites:
+      - "configure_motor"
+    steps:
+      - step: 1
+        action: "write"
+        description: "Set target speed"
+        register: "SPEED_CTRL"
+        address: 0x008C
+        value: 0x80000002
+
+      - step: 2
+        action: "write"
+        description: "Enable driver"
+        register: "DEV_CTRL"
+        address: 0x07F0
+        value: 0x00000002
+
+  - sequence_id: "stop_motor"
+    sequence_name: "Stop Motor"
+    sequence_type: "OPERATION"
+    steps:
+      - step: 1
+        action: "write"
+        description: "Set speed to zero"
+        register: "SPEED_CTRL"
+        address: 0x008C
+        value: 0x00000002
+
+      - step: 2
+        action: "wait"
+        description: "Allow motor to decelerate"
+        delay_ms: 100
+
+      - step: 3
+        action: "write"
+        description: "Disable driver"
+        register: "DEV_CTRL"
+        address: 0x07F0
+        value: 0x00000000
+
+  - sequence_id: "save_to_eeprom"
+    sequence_name: "Save Configuration to EEPROM"
+    sequence_type: "CONFIGURATION"
+    steps:
+      - step: 1
+        action: "write"
+        description: "Initiate EEPROM write"
+        register: "EEPROM_CTRL"
+        address: 0x0400
+        value: 0x00000001
+
+      - step: 2
+        action: "wait"
+        description: "EEPROM write time"
+        delay_ms: 150
+
+      - step: 3
+        action: "read"
+        description: "Verify write complete"
+        register: "EEPROM_CTRL"
+        address: 0x0400
+        expected_mask: 0x00000100
+        expected_value: 0x00000000
+
+functional_blocks:
+  - block_id: "gate_driver"
+    block_name: "3-Phase Gate Driver"
+    block_type: "POWER"
+    phases: 3
+    voltage_max_v: 60
+    current_drive_ma: 1000
+    dead_time_ns: 100
+
+  - block_id: "foc_controller"
+    block_name: "Field Oriented Control Engine"
+    block_type: "CONTROL"
+    algorithm: "Sensorless FOC"
+    pwm_frequency_khz: [20, 25, 30, 40, 50]
+
+  - block_id: "current_sense"
+    block_name: "Current Sense Amplifiers"
+    block_type: "ANALOG"
+    channels: 3
+    gain_options: [5, 10, 20, 40]
+
+  - block_id: "eeprom"
+    block_name: "Configuration EEPROM"
+    block_type: "MEMORY"
+    size_bits: 1024
+    endurance_cycles: 1000
+    retention_years: 100
+
+  - block_id: "protection"
+    block_name: "Protection Features"
+    block_type: "SAFETY"
+    features:
+      - "Overcurrent"
+      - "Overvoltage"
+      - "Undervoltage"
+      - "Overtemperature"
+      - "Motor Lock Detection"
+
+features:
+  - feature_id: "sensorless_foc"
+    feature_name: "Sensorless Field Oriented Control"
+    description: "No hall sensors or encoders required"
+
+  - feature_id: "integrated_fets"
+    feature_name: "Integrated Power FETs"
+    description: "No external MOSFETs needed for motors up to rated current"
+
+  - feature_id: "eeprom_config"
+    feature_name: "EEPROM Configuration Storage"
+    description: "Non-volatile storage for motor parameters"
+
+  - feature_id: "aec_q100"
+    feature_name: "AEC-Q100 Grade 0"
+    description: "Automotive qualified -40C to +150C"
+
+constraints:
+  - constraint_id: "supply_voltage"
+    constraint_type: "ELECTRICAL"
+    description: "VPVDD must be between 4.5V and 60V"
+    min: 4.5
+    max: 60.0
+    unit: "V"
+
+  - constraint_id: "i2c_crc"
+    constraint_type: "PROTOCOL"
+    description: "CRC is optional but recommended for automotive applications"
+
+  - constraint_id: "eeprom_write"
+    constraint_type: "TIMING"
+    description: "Wait at least 100ms after EEPROM write before power cycle"
+    min_delay_ms: 100
