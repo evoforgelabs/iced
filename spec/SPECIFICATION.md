@@ -100,7 +100,7 @@ iced_version: "0.1.0"
 ```
 
 **Format**: Semantic versioning (major.minor.patch)  
-**Current Version**: 1.0.0
+**Current Version**: 0.1.0
 
 ---
 

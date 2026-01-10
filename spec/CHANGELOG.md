@@ -4,7 +4,7 @@ All notable changes to ICED will be documented in this file.
 
 ## [Unreleased]
 
-## [1.0.0] - 2025-12
+## [0.1.0] - 2025-12
 
 ### Current Implementation
 - YAML-based device descriptors with `iced_version: "0.1.0"`
@@ -20,12 +20,6 @@ All notable changes to ICED will be documented in this file.
 - `register_map`: Register definitions with fields
 - `sequences`: Initialization and calibration sequences
 
-## [2.0.0] - Future (Design Phase)
-
-See `SPECIFICATION_v0.2.0.md` for the planned next-generation format:
-- Zig-inspired DSL syntax (replacing YAML)
-- Two-level architecture (structural + behavioral)
-- Component taxonomy for passive/analog/digital
-- JSON IR compilation target
-
-**Status**: Design phase only, not implemented.
+### Validation
+- JSON Schema validation for structure and types
+- Semantic validation for field overlaps and access modes

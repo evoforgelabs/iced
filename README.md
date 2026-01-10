@@ -53,26 +53,22 @@ iced/
   devices/      # Device YAML files (tac5212, mcf8329a, etc.)
   schema/       # JSON schema for validation
   spec/         # Specifications and changelog
-  std/          # Protocol library (i2c, spi, jesd204b)
-  examples/     # Example .ice files
-  docs/         # Tutorials and guides
+  docs/         # Tutorials and reference materials
 ```
 
 ## Validation
 
+Use the `viced` CLI from the loadiced crate:
+
 ```bash
-jsonschema -i device.yaml schema/ice_v0.1.0.json
+viced device.yml
 ```
 
 ## Documentation
 
 - [Specification](spec/SPECIFICATION.md) - Current v0.1.0 format
-- [Changelog](spec/CHANGELOG.md)
-- [Protocol Library](std/README.md)
-
-## Future
-
-See `spec/SPECIFICATION_v0.2.0.md` for planned DSL-based format (design phase, not implemented).
+- [Changelog](spec/CHANGELOG.md) - Version history
+- [Authoring Guide](spec/AUTHORING_GUIDE.md) - How to write ICED files
 
 ## License
 
