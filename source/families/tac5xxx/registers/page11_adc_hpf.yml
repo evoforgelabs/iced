@@ -1,0 +1,471 @@
+# Page 11 - ADC HPF Coefficients
+# Source: tac5212_monolithic.bak.yml lines 6328-6729
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "ADC HPF Coefficients"
+      base_address: 0x00
+      page: 11
+      reserved_addresses: "0x01-0x07, 0x1b-0x1e, 0x38-0x67"
+      overlay_group: "page11_vol_swap"
+      overlay_selector:
+        register: "DSP_CFG0"
+        field: "EN_BQ_OTF_CHG"
+        page: 1
+        value: 0
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+
+        - name: "ADC_IIR_D1_BYT1"
+          address: 0x08
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, D1 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_IIR_D1_BYT2"
+          address: 0x09
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, D1 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_IIR_D1_BYT3"
+          address: 0x0A
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, D1 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_IIR_D1_BYT4"
+          address: 0x0B
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, D1 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH1_BYT1"
+          address: 0x0C
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH1_BYT2"
+          address: 0x0D
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, ADC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH1_BYT3"
+          address: 0x0E
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH1_BYT4"
+          address: 0x0F
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH2_BYT1"
+          address: 0x10
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH2_BYT2"
+          address: 0x11
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, ADC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH2_BYT3"
+          address: 0x12
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH2_BYT4"
+          address: 0x13
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH3_BYT1"
+          address: 0x14
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH3_BYT2"
+          address: 0x15
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, ADC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH3_BYT3"
+          address: 0x16
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH3_BYT4"
+          address: 0x17
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH4_BYT1"
+          address: 0x18
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH4_BYT2"
+          address: 0x19
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, ADC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH4_BYT3"
+          address: 0x1A
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_VOL_CH4_BYT4"
+          address: 0x1F
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, ADC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH1_BYT1"
+          address: 0x20
+          access: rw
+          reset_value: 0x40
+          description: "Digital SF2 (fine gain) control, ADC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH1_BYT2"
+          address: 0x21
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH1_BYT3"
+          address: 0x22
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH1_BYT4"
+          address: 0x23
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH2_BYT1"
+          address: 0x24
+          access: rw
+          reset_value: 0x40
+          description: "Digital SF2 (fine gain) control, ADC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH2_BYT2"
+          address: 0x25
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH2_BYT3"
+          address: 0x26
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH2_BYT4"
+          address: 0x27
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH3_BYT1"
+          address: 0x28
+          access: rw
+          reset_value: 0x40
+          description: "Digital SF2 (fine gain) control, ADC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH3_BYT2"
+          address: 0x29
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH3_BYT3"
+          address: 0x2A
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH3_BYT4"
+          address: 0x2B
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH4_BYT1"
+          address: 0x2C
+          access: rw
+          reset_value: 0x40
+          description: "Digital SF2 (fine gain) control, ADC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH4_BYT2"
+          address: 0x2D
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH4_BYT3"
+          address: 0x2E
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_SF2_CH4_BYT4"
+          address: 0x2F
+          access: rw
+          reset_value: 0x00
+          description: "Digital SF2 (fine gain) control, ADC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH1_BYT1"
+          address: 0x30
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 1 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH1_BYT2"
+          address: 0x31
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 1 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH1_BYT3"
+          address: 0x32
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 1 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH1_BYT4"
+          address: 0x33
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 1 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH2_BYT1"
+          address: 0x34
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 2 coefficient byte[31:24]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH2_BYT2"
+          address: 0x35
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 2 coefficient byte[23:16]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH2_BYT3"
+          address: 0x36
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 2 coefficient byte[15:8]"
+          width_bits: 8
+
+        - name: "ADC_AUX_MIX_CH2_BYT4"
+          address: 0x37
+          access: rw
+          reset_value: 0x00
+          description: "ADC auxiliary mixer, channel 2 coefficient byte[7:0]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B0_BYT1"
+          address: 0x68
+          access: rw
+          reset_value: 0x07
+          description: "UAD BQ B0 Coefficient [31:24]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B0_BYT2"
+          address: 0x69
+          access: rw
+          reset_value: 0xDF
+          description: "UAD BQ B0 Coefficient [23:16]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B0_BYT3"
+          address: 0x6A
+          access: rw
+          reset_value: 0x9E
+          description: "UAD BQ B0 Coefficient[15:8]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B0_BYT4"
+          address: 0x6B
+          access: rw
+          reset_value: 0x1D
+          description: "UAD BQ B0 Coefficient[7:0]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B1_BYT1"
+          address: 0x6C
+          access: rw
+          reset_value: 0x00
+          description: "UAD BQ B1 Coefficient [31:24]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B1_BYT2"
+          address: 0x6D
+          access: rw
+          reset_value: 0x00
+          description: "UAD BQ B1 Coefficient [23:16]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B1_BYT3"
+          address: 0x6E
+          access: rw
+          reset_value: 0x00
+          description: "UAD BQ B1 Coefficient[15:8]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B1_BYT4"
+          address: 0x6F
+          access: rw
+          reset_value: 0x00
+          description: "UAD BQ B1 Coefficient [7:0]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B2_BYT1"
+          address: 0x70
+          access: rw
+          reset_value: 0xF8
+          description: "UAD BQ B2 Coefficient [31:24]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B2_BYT2"
+          address: 0x71
+          access: rw
+          reset_value: 0x20
+          description: "UAD BQ B2 Coefficient [23:16]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B2_BYT3"
+          address: 0x72
+          access: rw
+          reset_value: 0x61
+          description: "UAD BQ B2 Coefficient[15:8]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_B2_BYT4"
+          address: 0x73
+          access: rw
+          reset_value: 0xE2
+          description: "UAD BQ B2 Coefficient[7:0]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A1_BYT1"
+          address: 0x74
+          access: rw
+          reset_value: 0x3C
+          description: "UAD BQ A1 Coefficient [31:24]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A1_BYT2"
+          address: 0x75
+          access: rw
+          reset_value: 0x31
+          description: "UAD BQ A1 Coefficient [23:16]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A1_BYT3"
+          address: 0x76
+          access: rw
+          reset_value: 0x2E
+          description: "UAD BQ A1 Coefficient[15:8]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A1_BYT4"
+          address: 0x77
+          access: rw
+          reset_value: 0xF5
+          description: "UAD BQ A1 Coefficient[7:0]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A2_BYT1"
+          address: 0x78
+          access: rw
+          reset_value: 0x70
+          description: "UAD BQ A2 Coefficient [31:24]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A2_BYT2"
+          address: 0x79
+          access: rw
+          reset_value: 0x40
+          description: "UAD BQ A2 Coefficient [23:16]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A2_BYT3"
+          address: 0x7A
+          access: rw
+          reset_value: 0xC3
+          description: "UAD BQ A2 Coefficient[15:8]"
+          width_bits: 8
+
+        - name: "ADC_UAD_BPF_A2_BYT4"
+          address: 0x7B
+          access: rw
+          reset_value: 0xC5
+          description: "UAD BQ A2 Coefficient[7:0]"
+          width_bits: 8

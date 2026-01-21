@@ -1,0 +1,40 @@
+# TAC5xxx Power-Up Sequences
+iced_version: "0.2.0"
+
+sequences:
+  - id: "power_up"
+    name: "Standard Power-Up Sequence"
+    description: "SW Reset -> Sleep Exit -> VREF Quick Charge"
+    type: "initialization"
+    steps:
+      - type: "wait"
+        duration_ms: 10
+        description: "Wait for supplies to stabilize"
+
+      - type: "write"
+        register: "SW_RESET"
+        field: "SW_RESET"
+        value: 1
+        description: "Trigger software reset"
+
+      - type: "wait"
+        duration_ms: 2
+        description: "Wait for reset completion"
+
+      - type: "write"
+        register: "DEV_MISC_CFG"
+        fields:
+          SLEEP_ENZ: 1        # Exit sleep
+          VREF_QCHG: 1        # 3.5ms quick-charge (typical for 1uF)
+          SLEEP_EXIT_VREF_EN: 1 # Auto-charge on exit
+        description: "Exit sleep and trigger VREF quick-charge"
+
+      - type: "wait"
+        duration_ms: 50
+        description: "Wait for VREF to stabilize"
+
+      - type: "verify"
+        register: "DEV_MISC_CFG"
+        field: "SLEEP_ENZ"
+        expect: 1
+        description: "Confirm device is active"

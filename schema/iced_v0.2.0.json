@@ -1,0 +1,2015 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IcedDescriptor",
+  "type": "object",
+  "required": [
+    "device",
+    "iced_version"
+  ],
+  "properties": {
+    "board_requirements": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/BoardRequirements"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "constraints": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Constraint"
+      }
+    },
+    "device": {
+      "$ref": "#/definitions/DeviceInfo"
+    },
+    "features": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Feature"
+      }
+    },
+    "functional_blocks": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FunctionalBlock"
+      }
+    },
+    "iced_version": {
+      "type": "string"
+    },
+    "imports": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "interfaces": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Interface"
+      }
+    },
+    "pins": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/PinDefinition"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "power_management": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/PowerManagement"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "power_stages": {
+      "default": null,
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/definitions/PowerStage"
+      }
+    },
+    "register_map": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RegisterMap"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sequences": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Sequence"
+      }
+    },
+    "specifications": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Specifications"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "AccessMode": {
+      "type": "string",
+      "enum": [
+        "R",
+        "W",
+        "RW",
+        "RC",
+        "RS",
+        "WC",
+        "WS",
+        "RW1C",
+        "RW1S",
+        "W1C",
+        "W1S",
+        "RO",
+        "WO"
+      ]
+    },
+    "AddressRange": {
+      "description": "Defines expected contiguous address range for a block",
+      "type": "object",
+      "required": [
+        "end",
+        "start"
+      ],
+      "properties": {
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "BoardComponent": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "pins": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tolerance_percent": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "type": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "BoardPowerSupply": {
+      "type": "object",
+      "required": [
+        "id",
+        "voltage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "pins": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "voltage": {
+          "$ref": "#/definitions/ValueRange"
+        }
+      }
+    },
+    "BoardRequirements": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BoardComponent"
+          }
+        },
+        "power_supplies": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BoardPowerSupply"
+          }
+        }
+      }
+    },
+    "Classification": {
+      "type": "object",
+      "required": [
+        "category",
+        "sub_category"
+      ],
+      "properties": {
+        "application_domain": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string"
+        },
+        "sub_category": {
+          "type": "string"
+        }
+      }
+    },
+    "Compatibility": {
+      "type": "object",
+      "properties": {
+        "drop_in_upgrade_from": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pin_to_pin_with": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "register_compatible": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "Constraint": {
+      "type": "object",
+      "required": [
+        "constraint_id"
+      ],
+      "properties": {
+        "constraint_id": {
+          "type": "string"
+        },
+        "constraint_type": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "DatasheetReference": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pages_total": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "revision": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "DerivedRegister": {
+      "type": "object",
+      "required": [
+        "calculation",
+        "register"
+      ],
+      "properties": {
+        "calculation": {
+          "type": "string"
+        },
+        "register": {
+          "type": "string"
+        }
+      }
+    },
+    "DeviceInfo": {
+      "type": "object",
+      "required": [
+        "classification",
+        "metadata"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/definitions/Classification"
+        },
+        "compatibility": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Compatibility"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "$ref": "#/definitions/Metadata"
+        },
+        "template_instantiation": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TemplateInstantiation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Dimensions": {
+      "type": "object",
+      "properties": {
+        "height_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "length_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "width_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        }
+      }
+    },
+    "Feature": {
+      "type": "object",
+      "required": [
+        "feature_id"
+      ],
+      "properties": {
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feature_id": {
+          "type": "string"
+        },
+        "feature_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "Field": {
+      "type": "object",
+      "required": [
+        "access",
+        "bit_range",
+        "name"
+      ],
+      "properties": {
+        "access": {
+          "$ref": "#/definitions/AccessMode"
+        },
+        "bit_range": {
+          "type": "string"
+        },
+        "constraints": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enums": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FieldEnumeration"
+          }
+        },
+        "hw_access": {
+          "description": "Hardware access mode",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HwAccessType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modifiers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "onread": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OnReadBehavior"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onwrite": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OnWriteBehavior"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved": {
+          "description": "Marks field as reserved (alternative to RESERVED modifier)",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reset_value": {
+          "default": 0,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        }
+      }
+    },
+    "FieldEnumeration": {
+      "type": "object",
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "FunctionalBlock": {
+      "type": "object",
+      "required": [
+        "block_id"
+      ],
+      "properties": {
+        "block_id": {
+          "type": "string"
+        },
+        "block_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "block_type": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channels": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "specifications": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SpecParameter"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "HwAccessType": {
+      "type": "string",
+      "enum": [
+        "R",
+        "W",
+        "RW",
+        "RO",
+        "WO",
+        "NA"
+      ]
+    },
+    "Interface": {
+      "type": "object",
+      "required": [
+        "interface_id",
+        "interface_type"
+      ],
+      "properties": {
+        "derived_registers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DerivedRegister"
+          }
+        },
+        "interface_id": {
+          "type": "string"
+        },
+        "interface_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interface_type": {
+          "type": "string"
+        },
+        "parameter_map": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "parameters": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": true
+        },
+        "protocol_reference": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/InterfaceRole"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_modes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/InterfaceMode"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "InterfaceMode": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "constraints": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "parameters": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "InterfaceRole": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "Metadata": {
+      "type": "object",
+      "required": [
+        "part_number",
+        "vendor"
+      ],
+      "properties": {
+        "datasheet_reference": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DatasheetReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "family": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ordering_information": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "package": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Package"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "part_number": {
+          "type": "string"
+        },
+        "variant": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "vendor_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "OnReadBehavior": {
+      "type": "string",
+      "enum": [
+        "CLEAR",
+        "SET",
+        "NONE"
+      ]
+    },
+    "OnWriteBehavior": {
+      "type": "string",
+      "enum": [
+        "CLEAR",
+        "SET",
+        "TOGGLE",
+        "SELF_CLEAR",
+        "NONE"
+      ]
+    },
+    "OverlaySelector": {
+      "description": "Specifies what controls overlay selection",
+      "type": "object",
+      "required": [
+        "register",
+        "value"
+      ],
+      "properties": {
+        "field": {
+          "description": "Field within register (optional)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "description": "Page where selector register is located (for disambiguation)",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "register": {
+          "description": "Register that controls overlay selection",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value that activates this overlay",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "Package": {
+      "type": "object",
+      "required": [
+        "pins",
+        "type"
+      ],
+      "properties": {
+        "dimensions": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pins": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "pitch_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "thermal_pad": {
+          "default": false,
+          "type": "boolean"
+        },
+        "thermal_pad_connection": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "Pin": {
+      "type": "object",
+      "required": [
+        "pin",
+        "signal",
+        "type"
+      ],
+      "properties": {
+        "alternate_function": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "config_register": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "function": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pin": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "signal": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "PinDefinition": {
+      "type": "object",
+      "required": [
+        "package_type",
+        "total_count"
+      ],
+      "properties": {
+        "package_type": {
+          "type": "string"
+        },
+        "pin_groups": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "pin_mapping": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Pin"
+          }
+        },
+        "thermal_pad": {
+          "default": null
+        },
+        "total_count": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "PowerManagement": {
+      "type": "object",
+      "properties": {
+        "power_modes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerMode"
+          }
+        },
+        "supply_domains": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SupplyDomain"
+          }
+        }
+      }
+    },
+    "PowerMode": {
+      "type": "object",
+      "required": [
+        "mode_name"
+      ],
+      "properties": {
+        "mode_name": {
+          "type": "string"
+        },
+        "mode_type": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "PowerStage": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parameters": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": true
+        },
+        "pins": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StagePin"
+          }
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "Register": {
+      "type": "object",
+      "required": [
+        "access",
+        "address",
+        "name"
+      ],
+      "properties": {
+        "access": {
+          "$ref": "#/definitions/AccessMode"
+        },
+        "address": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "constraints": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Field"
+          }
+        },
+        "modifiers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "reserved_bits": {
+          "description": "Reserved bits in compact notation (e.g., \"7:4,2,0\")",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reset_type": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ResetType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reset_value": {
+          "default": 0,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        }
+      }
+    },
+    "RegisterAddressing": {
+      "type": "object",
+      "properties": {
+        "access_method": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address_width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        },
+        "bit_order": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "byte_order": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        },
+        "default_page": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "page_based": {
+          "default": false,
+          "type": "boolean"
+        },
+        "pages_total": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "reserved_pages": {
+          "description": "Reserved pages that are intentionally unused (suppresses W011) Compact notation: \"2, 4-7, 12-14\"",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "RegisterBlock": {
+      "type": "object",
+      "required": [
+        "base_address",
+        "registers"
+      ],
+      "properties": {
+        "address_range": {
+          "description": "Expected contiguous address range for validation",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AddressRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base_address": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "overlay_group": {
+          "description": "Groups address blocks sharing the same address space",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "overlay_selector": {
+          "description": "What controls this overlay's activation",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OverlaySelector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "registers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Register"
+          }
+        },
+        "reserved_addresses": {
+          "description": "Reserved addresses within address_range (suppresses gap warnings) Supports compact notation: \"0x01-0x07, 0x10, 0x20-0x2F\"",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size_bytes": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "RegisterMap": {
+      "type": "object",
+      "properties": {
+        "address_blocks": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RegisterBlock"
+          }
+        },
+        "addressing": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RegisterAddressing"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ResetType": {
+      "type": "string",
+      "enum": [
+        "ASYNC",
+        "SYNC",
+        "POWER_ON"
+      ]
+    },
+    "Sequence": {
+      "type": "object",
+      "required": [
+        "sequence_id",
+        "sequence_type"
+      ],
+      "properties": {
+        "prerequisites": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sequence_id": {
+          "type": "string"
+        },
+        "sequence_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sequence_type": {
+          "type": "string"
+        },
+        "steps": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SequenceStep"
+          }
+        },
+        "timing_critical": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "SequenceStep": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "duration_ms",
+            "type"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration_ms": {
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "wait"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "register",
+            "type",
+            "value"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "register": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "write"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "register",
+            "type",
+            "value_expression"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "register": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "write_calculated"
+              ]
+            },
+            "value_expression": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "register",
+            "type"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "register": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "read"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "expect",
+            "register",
+            "type"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expect": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "field": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mask": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "page": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "register": {
+              "type": "string"
+            },
+            "timeout_ms": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "verify"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "expect",
+            "register",
+            "type"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expect": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "field": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "interval_ms": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "mask": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "on_timeout": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "register": {
+              "type": "string"
+            },
+            "timeout_ms": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "poll"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sequence_id",
+            "type"
+          ],
+          "properties": {
+            "arguments": {
+              "default": {},
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sequence_id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "call"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "steps",
+            "type"
+          ],
+          "properties": {
+            "break_condition": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "count": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "max_iterations": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SequenceStep"
+              }
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "loop"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "condition",
+            "then",
+            "type"
+          ],
+          "properties": {
+            "condition": {
+              "type": "string"
+            },
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "else": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SequenceStep"
+              }
+            },
+            "then": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SequenceStep"
+              }
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "if"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "description": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "break"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "SpecParameter": {
+      "type": "object",
+      "required": [
+        "parameter",
+        "unit"
+      ],
+      "properties": {
+        "condition": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "mode": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parameter": {
+          "type": "string"
+        },
+        "pin": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "typ": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "Specifications": {
+      "type": "object",
+      "properties": {
+        "absolute_maximum": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SpecParameter"
+          }
+        },
+        "electrical": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/SpecParameter"
+            }
+          }
+        },
+        "recommended_operating": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SpecParameter"
+          }
+        },
+        "timing": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/SpecParameter"
+            }
+          }
+        }
+      }
+    },
+    "StagePin": {
+      "type": "object",
+      "required": [
+        "pin",
+        "signal"
+      ],
+      "properties": {
+        "pin": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        }
+      }
+    },
+    "SupplyDomain": {
+      "type": "object",
+      "required": [
+        "domain_name"
+      ],
+      "properties": {
+        "domain_name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "TemplateInstantiation": {
+      "type": "object",
+      "required": [
+        "base_template"
+      ],
+      "properties": {
+        "base_template": {
+          "type": "string"
+        },
+        "parameters": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": true
+        },
+        "template_version": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ValueRange": {
+      "type": "object",
+      "required": [
+        "unit"
+      ],
+      "properties": {
+        "max": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "typ": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "values": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    }
+  }
+}

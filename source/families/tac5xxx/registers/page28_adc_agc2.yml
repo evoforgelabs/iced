@@ -1,0 +1,155 @@
+# Page 28 - ADC AGC Coefficients
+# Source: tac5212_monolithic.bak.yml lines 8860-9193
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "ADC AGC Coefficients (Page 28)"
+      base_address: 0x00
+      page: 28
+      reserved_addresses: "0x01-0x1b, 0x2a-0x33, 0x38-0x3f, 0x44-0x66"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "DRC_MAX_GAIN_BYT1"
+          address: 0x1C
+          access: rw
+          reset_value: 0x00
+          description: "DRC Maximum Gain (dB) coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DRC_MAX_GAIN_BYT2"
+          address: 0x1D
+          access: rw
+          reset_value: 0x00
+          description: "DRC Maximum Gain (dB) coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DRC_MAX_GAIN_BYTT3"
+          address: 0x1E
+          access: rw
+          reset_value: 0x60
+          description: "DRC Maximum Gain (dB) coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DRC_MAX_GAIN_BYTT4"
+          address: 0x1F
+          access: rw
+          reset_value: 0x00
+          description: "DRC Maximum Gain (dB) coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DRC_MIN_GAIN_BYT1"
+          address: 0x20
+          access: rw
+          reset_value: 0xFF
+          description: "DRC Minimum Gain (dB) coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DRC_MIN_GAIN_BYT2"
+          address: 0x21
+          access: rw
+          reset_value: 0xFF
+          description: "DRC Minimum Gain (dB) coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DRC_MIN_GAIN_BYTT3"
+          address: 0x22
+          access: rw
+          reset_value: 0x82
+          description: "DRC Minimum Gain (dB) coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DRC_MIN_GAIN_BYTT4"
+          address: 0x23
+          access: rw
+          reset_value: 0x00
+          description: "DRC Minimum Gain (dB) coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DRC_ATTACK_TC_BYT1"
+          address: 0x24
+          access: rw
+          reset_value: 0x67
+          description: "DRC Attack Time Constant coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DRC_ATTACK_TC_BYT2"
+          address: 0x25
+          access: rw
+          reset_value: 0xED
+          description: "DRC Attack Time Constant coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DRC_ATTACK_TC_BYTT3"
+          address: 0x26
+          access: rw
+          reset_value: 0x87
+          description: "DRC Attack Time Constant coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DRC_ATTACK_TC_BYTT4"
+          address: 0x27
+          access: rw
+          reset_value: 0xBB
+          description: "DRC Attack Time Constant coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DRC_RELEASE_TC_BYT1"
+          address: 0x28
+          access: rw
+          reset_value: 0x7E
+          description: "DRC Release Time Constant coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DRC_RELEASE_TC_BYT2"
+          address: 0x29
+          access: rw
+          reset_value: 0xAC
+          description: "DRC Release Time Constant coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DRC_INV_RATIO_BYT1"
+          address: 0x34
+          access: rw
+          reset_value: 0xF8
+          description: "DRC Ratio coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DRC_INV_RATIO_BYT2"
+          address: 0x35
+          access: rw
+          reset_value: 0x00
+          description: "DRC Ratio coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DRC_INV_RATIO_BYTT3"
+          address: 0x36
+          access: rw
+          reset_value: 0x00
+          description: "DRC Ratio coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DRC_INV_RATIO_BYTT4"
+          address: 0x37
+          access: rw
+          reset_value: 0x00
+          description: "DRC Ratio coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_ADSR_NOTE_BYT1"
+          address: 0x40
+          access: rw
+          reset_value: 0x00
+          description: "ADSR Enable/Disable coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_ADSR_NOTE_BYT2"
+          address: 0x41
+          access: rw
+          reset_value: 0x00
+          description: "ADSR Enable/Disable coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_ADSR_NOTE_BYT3"
+          address: 0x42
+          access: rw
+          reset_value: 0x00
+          description: "ADSR Enable/Disable coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_ADSR_NOTE_BYT4"
+          address: 0x43
+          access: rw
+          reset_value: 0x00
+          description: "ADSR Enable/Disable coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_ADSR_SUSLVL_BYT4[7:"
+          address: 0x67
+          access: rw
+          reset_value: 0x00
+          description: "ADSR Sustain Level coefficient byte[7:0]"
+          width_bits: 8

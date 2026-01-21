@@ -1,0 +1,301 @@
+# DAC DSP Module
+# Consolidated from page15_dac_biquad1.yml, page16_dac_biquad2.yml, page18_dac_hpf.yml, page26_dac_limiter.yml
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "DAC Biquad Filters 1-6"
+      base_address: 0x00
+      page: 15
+      reserved_addresses: "0x01-0x07"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+      generator:
+        script: "../scripts/gen_tac5xxx_biquads.rhai"
+        arguments:
+          start_page: 15
+          filter_count: 6
+          channel_name: "DAC"
+          start_filter_idx: 1
+
+    - name: "DAC Biquad Filters 7-12"
+      base_address: 0x00
+      page: 16
+      reserved_addresses: "0x01-0x07"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+      generator:
+        script: "../scripts/gen_tac5xxx_biquads.rhai"
+        arguments:
+          start_page: 16
+          filter_count: 6
+          channel_name: "DAC"
+          start_filter_idx: 7
+
+    - name: "DAC HPF Coefficients"
+      base_address: 0x00
+      page: 18
+      reserved_addresses: "0x01-0x07"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "DAC_IIR_D1_BYT1"
+          address: 0x08
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, D1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_IIR_D1_BYT2"
+          address: 0x09
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, D1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_IIR_D1_BYT3"
+          address: 0x0A
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, D1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_IIR_D1_BYT4"
+          address: 0x0B
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, D1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_VOL_CH1_BYT1"
+          address: 0x0C
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_VOL_CH1_BYT2"
+          address: 0x0D
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, DAC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_VOL_CH1_BYT3"
+          address: 0x0E
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_VOL_CH1_BYT4"
+          address: 0x0F
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_VOL_CH2_BYT1"
+          address: 0x10
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_VOL_CH2_BYT2"
+          address: 0x11
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, DAC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_VOL_CH2_BYT3"
+          address: 0x12
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_VOL_CH2_BYT4"
+          address: 0x13
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_VOL_CH3_BYT1"
+          address: 0x14
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_VOL_CH3_BYT2"
+          address: 0x15
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, DAC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_VOL_CH3_BYT3"
+          address: 0x16
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_VOL_CH3_BYT4"
+          address: 0x17
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_VOL_CH4_BYT1"
+          address: 0x18
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_VOL_CH4_BYT2"
+          address: 0x19
+          access: rw
+          reset_value: 0x80
+          description: "Digital volume control, DAC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_VOL_CH4_BYT3"
+          address: 0x1A
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_VOL_CH4_BYT4"
+          address: 0x1B
+          access: rw
+          reset_value: 0x00
+          description: "Digital volume control, DAC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+
+    - name: "DAC Volume and Limiter Coefficients"
+      base_address: 0x00
+      page: 26
+      reserved_addresses: "0x01-0x1f, 0x24-0x27, 0x2c-0x3f, 0x48-0x57"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "BOP_VSUP_TH1_BYT1"
+          address: 0x20
+          access: rw
+          reset_value: 0x00
+          description: "BOP Supply Threshold1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH1_BYT2"
+          address: 0x21
+          access: rw
+          reset_value: 0x00
+          description: "BOP Supply Threshold1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH1_BYTT3"
+          address: 0x22
+          access: rw
+          reset_value: 0x19
+          description: "BOP Supply Threshold1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH1_BYTT4"
+          address: 0x23
+          access: rw
+          reset_value: 0x9A
+          description: "BOP Supply Threshold1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH2_BYT1"
+          address: 0x28
+          access: rw
+          reset_value: 0x00
+          description: "BOP Supply Threshold2 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH2_BYT2"
+          address: 0x29
+          access: rw
+          reset_value: 0x00
+          description: "BOP Supply Threshold2 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH2_BYTT3"
+          address: 0x2A
+          access: rw
+          reset_value: 0x16
+          description: "BOP Supply Threshold2 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "BOP_VSUP_TH2_BYTT4"
+          address: 0x2B
+          access: rw
+          reset_value: 0x66
+          description: "BOP Supply Threshold2 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "THF_MAX_ATTN_BYT1"
+          address: 0x40
+          access: rw
+          reset_value: 0x2D
+          description: "THF Max Attenuation coefficient byte[31:24]"
+          width_bits: 8
+        - name: "THF_MAX_ATTN_BYT2"
+          address: 0x41
+          access: rw
+          reset_value: 0x6A
+          description: "THF Max Attenuation coefficient byte[23:16]"
+          width_bits: 8
+        - name: "THF_MAX_ATTN_BYTT3"
+          address: 0x42
+          access: rw
+          reset_value: 0x86
+          description: "THF Max Attenuation coefficient byte[15:8]"
+          width_bits: 8
+        - name: "THF_MAX_ATTN_BYTT4"
+          address: 0x43
+          access: rw
+          reset_value: 0x6F
+          description: "THF Max Attenuation coefficient byte[7:0]"
+          width_bits: 8
+        - name: "THF_SLOPE_BYT1"
+          address: 0x44
+          access: rw
+          reset_value: 0xFE
+          description: "THF Slope coefficient byte[31:24]"
+          width_bits: 8
+        - name: "THF_SLOPE_BYT2"
+          address: 0x45
+          access: rw
+          reset_value: 0x66
+          description: "THF Slope coefficient byte[23:16]"
+          width_bits: 8
+        - name: "THF_SLOPE_BYTT3"
+          address: 0x46
+          access: rw
+          reset_value: 0x66
+          description: "THF Slope coefficient byte[15:8]"
+          width_bits: 8
+        - name: "THF_SLOPE_BYTT4"
+          address: 0x47
+          access: rw
+          reset_value: 0x66
+          description: "THF Slope coefficient byte[7:0]"
+          width_bits: 8
+        - name: "THF_GAIN_HYS_BYT1"
+          address: 0x58
+          access: rw
+          reset_value: 0x03
+          description: "THF gain Hysteresis coefficient byte[31:24]"
+          width_bits: 8
+        - name: "THF_GAIN_HYS_BYT2"
+          address: 0x59
+          access: rw
+          reset_value: 0xD7
+          description: "THF gain Hysteresis coefficient byte[23:16]"
+          width_bits: 8
+        - name: "THF_GAIN_HYS_BYTT3"
+          address: 0x5A
+          access: rw
+          reset_value: 0x0A
+          description: "THF gain Hysteresis coefficient byte[15:8]"
+          width_bits: 8

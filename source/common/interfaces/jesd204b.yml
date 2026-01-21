@@ -1,0 +1,40 @@
+# Common JESD204B Interface Module
+# Reusable across high-speed ADCs and DACs
+iced_version: "0.2.0"
+
+# This is a module file - meant to be referenced via $ref
+# Example: $ref: "../../common/interfaces/jesd204b.yml#/interface"
+
+interface:
+  type: "jesd204b"
+  role: "target"            # "target" = receives data (DAC), "controller" = sends data (ADC)
+  
+  parameters:
+    # Protocol version
+    version: "B"            # "A", "B", or "C"
+    subclass: 1             # 0, 1, or 2
+    
+    # Link parameters (LMFS)
+    L: 4                    # Number of lanes
+    M: 2                    # Number of converters
+    F: 1                    # Octets per frame
+    S: 1                    # Samples per converter per frame
+    K: 32                   # Frames per multiframe
+    N: 16                   # Converter resolution (bits)
+    NP: 16                  # Total bits per sample (N' - with padding)
+    HD: 0                   # High density mode (0 or 1)
+    CF: 0                   # Control words per frame
+    CS: 0                   # Control bits per sample
+    
+    # Physical layer
+    lane_rate_gbps:
+      min: 1.0
+      max: 12.5
+    encoding: "8b10b"       # "8b10b" or "64b66b" (JESD204C)
+    scrambling: true
+    
+    # Synchronization
+    deterministic_latency: true
+    sysref_mode: "continuous"  # "continuous", "oneshot", "none"
+    
+  pins: []                  # Override to specify lane pins, SYSREF, SYNC

@@ -1,0 +1,89 @@
+# Page 27 - ADC AGC Coefficients
+# Source: tac5212_monolithic.bak.yml lines 8776-8859
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "ADC AGC Coefficients (Page 27)"
+      base_address: 0x00
+      page: 27
+      reserved_addresses: "0x01-0x77"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "AGC_MAX_GAIN_BYT1"
+          address: 0x68
+          access: rw
+          reset_value: 0x00
+          description: "AGC Maximum Gain coefficient byte[31:24]"
+          width_bits: 8
+        - name: "AGC_MAX_GAIN_BYT2"
+          address: 0x69
+          access: rw
+          reset_value: 0x00
+          description: "AGC Maximum Gain coefficient byte[23:16]"
+          width_bits: 8
+        - name: "AGC_MAX_GAIN_BYTT3"
+          address: 0x6A
+          access: rw
+          reset_value: 0x60
+          description: "AGC Maximum Gain coefficient byte[15:8]"
+          width_bits: 8
+        - name: "AGC_MAX_GAIN_BYTT4"
+          address: 0x6B
+          access: rw
+          reset_value: 0x00
+          description: "AGC Maximum Gain coefficient byte[7:0]"
+          width_bits: 8
+        - name: "AGC_MIN_GAIN_BYT1"
+          address: 0x6C
+          access: rw
+          reset_value: 0xFF
+          description: "AGC Minimum Gain coefficient byte[31:24]"
+          width_bits: 8
+        - name: "AGC_MIN_GAIN_BYT2"
+          address: 0x6D
+          access: rw
+          reset_value: 0xFF
+          description: "AGC Minimum Gain coefficient byte[23:16]"
+          width_bits: 8
+        - name: "AGC_MIN_GAIN_BYTT3"
+          address: 0x6E
+          access: rw
+          reset_value: 0x88
+          description: "AGC Minimum Gain coefficient byte[15:8]"
+          width_bits: 8
+        - name: "AGC_MIN_GAIN_BYTT4"
+          address: 0x6F
+          access: rw
+          reset_value: 0x00
+          description: "AGC Minimum Gain coefficient byte[7:0]"
+          width_bits: 8
+        - name: "AGC_NOISE_HYS_BYT1"
+          address: 0x70
+          access: rw
+          reset_value: 0x00
+          description: "AGC Noise Gate Hysteresis coefficient byte[31:24]"
+          width_bits: 8
+        - name: "AGC_NOISE_HYS_BYT2"
+          address: 0x71
+          access: rw
+          reset_value: 0x00
+          description: "AGC Noise Gate Hysteresis coefficient byte[23:16]"
+          width_bits: 8
+        - name: "AGC_NOISE_HYS_BYTT3"
+          address: 0x72
+          access: rw
+          reset_value: 0x18
+          description: "AGC Noise Gate Hysteresis coefficient byte[15:8]"
+          width_bits: 8
+        - name: "AGC_NOISE_HYS_BYTT4"
+          address: 0x73
+          access: rw
+          reset_value: 0x00
+          description: "AGC Noise Gate Hysteresis coefficient byte[7:0]"
+          width_bits: 8

@@ -1,0 +1,37 @@
+# Common Audio Serial Interface Module (I2S/TDM/Left-Justified)
+# Reusable across audio codecs and DACs
+iced_version: "0.2.0"
+
+# This is a module file - meant to be referenced via $ref
+# Example: $ref: "../../common/interfaces/audio_serial.yml#/interface"
+
+interface:
+  type: "audio_serial"
+  role: "target"            # "target" = receives clocks, "controller" = provides clocks
+  
+  parameters:
+    # Supported formats
+    formats:
+      - "i2s"
+      - "left_justified"
+      - "right_justified"
+      - "tdm"
+      - "dsp"
+    
+    # Word length options
+    word_lengths: [16, 20, 24, 32]
+    
+    # TDM configuration
+    tdm_slots: 2            # Number of TDM slots per frame
+    tdm_slot_width: 32      # Bits per slot
+    
+    # Sample rates (Hz)
+    sample_rates: [8000, 16000, 32000, 44100, 48000, 96000, 192000]
+    
+    # Clock configuration
+    clock_source: "external"  # "external", "internal", "pll"
+    bclk_polarity: "rising"   # Data sampled on "rising" or "falling" edge
+    fsync_polarity: "high"    # Frame sync active "high" or "low"
+    fsync_early: false        # FSYNC asserts 1 BCLK before data (I2S style)
+    
+  pins: []                  # Override to specify BCLK/FSYNC/DOUT/DIN pins

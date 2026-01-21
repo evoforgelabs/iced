@@ -110,16 +110,16 @@ registers:
     reset_value: 0x00
     description: "Mode control"
     fields:
-      - name: "ADC_MODE"
-        bits: [7, 6]
+      - name: "MODE_CTRL"
+        bit_range: "7:6"
         description: "ADC mode select"
-        values:
+        enums:
           - name: "Off"
             value: 0
           - name: "Single"
             value: 1
       - name: "DAC_EN"
-        bits: [0]
+        bit_range: "0"
 ```
 
 ### Step 6: Create Initialization Sequence

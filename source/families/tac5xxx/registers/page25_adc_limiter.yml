@@ -1,0 +1,41 @@
+# Page 25 - ADC Output Limiter Coefficients
+# Source: tac5212_monolithic.bak.yml lines 8614-8649
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "ADC Output Limiter Coefficients (Page 25)"
+      base_address: 0x00
+      page: 25
+      reserved_addresses: "0x01-0x77"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "LIMITER_SLOPE_BYT1"
+          address: 0x78
+          access: rw
+          reset_value: 0x10
+          description: "Distortion limiter Slope coefficient byte[31:24]"
+          width_bits: 8
+        - name: "LIMITER_SLOPE_BYT2"
+          address: 0x79
+          access: rw
+          reset_value: 0x00
+          description: "Distortion limiter Slope coefficient byte[23:16]"
+          width_bits: 8
+        - name: "LIMITER_SLOPE_BYTT3"
+          address: 0x7A
+          access: rw
+          reset_value: 0x00
+          description: "Distortion limiter Slope coefficient byte[15:8]"
+          width_bits: 8
+        - name: "LIMITER_SLOPE_BYTT4"
+          address: 0x7B
+          access: rw
+          reset_value: 0x00
+          description: "Distortion limiter Slope coefficient byte[7:0]"
+          width_bits: 8

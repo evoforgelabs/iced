@@ -1,0 +1,1664 @@
+# ASI Config Module
+# Consolidated from page1_extended.yml and page3_asi2.yml
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "Extended Configuration"
+      base_address: 0x00
+      page: 1
+      reserved_addresses: "0x01-0x02, 0x04-0x0c, 0x10-0x16, 0x1d, 0x21-0x22, 0x25-0x2a, 0x30-0x31, 0x35-0x37, 0x3d-0x3f, 0x42, 0x44-0x4d, 0x50-0x52, 0x56-0x57, 0x5a-0x61, 0x6a"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+          fields:
+            - name: "PAGE"
+              bit_range: "7:0"
+              access: rw
+              description: "These bits set the device page. 2d to"
+              enums:
+                - { value: 255, name: "PAGE_255", description: "Page 255" }
+        - name: "DSP_CFG0"
+          address: 0x03
+          access: rw
+          reset_value: 0x00
+          description: "This register is the configuration register for on-the-fly filter updates."
+          width_bits: 8
+          reserved_bits: "7:1"
+          fields:
+            - name: "EN_BQ_OTF_CHG"
+              bit_range: "0"
+              access: rw
+              description: "Enable run-time changes to Biquad settings."
+              enums:
+                - { value: 1, name: "ENABLE_ON_THE_FLY_BIQUAD_CHANGES", description: "Enable on the fly biquad changes" }
+        - name: "CLK_CFG0"
+          address: 0x0D
+          access: rw
+          reset_value: 0x00
+          description: "This register is the Clock configuration register 0."
+          width_bits: 8
+          reserved_bits: "0, 7:3"
+          fields:
+            - name: "PASI_USE_INT_FSYNC"
+              bit_range: "2"
+              access: rw
+              description: "For Primary use internal FSYNC in controller mode configuration."
+              enums:
+                - { value: 1, name: "USE_INTERNAL_FSYNC", description: "Use internal FSYNC" }
+            - name: "SASI_USE_INT_FSYNC"
+              bit_range: "1"
+              access: rw
+              description: "For Secondary use internal FSYNC in controller mode configuration."
+              enums:
+                - { value: 1, name: "USE_INTERNAL_FSYNC", description: "Use internal FSYNC" }
+        - name: "CHANNEL_CFG1"
+          address: 0x0E
+          access: rw
+          reset_value: 0x00
+          description: "CHANNEL_CFG1 register"
+          width_bits: 8
+        - name: "CHANNEL_CFG2"
+          address: 0x0F
+          access: rw
+          reset_value: 0x00
+          description: "DAC channel dynamic power-on or off configuration register"
+          width_bits: 8
+          fields:
+            - name: "DAC_FORCE_DYN_MODE_CUST_MAX_CH"
+              bit_range: "7"
+              access: rw
+              description: "DAC Force dynamic mode custom max channel. 0=based on DAC_DYN_MAXCH_SEL, 1=custom"
+            - name: "DAC_DYN_MODE_CUST_MAX_CH"
+              bit_range: "6:3"
+              access: rw
+              description: "DAC Dynamic mode custom max channel configuration [3]->CH4_EN, [2]->CH3_EN, [1]->CH2_EN, [0]->CH1_EN"
+            - name: "RESERVED"
+              bit_range: "2:0"
+              access: r
+              description: "Reserved bits"
+        - name: "SRC_CFG0"
+          address: 0x17
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 1 for SRC."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+            - name: "SRC_EN"
+              bit_range: "7"
+              access: rw
+              description: "SRC enable config 0b = SRC disable 1b = SRC enable"
+            - name: "DIS_AUTO_SRC_DET"
+              bit_range: "6"
+              access: rw
+              description: "SRC auto detect config 0b = SRC auto detect enabled 1b = SRC auto detect disabled"
+        - name: "SRC_CFG1"
+          address: 0x18
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 2 for SRC."
+          width_bits: 8
+          reserved_bits: "5:0, 7"
+          fields:
+            - name: "MAIN_FS_SELECT_CFG"
+              bit_range: "6"
+              access: rw
+              description: "Main Fs select config 0b = PASI Fs shall be used as Main Fs 1b = SASI Fs shall be used as Main Fs"
+        - name: "JACK_DET_CFG0"
+          address: 0x19
+          access: rw
+          reset_value: 0x00
+          description: "This register is the Jack Detection configuration register 0."
+          width_bits: 8
+        - name: "JACK_DET_CFG1"
+          address: 0x1A
+          access: rw
+          reset_value: 0x00
+          description: "This register is the Jack Detection configuration register 1."
+          width_bits: 8
+          reserved_bits: "0, 7:4"
+          fields:
+            - name: "HPDET_COUPLING"
+              bit_range: "3"
+              access: rw
+              description: "Headphone detect coupling"
+              enums:
+                - { value: 1, name: "DC_COUPLED", description: "DC coupled" }
+            - name: "HPDET_USE_2x_CURR"
+              bit_range: "2"
+              access: rw
+              description: "Headset detect current sel config"
+            - name: "JACK_DET_EN"
+              bit_range: "1"
+              access: rw
+              description: "Headset Detection Enable"
+              enums:
+                - { value: 1, name: "HEADSET_DETECTION_ENABLED", description: "Headset Detection Enabled" }
+        - name: "JACK_DET_CFG2"
+          address: 0x1B
+          access: rw
+          reset_value: 0x00
+          description: "This register is the Jack Detection configuration register 2."
+          width_bits: 8
+          reserved_bits: "5:0, 7"
+          fields:
+            - name: "HPDET_DEB"
+              bit_range: "6"
+              access: rw
+              description: "Headphone Detection Debounce Programmability"
+              enums:
+                - { value: 1, name: "DEBOUNCE_OF_3_DETECTIONS", description: "Debounce of 3 detections" }
+        - name: "JACK_DET_CFG3"
+          address: 0x1C
+          access: rw
+          reset_value: 0x00
+          description: "This register is the Jack Detection configuration register 3."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+            - name: "JACK_TYPE_FLAG"
+              bit_range: "7:6"
+              access: r
+              description: "Headset Jack type flag"
+              enums:
+                - { value: 3, name: "JACK_IS_INSERTED_WITH_MICROPHONE", description: "Jack is inserted with Microphone" }
+        - name: "LPAD_CFG1"
+          address: 0x1E
+          access: rw
+          reset_value: 0x20
+          description: "This register is the voice activity detection or ultrasonic activity detection configuration register 1."
+          width_bits: 8
+          reserved_bits: "0, 2"
+          fields:
+            - name: "LPAD_MODE"
+              bit_range: "7:6"
+              access: rw
+              reset_value: 0
+              description: "Auto ADC power up / power down configuration selection. power down"
+              enums:
+                - { value: 3, name: "RESERVED", description: "Reserved" }
+            - name: "LPAD_CH_SEL"
+              bit_range: "5:4"
+              access: rw
+              reset_value: 2
+              description: "VAD channel select."
+              enums:
+                - { value: 3, name: "CHANNEL_4_IS_MONITORED_FOR_VADUAD_ACTIVI", description: "Channel 4 is monitored for VAD/UAD activity" }
+            - name: "LPAD_SDOUT_INT_CFG"
+              bit_range: "3"
+              access: rw
+              reset_value: 0
+              description: "SDOUT interrupt configuration. data in not being recorded"
+            - name: "LPAD_PD_DET_EN"
+              bit_range: "1"
+              access: rw
+              description: "Enable ASI output data during VAD/UAD activity. VAD interrupts are generated as configured"
+        - name: "LPSG_CFG1"
+          address: 0x1F
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 1 for Ultrasonic signal generation."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+            - name: "LPSG_CH_SEL"
+              bit_range: "7:6"
+              access: rw
+              reset_value: 2
+              description: "LPSG channel select UAG"
+              enums:
+                - { value: 3, name: "UAG_ACTIVITY_IS_GENERATED_ON_CHANNEL_4", description: "UAG activity is generated on channel 4" }
+        - name: "LPAD_LPSG_CFG1"
+          address: 0x20
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 1 for VAD/UAD/UAG."
+          width_bits: 8
+          reserved_bits: "1:0, 7:3"
+          fields:
+            - name: "LPAD_PH1_EN"
+              bit_range: "2"
+              access: rw
+              description: "Enable LPAD Phase 1 detection through Jack Detection comparator."
+              enums:
+                - { value: 1, name: "LPAD_PHASE_1_ENABLED", description: "LPAD phase 1 enabled" }
+        - name: "LIMITER_CFG"
+          address: 0x23
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register for Limiter."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+            - name: "LIMITER_INP_SEL"
+              bit_range: "7:6"
+              access: rw
+              description: "Limiter input select config"
+              enums:
+                - { value: 3, name: "AVGDACIN_CH0_DACIN_CH1", description: "avg(dacin_ch0, dacin_ch1)" }
+            - name: "LIMITER_OUT_SEL"
+              bit_range: "5:4"
+              access: rw
+              description: "Limiter output select config"
+              enums:
+                - { value: 3, name: "APPLIED_NONE", description: "applied none" }
+        - name: "AGC_DRC_CFG"
+          address: 0x24
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register for AGC and DRC."
+          width_bits: 8
+          fields:
+            - name: "AGC_CH1_EN"
+              bit_range: "7"
+              access: rw
+              description: "AGC Channel 1 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "AGC_CH2_EN"
+              bit_range: "6"
+              access: rw
+              description: "AGC Channel 2 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "AGC_CH3_EN"
+              bit_range: "5"
+              access: rw
+              description: "AGC Channel 3 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "AGC_CH4_EN"
+              bit_range: "4"
+              access: rw
+              description: "AGC Channel 4 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "DRC_CH1_EN"
+              bit_range: "3"
+              access: rw
+              description: "DRC Channel 1 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "DRC_CH2_EN"
+              bit_range: "2"
+              access: rw
+              description: "DRC Channel 2 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "DRC_CH3_EN"
+              bit_range: "1"
+              access: rw
+              description: "DRC Channel 3 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+            - name: "DRC_CH4_EN"
+              bit_range: "0"
+              access: rw
+              description: "DRC Channel 4 enable config"
+              enums:
+                - { value: 1, name: "ENABLE", description: "enable" }
+        - name: "PLIM_CFG0"
+          address: 0x2B
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 0 for PLIM."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+            - name: "EN_PLIM"
+              bit_range: "7"
+              access: rw
+              description: "Enable PLIM"
+              enums:
+                - { value: 1, name: "ENABLE", description: "Enable" }
+            - name: "PLIM_ATTN_VAL"
+              bit_range: "6:4"
+              access: rw
+              description: "PLIM attenuation factor"
+            - name: "PLIM_BY_SAR_GPA"
+              bit_range: "3"
+              access: rw
+              description: "PLIM attenuation value source SAR ADC data to Attenuation factor"
+            - name: "PLIM_RECOVERY"
+              bit_range: "2"
+              access: rw
+              description: "PLIM attenuation recovery can apply more attenuation if required \"sar_adc_gpa\" data suggest that Battery Voltage has recovered then we can reduce the attenuation being applied"
+        - name: "MIXER_CFG0"
+          address: 0x2C
+          access: rw
+          reset_value: 0x00
+          description: "This register is the MIXER configuration register 0."
+          width_bits: 8
+          reserved_bits: "3:0, 5"
+          fields:
+            - name: "EN_DAC_ASI_MIXER"
+              bit_range: "7"
+              access: rw
+              description: "Enable DAC ASI Mixer 0b = Disabled 1b = Enabled"
+            - name: "EN_SIDE_CHAIN_MIXER"
+              bit_range: "6"
+              access: rw
+              description: "Enable Side Chain Mixer 0b = Disabled 1b = Enabled"
+            - name: "EN_LOOPBACK_MIXER"
+              bit_range: "4"
+              access: rw
+              description: "Enable Loopback Mixer 0b = Disabled 1b = Enabled"
+        - name: "MISC_CFG0"
+          address: 0x2D
+          access: rw
+          reset_value: 0x00
+          description: "This register is the miscellaneous configuration register 0."
+          width_bits: 8
+          reserved_bits: "5:2"
+          fields:
+            - name: "EN_DISTORTION"
+              bit_range: "7"
+              access: rw
+              description: "Distortion Limiter enable config 0b = Distortion Limiter disable 1b = Distortion Limiter enable"
+            - name: "EN_BOP"
+              bit_range: "6"
+              access: rw
+              description: "BOP enable config 0b = BOP disable 1b = BOP enable"
+            - name: "DSP_AVDD_SEL"
+              bit_range: "1"
+              access: rw
+              description: "SAR data source select for DSP Limiter, BOP, DRC 0b = Reserved 1b = SAR AVDD data to DSP"
+            - name: "BRWNOUT_EN"
+              bit_range: "0"
+              access: rw
+              description: "Brownout enable config 0b = Brownout disable 1b = Brownout enable"
+        - name: "BRWNOUT"
+          address: 0x2E
+          access: rw
+          reset_value: 0xBF
+          description: "This register is the brownout configuration register."
+          width_bits: 8
+          fields:
+            - name: "BRWNOUT_THRS"
+              bit_range: "7:0"
+              access: rw
+              reset_value: 191
+              description: "Threshold for brownout shutdown Default = 7.8V ((IF P1_R45_D1->DSP_AVDD_SEL=1) = 2.7V) Nd = ((0.9´(N*16)/4095)-0´211764)x17) (V) ((IF P1_R45_D1- >DSP_AVDD_SEL=1) = ((0.9´(N*16)/4095)-0´225)x6 (V))"
+        - name: "INT_MASK0"
+          address: 0x2F
+          access: rw
+          reset_value: 0xFF
+          description: "This register is the interrupt mask register 0."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+            - name: "INT_MASK0_CLOCK_ERROR"
+              bit_range: "7"
+              access: rw
+              reset_value: 1
+              description: "Clock error interrupt mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK0_PLL_LOCK"
+              bit_range: "6"
+              access: rw
+              reset_value: 1
+              description: "PLL Lock interrupt mask. 0b = Don't Mask 1b = Mask"
+        - name: "INT_MASK4"
+          address: 0x32
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interrupt mask register 4."
+          width_bits: 8
+          reserved_bits: "0, 7:6"
+          fields:
+            - name: "INT_MASK4_SC_FAULT"
+              bit_range: "5"
+              access: rw
+              description: "OUT Short Circuit Fault Interrupt Mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK4_VG_FAULT"
+              bit_range: "4"
+              access: rw
+              description: "DRVR Virtual Ground Fault Interrupt Mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK4_HS_INSERT"
+              bit_range: "3"
+              access: rw
+              description: "Headset insert detection interrupt mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK4_HS_REMOVE"
+              bit_range: "2"
+              access: rw
+              description: "Headset remove detection interrupt mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK4_HS_HOOK"
+              bit_range: "1"
+              access: rw
+              description: "Headset detection hook(button) interrupt mask. 0b = Don't Mask 1b = Mask"
+        - name: "INT_MASK5"
+          address: 0x33
+          access: rw
+          reset_value: 0x30
+          description: "This register is the interrupt mask register 5."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+            - name: "INT_MASK5_GPA_UP"
+              bit_range: "7"
+              access: rw
+              reset_value: 0
+              description: "GPA up threshold fault mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK5_GPA_LOW"
+              bit_range: "6"
+              access: rw
+              reset_value: 0
+              description: "GPA low threshold fault mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK5_VAD_UP"
+              bit_range: "5"
+              access: rw
+              reset_value: 1
+              description: "VAD power up detect interrupt mask. 0b = Don't Mask 1b = Mask"
+            - name: "INT_MASK5_VAD_DOWN"
+              bit_range: "4"
+              access: rw
+              reset_value: 1
+              description: "VAD power down detect interrupt mask. 0b = Don't Mask 1b = Mask"
+        - name: "INT_LTCH0"
+          address: 0x34
+          access: rw
+          reset_value: 0x00
+          description: "This register is the latched interrupt readback register 0."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+            - name: "INT_LTCH0_CLOCK_ERROR"
+              bit_range: "7"
+              access: r
+              description: "Interrupt due to clock error (self clearing bit). 0b = No interrupt 1b = Interrupt"
+            - name: "INT_LTCH0_PLL_LOCK"
+              bit_range: "6"
+              access: r
+              description: "Interrupt due to PLL Lock (self clearing bit) 0b = No interrupt 1b = Interrupt"
+        - name: "OUT_CH1_LTCH"
+          address: 0x38
+          access: rw
+          reset_value: 0x00
+          description: "This register is the latched status register for channel 1 output DC faults diagnostics."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+            - name: "OUT1P_SC_FAULT"
+              bit_range: "7"
+              access: r
+              description: "OUT1P Short Circuit Fault (self clearing bit). 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "OUT1M_SC_FAULT"
+              bit_range: "6"
+              access: r
+              description: "OUT1M Short Circuit Fault (self clearing bit). 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "CH1_DRVRP_VG_FAULT"
+              bit_range: "5"
+              access: r
+              description: "Channel 1 DRVRP Virtual Ground Fault (self clearing bit). 0b = No virtual ground fault 1b = Virtual ground fault"
+            - name: "CH1_DRVRM_VG_FAULT"
+              bit_range: "4"
+              access: r
+              description: "Channel 1 DRVRM Virtual Ground Fault (self clearing bit). 0b = No virtual ground fault 1b = Virtual ground fault"
+        - name: "OUT_CH2_LTCH"
+          address: 0x39
+          access: rw
+          reset_value: 0x00
+          description: "This register is the latched status register for channel 2 output DC faults diagnostics."
+          width_bits: 8
+          reserved_bits: "3:2"
+          fields:
+            - name: "OUT2P_SC_FAULT"
+              bit_range: "7"
+              access: r
+              description: "OUT2P Short Circuit Fault (self clearing bit). 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "OUT2M_SC_FAULT"
+              bit_range: "6"
+              access: r
+              description: "OUT2M Short Circuit Fault (self clearing bit). 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "CH2_DRVRP_VG_FAULT"
+              bit_range: "5"
+              access: r
+              description: "Channel 2 DRVRP Virtual Ground Fault (self clearing bit). 0b = No virtual ground fault 1b = Virtual ground fault"
+            - name: "CH2_DRVRM_VG_FAULT"
+              bit_range: "4"
+              access: r
+              description: "Channel 2 DRVRM Virtual Ground Fault (self clearing bit). 0b = No virtual ground fault 1b = Virtual ground fault"
+            - name: "MASK_AREG_SC_FLAG"
+              bit_range: "1"
+              access: rw
+              description: "AREG SC fault mask. 0b = Don't Mask 1b = Mask"
+            - name: "AREG_SC_FLAG_LTCH"
+              bit_range: "0"
+              access: r
+              description: "AREG SC fault (self clearing bit). 0b = No AREG short circuit fault 1b = AREG short circuit fault"
+        - name: "INT_LTCH1"
+          address: 0x3A
+          access: rw
+          reset_value: 0x00
+          description: "INT_LTCH1 register"
+          width_bits: 8
+          reserved_bits: "0, 7:4"
+          fields:
+            - name: "HS_INSERT_DET"
+              bit_range: "3"
+              access: r
+              description: "Interrupt due to Headset Insert Detection (self clearing bit). 0b = No interrupt 1b = Interrupt"
+            - name: "HS_REMOVE_DET"
+              bit_range: "2"
+              access: r
+              description: "Interrupt due to Headset Remove Detection (self clearing bit). 0b = No interrupt 1b = Interrupt"
+            - name: "HS_HOOK_DET"
+              bit_range: "1"
+              access: r
+              description: "Interrupt due to Headset hook(button) (self clearing bit). 0b = No interrupt 1b = Interrupt"
+        - name: "INT_LTCH2"
+          address: 0x3B
+          access: rw
+          reset_value: 0x00
+          description: "INT_LTCH2 register"
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+            - name: "GPA_UP_FAULT"
+              bit_range: "7"
+              access: r
+              description: "Interrupt due to GPA up threshold fault (self clearing bit). 0b = No interrupt 1b = Interrupt"
+            - name: "GPA_LOW_FAULT"
+              bit_range: "6"
+              access: r
+              description: "Interrupt due to GPA low threshold fault (self clearing bit) 0b = No interrupt 1b = Interrupt"
+            - name: "VAD_UP_DET"
+              bit_range: "5"
+              access: r
+              description: "Interrupt due to VAD power up detect (self clearing bit). 0b = No interrupt 1b = Interrupt"
+            - name: "VAD_DOWN_DET"
+              bit_range: "4"
+              access: r
+              description: "Interrupt due to VAD power down detect (self clearing bit). 0b = No interrupt 1b = Interrupt"
+        - name: "INT_LIVE0"
+          address: 0x3C
+          access: rw
+          reset_value: 0x00
+          description: "INT_LIVE0 register"
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+            - name: "INT_LIVE0_CLOCK_ERROR"
+              bit_range: "7"
+              access: r
+              description: "Interrupt due to clock error . 0b = No interrupt 1b = Interrupt"
+            - name: "INT_LIVE0_PLL_LOCK"
+              bit_range: "6"
+              access: r
+              description: "Interrupt due to PLL Lock 0b = No interrupt 1b = Interrupt"
+        - name: "OUT_CH1_LIVE"
+          address: 0x40
+          access: rw
+          reset_value: 0x00
+          description: "This register is the live status register for channel 1 output DC faults diagnostics."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+            - name: "OUT1P_SC_FAULT"
+              bit_range: "7"
+              access: r
+              description: "OUT1P Short Circuit Fault . 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "OUT1M_SC_FAULT"
+              bit_range: "6"
+              access: r
+              description: "OUT1M Short Circuit Fault . 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "CH1_DRVRP_VG_FAULT"
+              bit_range: "5"
+              access: r
+              description: "Channel 1 DRVRP Virtual Ground Fault . 0b = No virtual ground fault 1b = Virtual ground fault"
+            - name: "CH1_DRVRM_VG_FAULT"
+              bit_range: "4"
+              access: r
+              description: "Channel 1 DRVRM Virtual Ground Fault . 0b = No virtual ground fault 1b = Virtual ground fault"
+        - name: "OUT_CH2_LIVE"
+          address: 0x41
+          access: rw
+          reset_value: 0x00
+          description: "This register is the live status register for channel 2 output DC faults diagnostics."
+          width_bits: 8
+          fields:
+            - name: "OUT2P_SC_FAULT"
+              bit_range: "7"
+              access: r
+              description: "OUT2P Short Circuit Fault . 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "OUT2M_SC_FAULT"
+              bit_range: "6"
+              access: r
+              description: "OUT2M Short Circuit Fault . 0b = No short circuit fault 1b = Short circuit fault"
+            - name: "CH2_DRVRP_VG_FAULT"
+              bit_range: "5"
+              access: r
+              description: "Channel 2 DRVRP Virtual Ground Fault . 0b = No virtual ground fault 1b = Virtual ground fault"
+            - name: "CH2_DRVRM_VG_FAULT"
+              bit_range: "4"
+              access: r
+              description: "Channel 2 DRVRM Virtual Ground Fault . 0b = No virtual ground fault 1b = Virtual ground fault"
+            - name: "AREG_SC_FLAG_LIVE"
+              bit_range: "0"
+              access: r
+              description: "AREG SC fault . 0b = No AREG short circuit fault 1b = AREG short circuit fault"
+            - name: "INT_LIVE1_HS_INSERT"
+              bit_range: "3"
+              access: r
+              description: "Interrupt due to Headset Insert Detection . 0b = No interrupt 1b = Interrupt"
+            - name: "INT_LIVE1_HS_REMOVE"
+              bit_range: "2"
+              access: r
+              description: "Interrupt due to Headset Remove Detection . 0b = No interrupt 1b = Interrupt"
+            - name: "INT_LIVE1_HS_HOOK"
+              bit_range: "1"
+              access: r
+              description: "Interrupt due to Headset hook(button) . 0b = No interrupt 1b = Interrupt"
+        - name: "INT_LIVE2"
+          address: 0x43
+          access: rw
+          reset_value: 0x00
+          description: "INT_LIVE2 register"
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+            - name: "GPA_UP_FAULT"
+              bit_range: "7"
+              access: r
+              description: "Interrupt due to GPA up threshold fault . 0b = No interrupt 1b = Interrupt"
+            - name: "GPA_LOW_FAULT"
+              bit_range: "6"
+              access: r
+              description: "Interrupt due to GPA low threshold fault 0b = No interrupt 1b = Interrupt"
+            - name: "VAD_UP_DET"
+              bit_range: "5"
+              access: r
+              description: "Interrupt due to VAD power up detect . 0b = No interrupt 1b = Interrupt"
+            - name: "VAD_DOWN_DET"
+              bit_range: "4"
+              access: r
+              description: "Interrupt due to VAD power down detect . 0b = No interrupt 1b = Interrupt"
+        - name: "DIAG_CFG8"
+          address: 0x4E
+          access: rw
+          reset_value: 0xBA
+          description: "DIAG_CFG8 register"
+          width_bits: 8
+        - name: "DIAG_CFG9"
+          address: 0x4F
+          access: rw
+          reset_value: 0x4B
+          description: "DIAG_CFG9 register"
+          width_bits: 8
+        - name: "DIAG_CFG13"
+          address: 0x53
+          access: rw
+          reset_value: 0x00
+          description: "DIAG_CFG13 register"
+          width_bits: 8
+          reserved_bits: "0, 7:3"
+          fields:
+            - name: "DIAG_EN_AVDD"
+              bit_range: "2"
+              access: rw
+              description: "AVDD channel enable for Diagnostics 0b = Diagnostic Disabled 1b = Diagnostic Enabled"
+            - name: "DIAG_EN_GPA"
+              bit_range: "1"
+              access: rw
+              description: "GPA channel enable for Diagnostics 0b = Diagnostic Disabled 1b = Diagnostic Enabled"
+        - name: "DIAG_CFG14"
+          address: 0x54
+          access: rw
+          reset_value: 0x48
+          description: "DIAG_CFG14 register"
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+            - name: "AVDD_FILT_SEL"
+              bit_range: "6:5"
+              access: rw
+              reset_value: 2
+              description: "AVDD filter select"
+              enums:
+                - { value: 3, name: "NO_FILTER", description: "No filter" }
+        - name: "DIAGDATA_CFG"
+          address: 0x55
+          access: rw
+          reset_value: 0x00
+          description: "This register is the input diagnostics data configuration register."
+          width_bits: 8
+          reserved_bits: "7:3"
+          fields:
+            - name: "HOLD_IADC_DATA"
+              bit_range: "2"
+              access: rw
+              description: "Hold IADC data update during register readback 0b= Data update is not held, Data register is continuously updated 1b= Data update is held, Data register readback can be done"
+            - name: "OVRD_TEMP_DATA"
+              bit_range: "1"
+              access: rw
+              description: "Override TEMP data 0b= Override Disabled 1b= Override Enabled"
+            - name: "HOLD_SAR_DATA"
+              bit_range: "0"
+              access: rw
+              description: "Hold SAR data update during register readback 0b= Data update is not held, Data register is continuously updated 1b= Data update is held, Data register readback can be done"
+        - name: "DIAG_MON_MSB_MBIAS"
+          address: 0x58
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostics SAR MICBIAS monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_MBIAS"
+          address: 0x59
+          access: rw
+          reset_value: 0x01
+          description: "This register is the diagnostics SAR MICBIAS monitor data LSB nibble."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 1
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_OUT1P"
+          address: 0x62
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostics SAR OUT1P monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_OUT1P"
+          address: 0x63
+          access: rw
+          reset_value: 0x06
+          description: "This register is the diagnostics SAR OUT1P monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 6
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_OUT1M"
+          address: 0x64
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostics SAR OUT1M monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_OUT1M"
+          address: 0x65
+          access: rw
+          reset_value: 0x07
+          description: "This register is the diagnostics SAR OUT1M monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 7
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_OUT2P"
+          address: 0x66
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostics SAR OUT2P monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_OUT2P"
+          address: 0x67
+          access: rw
+          reset_value: 0x08
+          description: "This register is the diagnostics SAR OUT2P monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 8
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_OUT2M"
+          address: 0x68
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostics SAR OUT2M monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_OUT2M"
+          address: 0x69
+          access: rw
+          reset_value: 0x09
+          description: "This register is the diagnostics SAR OUT2M monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 9
+              description: "Channel ID"
+        - name: "DIAG_MON_LSB_TEMP"
+          address: 0x6B
+          access: rw
+          reset_value: 0x0A
+          description: "This register is the diagnostics SAR Temperature monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 10
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_MBIAS_LOAD"
+          address: 0x6C
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostics SAR MICBIAS LOAD Current monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_MBIAS_LOAD"
+          address: 0x6D
+          access: rw
+          reset_value: 0x0B
+          description: "This register is the diagnostic SAR MICBIAS LOAD Current monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 11
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_AVDD"
+          address: 0x6E
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostic SAR AVDD monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_AVDD"
+          address: 0x6F
+          access: rw
+          reset_value: 0x0C
+          description: "This register is the diagnostic SAR AVDD monitor data LSB nibble register **Table 8-164."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 12
+              description: "Channel ID"
+        - name: "DIAG_MON_MSB_GPA"
+          address: 0x70
+          access: rw
+          reset_value: 0x00
+          description: "This register is the diagnostic SAR GPA monitor data MSB byte register."
+          width_bits: 8
+        - name: "DIAG_MON_LSB_GPA"
+          address: 0x71
+          access: rw
+          reset_value: 0x0D
+          description: "This register is the diagnostic SAR GPA monitor data LSB nibble register."
+          width_bits: 8
+          reserved_bits: "7:4"
+          fields:
+            - name: "CHANNEL"
+              bit_range: "3:0"
+              access: r
+              reset_value: 13
+              description: "Channel ID"
+
+    - name: "Secondary ASI Configuration"
+      base_address: 0x00
+      page: 3
+      reserved_addresses: "0x01-0x19, 0x30-0x31, 0x3f-0x43, 0x48, 0x4a-0x5a"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+          fields:
+            - name: "PAGE"
+              bit_range: "7:0"
+              access: rw
+              description: "These bits set the device page. 2d to"
+              enums:
+                - { value: 255, name: "PAGE_255", description: "Page 255" }
+                - name: "PAGE_CFG"
+                  address: 0x00
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register sets the page."
+                  width_bits: 8
+                  fields:
+                    - name: "PAGE"
+                      bit_range: "7:0"
+                      access: rw
+                      description: "These bits set the device page. 2d to"
+                      enums:
+                        - { value: 255, name: "PAGE_255", description: "Page 255" }
+                - name: "SASI_CFG0"
+                  address: 0x1A
+                  access: rw
+                  reset_value: 0x30
+                  description: "This register is the ASI configuration register 0."
+                  width_bits: 8
+                  fields:
+                    - name: "SASI_FORMAT"
+                      bit_range: "7:6"
+                      access: rw
+                      reset_value: 0
+                      description: "Secondary ASI protocol format."
+                      enums:
+                        - { value: 3, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+                    - name: "SASI_WLEN"
+                      bit_range: "5:4"
+                      access: rw
+                      reset_value: 3
+                      description: "Secondary ASI word or slot length. 10kandx3A9;# input impedance configuration)"
+                    - name: "SASI_FSYNC_POL"
+                      bit_range: "3"
+                      access: rw
+                      reset_value: 0
+                      description: "ASI FSYNC polarity (for SASI protocol only)."
+                      enums:
+                        - { value: 1, name: "INVERTED_POLARITY_WITH_RESPECT_TO_STANDA", description: "Inverted polarity with respect to standard protocol" }
+                    - name: "SASI_BCLK_POL"
+                      bit_range: "2"
+                      access: rw
+                      reset_value: 0
+                      description: "ASI BCLK polarity (for SASI protocol only)."
+                      enums:
+                        - { value: 1, name: "INVERTED_POLARITY_WITH_RESPECT_TO_STANDA", description: "Inverted polarity with respect to standard protocol" }
+                    - name: "SASI_BUS_ERR"
+                      bit_range: "1"
+                      access: rw
+                      reset_value: 0
+                      description: "ASI bus error detection."
+                      enums:
+                        - { value: 1, name: "DISABLE_BUS_ERROR_DETECTION", description: "Disable bus error detection" }
+                    - name: "SASI_BUS_ERR_RCOV"
+                      bit_range: "0"
+                      access: rw
+                      reset_value: 0
+                      description: "ASI bus error auto resume. powered down until host configures the device"
+                - name: "SASI_TX_CFG0"
+                  address: 0x1B
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI TX configuration register 0."
+                  width_bits: 8
+                  reserved_bits: "2:0"
+                  fields:
+                    - name: "SASI_TX_EDGE"
+                      bit_range: "7"
+                      access: rw
+                      description: "Secondary ASI data output (on the primary and secondary data pin) transmit edge. SASI_BCLK_POL default edge setting"
+                    - name: "SASI_TX_FILL"
+                      bit_range: "6"
+                      access: rw
+                      description: "Secondary ASI data output (on the primary and secondary data pin) for any unused cycles"
+                      enums:
+                        - { value: 1, name: "ALWAYS_USE_HIZ_FOR_UNUSED_CYCLES", description: "Always use Hi-Z for unused cycles" }
+                    - name: "SASI_TX_LSB"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI data output (on the primary and secondary data pin) for LSB transmissions. half cycle"
+                    - name: "SASI_TX_KEEPER"
+                      bit_range: "4:3"
+                      access: rw
+                      description: "Secondary ASI data output (on the primary and secondary data pin) bus keeper. cycle and half cycles"
+                - name: "SASI_TX_CFG1"
+                  address: 0x1C
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI TX configuration register 1."
+                  width_bits: 8
+                  reserved_bits: "7:5"
+                  fields:
+                    - name: "SASI_TX_OFFSET"
+                      bit_range: "4:0"
+                      access: rw
+                      description: "Secondary ASI output data MSB slot 0 offset (on the primary and secondary data pin). protocol is the left and right slot 0) offset of one BCLK cycle with respect to standard protocol is the left and right slot 0) offset of two BCLK cycles with respect to standard protocol 3d to mode is the left and right slot 0) offset assigned as per configuration is the left and right slot 0) offset of 31 BCLK cycles with respect to standard protocol"
+                - name: "SASI_TX_CFG2"
+                  address: 0x1D
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI TX configuration register 2."
+                  width_bits: 8
+                  fields:
+                    - name: "SASI_TX_CH8_SEL"
+                      bit_range: "7"
+                      access: rw
+                      description: "Secondary ASI output channel 8 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_8_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 8 output is on DOUT2" }
+                    - name: "SASI_TX_CH7_SEL"
+                      bit_range: "6"
+                      access: rw
+                      description: "Secondary ASI output channel 7 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_7_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 7 output is on DOUT2" }
+                    - name: "SASI_TX_CH6_SEL"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI output channel 6 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_6_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 6 output is on DOUT2" }
+                    - name: "SASI_TX_CH5_SEL"
+                      bit_range: "4"
+                      access: rw
+                      description: "Secondary ASI output channel 5 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_5_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 5 output is on DOUT2" }
+                    - name: "SASI_TX_CH4_SEL"
+                      bit_range: "3"
+                      access: rw
+                      description: "Secondary ASI output channel 4 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_4_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 4 output is on DOUT2" }
+                    - name: "SASI_TX_CH3_SEL"
+                      bit_range: "2"
+                      access: rw
+                      description: "Secondary ASI output channel 3 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_3_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 3 output is on DOUT2" }
+                    - name: "SASI_TX_CH2_SEL"
+                      bit_range: "1"
+                      access: rw
+                      description: "Secondary ASI output channel 2 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_2_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 2 output is on DOUT2" }
+                    - name: "SASI_TX_CH1_SEL"
+                      bit_range: "0"
+                      access: rw
+                      description: "Secondary ASI output channel 1 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_1_OUTPUT_IS_ON_DOU", description: "Secondary ASI channel 1 output is on DOUT2" }
+                - name: "SASI_TX_CH1_CFG"
+                  address: 0x1E
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI TX Channel 1 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_TX_CH1_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI output channel 1 configuration. 1 data"
+                - name: "SASI_TX_CH2_CFG"
+                  address: 0x1F
+                  access: rw
+                  reset_value: 0x01
+                  description: "This register is the SASI TX Channel 2 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_TX_CH2_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI output channel 2 configuration. 2 data"
+                - name: "SASI_TX_CH3_CFG"
+                  address: 0x20
+                  access: rw
+                  reset_value: 0x02
+                  description: "This register is the SASI TX Channel 3 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_TX_CH3_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI output channel 3 configuration. 3 data"
+                      enums:
+                        - { value: 3, name: "RESERVED", description: "Reserved" }
+                - name: "SASI_TX_CH4_CFG"
+                  address: 0x21
+                  access: rw
+                  reset_value: 0x03
+                  description: "This register is the SASI TX Channel 4 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_TX_CH4_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI output channel 4 configuration. 4 data"
+                      enums:
+                        - { value: 3, name: "RESERVED", description: "Reserved" }
+                - name: "SASI_TX_CH5_CFG"
+                  address: 0x22
+                  access: rw
+                  reset_value: 0x04
+                  description: "This register is the SASI TX Channel 5 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_TX_CH5_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI output channel 5 configuration. Channel 1 loopback data channel 1 data"
+                      enums:
+                        - { value: 3, name: "RESERVED", description: "Reserved" }
+                - name: "SASI_TX_CH6_CFG"
+                  address: 0x23
+                  access: rw
+                  reset_value: 0x05
+                  description: "This register is the SASI TX Channel 6 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_TX_CH6_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI output channel 6 configuration. Channel 2 loopback data channel 2 data"
+                      enums:
+                        - { value: 3, name: "RESERVED", description: "Reserved" }
+                - name: "SASI_TX_CH7_CFG"
+                  address: 0x24
+                  access: rw
+                  reset_value: 0x06
+                  description: "This register is the SASI TX Channel 7 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_TX_CH7_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI output channel 7 configuration. {echo_ref_ch1_wlby2, echo_ref_ch2_wlby2}"
+                      enums:
+                        - { value: 3, name: "RESERVED", description: "Reserved" }
+                - name: "SASI_TX_CH8_CFG"
+                  address: 0x25
+                  access: rw
+                  reset_value: 0x07
+                  description: "This register is the SASI TX Channel 8 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_TX_CH8_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI output channel 8 configuration."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_8_OUTPUT_CORRESPON", description: "Secondary ASI channel 8 output corresponds to ICLA data" }
+                - name: "SASI_RX_CFG0"
+                  address: 0x26
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI RX configuration register 0."
+                  width_bits: 8
+                  reserved_bits: "6:5"
+                  fields:
+                    - name: "SASI_RX_EDGE"
+                      bit_range: "7"
+                      access: rw
+                      description: "Secondary ASI data input (on the primary and secondary data pin) receive edge. (BCLK_POL) default edge setting"
+                    - name: "SASI_RX_OFFSET"
+                      bit_range: "4:0"
+                      access: rw
+                      description: "Secondary ASI data input MSB slot 0 offset (on the primary and secondary data pin). protocol is the left and right slot 0) offset of one BCLK cycle with respect to standard protocol is the left and right slot 0) offset of two BCLK cycles with respect to standard protocol 3d to mode is the left and right slot 0) offset assigned as per configuration is the left and right slot 0) offset of 31 BCLK cycles with respect to standard protocol"
+                - name: "SASI_RX_CFG1"
+                  address: 0x27
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI RX configuration register 1."
+                  width_bits: 8
+                  fields:
+                    - name: "SASI_RX_CH8_SEL"
+                      bit_range: "7"
+                      access: rw
+                      description: "Secondary ASI input channel 8 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_8_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 8 input is on DIN2" }
+                    - name: "SASI_RX_CH7_SEL"
+                      bit_range: "6"
+                      access: rw
+                      description: "Secondary ASI input channel 7 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_7_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 7 input is on DIN2" }
+                    - name: "SASI_RX_CH6_SEL"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI input channel 6 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_6_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 6 input is on DIN2" }
+                    - name: "SASI_RX_CH5_SEL"
+                      bit_range: "4"
+                      access: rw
+                      description: "Secondary ASI input channel 5 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_5_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 5 input is on DIN2" }
+                    - name: "SASI_RX_CH4_SEL"
+                      bit_range: "3"
+                      access: rw
+                      description: "Secondary ASI input channel 4 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_4_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 4 input is on DIN2" }
+                    - name: "SASI_RX_CH3_SEL"
+                      bit_range: "2"
+                      access: rw
+                      description: "Secondary ASI input channel 3 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_3_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 3 input is on DIN2" }
+                    - name: "SASI_RX_CH2_SEL"
+                      bit_range: "1"
+                      access: rw
+                      description: "Secondary ASI input channel 2 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_2_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 2 input is on DIN2" }
+                    - name: "SASI_RX_CH1_SEL"
+                      bit_range: "0"
+                      access: rw
+                      description: "Secondary ASI input channel 1 select."
+                      enums:
+                        - { value: 1, name: "SECONDARY_ASI_CHANNEL_1_INPUT_IS_ON_DIN2", description: "Secondary ASI channel 1 input is on DIN2" }
+                - name: "SASI_RX_CH1_CFG"
+                  address: 0x28
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SASI RX Channel 1 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_RX_CH1_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI input channel 1 configuration. data"
+                - name: "SASI_RX_CH2_CFG"
+                  address: 0x29
+                  access: rw
+                  reset_value: 0x01
+                  description: "This register is the SASI RX Channel 2 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_RX_CH2_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI input channel 2 configuration. data"
+                - name: "SASI_RX_CH3_CFG"
+                  address: 0x2A
+                  access: rw
+                  reset_value: 0x02
+                  description: "This register is the SASI RX Channel 3 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_RX_CH3_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI input channel 3 configuration. data"
+                - name: "SASI_RX_CH4_CFG"
+                  address: 0x2B
+                  access: rw
+                  reset_value: 0x03
+                  description: "This register is the SASI RX Channel 4 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7:6"
+                  fields:
+                    - name: "SASI_RX_CH4_CFG"
+                      bit_range: "5"
+                      access: rw
+                      description: "Secondary ASI input channel 4 configuration. data"
+                - name: "SASI_RX_CH5_CFG"
+                  address: 0x2C
+                  access: rw
+                  reset_value: 0x04
+                  description: "This register is the SASI RX Channel 5 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_RX_CH5_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI input channel 5 configuration. data output loopback"
+                      enums:
+                        - { value: 3, name: "RESERVED", description: "Reserved" }
+                - name: "SASI_RX_CH6_CFG"
+                  address: 0x2D
+                  access: rw
+                  reset_value: 0x05
+                  description: "This register is the SASI RX Channel 6 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_RX_CH6_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI input channel 6 configuration. data output loopback data"
+                - name: "SASI_RX_CH7_CFG"
+                  address: 0x2E
+                  access: rw
+                  reset_value: 0x06
+                  description: "This register is the SASI RX Channel 7 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_RX_CH7_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI input channel 7 configuration. data output loopback data"
+                - name: "SASI_RX_CH8_CFG"
+                  address: 0x2F
+                  access: rw
+                  reset_value: 0x07
+                  description: "This register is the SASI RX Channel 8 configuration register."
+                  width_bits: 8
+                  reserved_bits: "4:0, 7"
+                  fields:
+                    - name: "SASI_RX_CH8_CFG"
+                      bit_range: "6:5"
+                      access: rw
+                      description: "Secondary ASI input channel 8 configuration. data output loopback data"
+                - name: "CLK_CFG12"
+                  address: 0x32
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 12."
+                  width_bits: 8
+                  reserved_bits: "5:0"
+                  fields:
+                    - name: "PDIV_CLKSRC_SEL"
+                      bit_range: "7:6"
+                      access: rw
+                      description: "Source clock selection for PLL PDIV Divider. in custom clock configuration)"
+                - name: "CLK_CFG13"
+                  address: 0x33
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 13."
+                  width_bits: 8
+                - name: "CLK_CFG14"
+                  address: 0x34
+                  access: rw
+                  reset_value: 0x10
+                  description: "This register is the clock configuration register 14."
+                  width_bits: 8
+                  fields:
+                    - name: "PLL_PDIV"
+                      bit_range: "7:0"
+                      access: rw
+                      reset_value: 16
+                      description: "PLL pre-scaler P-divider value (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 255, name: "PLL_PDIV_VALUE_IS_255", description: "PLL PDIV value is 255" }
+                - name: "CLK_CFG15"
+                  address: 0x35
+                  access: rw
+                  reset_value: 0x01
+                  description: "Clock configuration register 15 - PLL pre-scaler P-divider"
+                  width_bits: 8
+                  fields:
+                    - name: "PLL_PDIV"
+                      bit_range: "7:0"
+                      access: rw
+                      reset_value: 1
+                      description: "PLL pre-scaler P-divider value. 0=256, 1-254=as configured, 255=255"
+                - name: "CLK_CFG16"
+                  address: 0x36
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 16."
+                  width_bits: 8
+                  reserved_bits: "6"
+                  fields:
+                    - name: "PLL_JMUL_MSB"
+                      bit_range: "7"
+                      access: rw
+                      description: "PLL integer portion J-multiplier value MSB bit. (Don't care when auto detection is enabled)"
+                    - name: "PLL_DMUL_MSB"
+                      bit_range: "5:0"
+                      access: rw
+                      description: "PLL fractional portion D-multiplier value MSB bits. (Don't care when auto detection is enabled)"
+                - name: "CLK_CFG17"
+                  address: 0x37
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 17."
+                  width_bits: 8
+                  fields:
+                    - name: "PLL_DMUL_LSB"
+                      bit_range: "7:0"
+                      access: rw
+                      description: "PLL fractional portion D-multiplier value LSB byte. Above D-multiplier value MSB bits (PLL_DMUL_MSB) along with this LSB byte (PLL_DMUL_LSB) is concatenated to determine final D-multiplier value. (Don't care when auto detection is enabled) 3d to 10000d to"
+                      enums:
+                        - { value: 255, name: "MAX_LSB_VALUE", description: "Maximum LSB value (full 14-bit range uses MSB register)" }
+                - name: "CLK_CFG18"
+                  address: 0x38
+                  access: rw
+                  reset_value: 0x08
+                  description: "This register is the clock configuration register 18."
+                  width_bits: 8
+                  fields:
+                    - name: "PLL_JMUL_LSB"
+                      bit_range: "7:0"
+                      access: rw
+                      reset_value: 8
+                      description: "PLL integer portion J-multiplier value LSB byte. Above J-multiplier value MSB bit (PLL_JMUL_MSB) along with this LSB byte (PLL_JMUL_LSB) is concatenated to determine final J-multiplier value. (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 255, name: "MAX_LSB_VALUE", description: "Maximum LSB value (full 9-bit range uses MSB register)" }
+                - name: "CLK_CFG19"
+                  address: 0x39
+                  access: rw
+                  reset_value: 0x20
+                  description: "This register is the clock configuration register 19."
+                  width_bits: 8
+                  reserved_bits: "1:0"
+                  fields:
+                    - name: "NDIV"
+                      bit_range: "7:5"
+                      access: rw
+                      reset_value: 1
+                      description: "NDIV divider value. (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 7, name: "NDIV_VALUE_IS_7", description: "NDIV value is 7" }
+                    - name: "PDM_DIV"
+                      bit_range: "4:2"
+                      access: rw
+                      reset_value: 0
+                      description: "PDM divider value. (Don't care when auto detection is enabled) 5d-7d Reserved"
+                - name: "CLK_CFG20"
+                  address: 0x3A
+                  access: rw
+                  reset_value: 0x04
+                  description: "This register is the clock configuration register 20."
+                  width_bits: 8
+                  reserved_bits: "1:0"
+                  fields:
+                    - name: "MDIV"
+                      bit_range: "7:2"
+                      access: rw
+                      reset_value: 1
+                      description: "MDIV divider value. (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 63, name: "MDIV_VALUE_IS_63", description: "MDIV value is 63" }
+                - name: "CLK_CFG21"
+                  address: 0x3B
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 21."
+                  width_bits: 8
+                  reserved_bits: "0, 7:4"
+                  fields:
+                    - name: "DAC_MODCLKx2_DIS"
+                      bit_range: "3"
+                      access: rw
+                      description: "DAC modulator clock select configuration."
+                      enums:
+                        - { value: 1, name: "DAC_MOD_CLOCK_2X_DISABLED", description: "DAC MOD clock 2x disabled" }
+                    - name: "PASI_BDIV_MSB"
+                      bit_range: "2"
+                      access: rw
+                      description: "Primary ASI BCLK divider value MSB bit. (Don't care when auto detection is enabled)"
+                    - name: "SASI_BDIV_MSB"
+                      bit_range: "1"
+                      access: rw
+                      description: "Secondary ASI BCLK divider value MSB bit. (Don't care when auto detection is enabled)"
+                - name: "CLK_CFG22"
+                  address: 0x3C
+                  access: rw
+                  reset_value: 0x01
+                  description: "This register is the clock configuration register 22."
+                  width_bits: 8
+                  fields:
+                    - name: "PASI_BDIV_LSB"
+                      bit_range: "7:0"
+                      access: rw
+                      reset_value: 1
+                      description: "Secondary ASI BCLK divider value. (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 63, name: "SASI_BCLK_DIVIDER_VALUE_IS_511", description: "SASI BCLK divider value is 511" }
+                - name: "CLK_CFG23"
+                  address: 0x3D
+                  access: rw
+                  reset_value: 0x01
+                  description: "This register is the clock configuration register 23."
+                  width_bits: 8
+                  fields:
+                    - name: "SASI_BDIV_LSB"
+                      bit_range: "7:0"
+                      access: rw
+                      reset_value: 1
+                      description: "Secondary ASI BCLK divider value. (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 63, name: "SASI_BCLK_DIVIDER_VALUE_IS_511", description: "SASI BCLK divider value is 511" }
+                - name: "CLK_CFG24"
+                  address: 0x3E
+                  access: rw
+                  reset_value: 0x01
+                  description: "This register is the clock configuration register 24."
+                  width_bits: 8
+                  reserved_bits: "7:6"
+                  fields:
+                    - name: "ANA_NM_DIV"
+                      bit_range: "5:0"
+                      access: rw
+                      reset_value: 1
+                      description: "Analog N-M DIV divider value. (Don't care when auto detection is enabled) 3d to"
+                      enums:
+                        - { value: 63, name: "NDIV_VALUE_IS_63", description: "NDIV value is 63" }
+                - name: "CLK_CFG30"
+                  address: 0x44
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 30."
+                  width_bits: 8
+                  reserved_bits: "7:3"
+                  fields:
+                    - name: "NDIV_EN"
+                      bit_range: "2"
+                      access: rw
+                      description: "NDIV divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                    - name: "MDIV_EN"
+                      bit_range: "1"
+                      access: rw
+                      description: "MDIV divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                    - name: "PDM_DIV_EN"
+                      bit_range: "0"
+                      access: rw
+                      description: "PDM divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                - name: "CLK_CFG31"
+                  address: 0x45
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the clock configuration register 31."
+                  width_bits: 8
+                  reserved_bits: "7:4"
+                  fields:
+                    - name: "PASI_BDIV_EN"
+                      bit_range: "3"
+                      access: rw
+                      description: "PASI BDIV divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                    - name: "SASI_BDIV_EN"
+                      bit_range: "2"
+                      access: rw
+                      description: "SASI BDIV divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                    - name: "PASI_FSYNC_DIV_EN"
+                      bit_range: "1"
+                      access: rw
+                      description: "PASI FSYNC DIV divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                    - name: "SASI_FSYNC_DIV_EN"
+                      bit_range: "0"
+                      access: rw
+                      description: "SASI FSYNC DIV divider enable"
+                      enums:
+                        - { value: 1, name: "DIVIDER_ENABLED", description: "divider enabled" }
+                - name: "CLKOUT_CFG1"
+                  address: 0x46
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the CLKOUT configuration register 1."
+                  width_bits: 8
+                  reserved_bits: "7:3"
+                  fields:
+                    - name: "CLKOUT_CLK_SEL"
+                      bit_range: "2:0"
+                      access: rw
+                      description: "General Purpose CLKOUT divider clock source selection. 6d to"
+                      enums:
+                        - { value: 7, name: "RESERVED", description: "Reserved" }
+                - name: "CLKOUT_CFG2"
+                  address: 0x47
+                  access: rw
+                  reset_value: 0x01
+                  description: "This register is the CLKOUT configuration register 2."
+                  width_bits: 8
+                  fields:
+                    - name: "CLKOUT_DIV_EN"
+                      bit_range: "7"
+                      access: rw
+                      reset_value: 0
+                      description: "CLKOUT divider enable."
+                      enums:
+                        - { value: 1, name: "CLKOUT_DIVIDER_ENABLED", description: "CLKOUT divider enabled" }
+                    - name: "CLKOUT_DIV"
+                      bit_range: "6:0"
+                      access: rw
+                      reset_value: 1
+                      description: "CLKOUT DIV divider value. 3d to"
+                      enums:
+                        - { value: 127, name: "CLKOUT_DIV_VALUE_IS_127", description: "CLKOUT_DIV value is 127" }
+                - name: "SARCLK_CFG1"
+                  address: 0x49
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register is the SAR clock configuration register 1 ### **Table 8-208."
+                  width_bits: 8
+                  reserved_bits: "1:0, 7:3"
+                  fields:
+                    - name: "SAR_CLK_MANUAL_EN"
+                      bit_range: "2"
+                      access: rw
+                      description: "SAR divider manual enable (don't care in auto mode)"
+                      enums:
+                        - { value: 1, name: "SAR_DIVIDER_ENABLED", description: "SAR divider enabled" }
+                - name: "ADC_OVRLD_FLAG"
+                  address: 0x5B
+                  access: rw
+                  reset_value: 0x00
+                  description: "This register page shown in Table 8-210 consists of the programmable coefficients for the ADC biquad 1 to biquad 6 filters."
+                  width_bits: 8
+                  reserved_bits: "3:0, 7:6"
+                  fields:
+                    - name: "ADC_CH1_OVRLD_LIVE"
+                      bit_range: "5"
+                      access: r
+                      description: "ADC CH1 OVRLD fault (self clearing bit). 0b = No ADC CH1 OVRLD fault 1b = ADC CH1 OVRLD fault"
+                    - name: "ADC_CH2_OVRLD_LIVE"
+                      bit_range: "4"
+                      access: r
+                      description: "ADC CH2 OVRLD fault (self clearing bit). 0b = No ADC CH2 OVRLD fault 1b = ADC CH2 OVRLD fault"

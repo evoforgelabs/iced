@@ -1,8 +1,8 @@
 # ICED Specification
 
-**Version:** v0.1.0  
+**Version:** v0.1.2  
 **Status:** Current implementation  
-**Last Updated:** 2025-12
+**Last Updated: 2026-01-11**
 
 ---
 
@@ -311,7 +311,7 @@ register_map:
 
           fields: # Bit field definitions
             - name: "SW_RESET"
-              bit_range: "[0]" # Single bit: [0] or range: [7:4]
+              bit_range: "0" # Single bit or range "7:4"
               access: "RW" # Field-level access (overrides register)
               reset_value: 0
               description: "Software reset (self-clearing)"
@@ -319,11 +319,11 @@ register_map:
               onwrite: "SELF_CLEAR" # Optional: behavior on write
 
             - name: "ADC_MODE"
-              bit_range: "[7:6]"
+              bit_range: "7:6"
               access: "RW"
               reset_value: 0
               description: "ADC operation mode"
-              enum_values:
+              enums:
                 - value: 0
                   name: "SHUTDOWN"
                   description: "ADC powered down"
@@ -379,6 +379,246 @@ Standard access modes (compatible with SystemRDL Annex E):
 | `WO`   | Write-only (strict)   | Write                | Read       | ❌       | ✅        |
 
 **Implementation Note**: The `evo` library's `RegisterValidator::can_read()` and `RegisterValidator::can_write()` functions implement these access mode rules for runtime validation.
+
+#### Hardware Access Mode (v0.1.1)
+
+ICED v0.1.1 introduces `hw_access` to model how hardware (not software) interacts with a field. This is separate from the `access` property which defines software access.
+
+| hw_access | Description | Use Case |
+|-----------|-------------|----------|
+| `R` | Hardware can only read | Configuration registers |
+| `W` | Hardware can only write | Status/interrupt flags |
+| `RW` | Hardware can read and write | Shared control/status |
+| `RO` | Read-only (alias for R) | Configuration |
+| `WO` | Write-only (alias for W) | Status |
+| `NA` | Not accessible by hardware | Software-only registers |
+
+##### Common SW/HW Access Combinations
+
+| SW Access | HW Access | Description | Example |
+|-----------|-----------|-------------|---------|
+| RO | WO | HW writes, SW reads | Status flags, interrupt pending |
+| WO | RO | SW writes, HW reads | Command triggers, configuration |
+| RW | RO | SW read/write, HW reads | Configuration registers |
+| RO | RW | SW reads, HW read/write | HW-controlled status |
+| RW | RW | Both can read/write | Shared registers |
+
+##### Example: Hardware Access
+
+```yaml
+fields:
+  - name: "STATUS_FLAG"
+    bit_range: "0"
+    access: "RO"           # Software: read-only
+    hw_access: "WO"        # Hardware: write-only (HW sets, SW reads)
+    description: "Interrupt status flag (set by hardware, cleared by SW read)"
+    
+  - name: "COMMAND"
+    bit_range: "7:4"
+    access: "WO"           # Software: write-only
+    hw_access: "RO"        # Hardware: read-only (SW writes, HW reads)
+    description: "Command register (written by SW, executed by HW)"
+```
+
+#### Register Overlays (v0.1.1)
+
+ICED v0.1.1 introduces overlay support for registers where the same address has different interpretations depending on device mode. This is common in audio codecs, bank-switched memories, and debug/normal mode register spaces.
+
+**No other register description format (SystemRDL, IP-XACT, CMSIS-SVD) provides explicit mode selector linking.**
+
+##### Overlay Properties
+
+| Property | Level | Type | Required | Description |
+|----------|-------|------|----------|-------------|
+| `overlay_group` | address_block | string | No | Groups blocks sharing address space |
+| `overlay_selector` | address_block | object | If overlay_group set | What controls interpretation |
+
+##### overlay_selector Object
+
+```yaml
+overlay_selector:
+  register: string     # Required: Register controlling selection
+  field: string        # Optional: Specific field (omit for whole register)
+  value: int           # Required: Value that activates this overlay
+```
+
+##### Example: Mode-Dependent Registers
+
+The TAC5212 audio codec Page 9 has registers that function as either biquad coefficients or mixer configuration depending on DSP_CTRL.BIQUAD_MODE:
+
+```yaml
+register_map:
+  addressing:
+    address_width_bits: 8
+    data_width_bits: 8
+    page_based: true
+
+  address_blocks:
+    # Biquad interpretation of Page 9
+    - name: "Page 9 Biquad Coefficients"
+      page: 9
+      base_address: 0x08
+      size_bytes: 120
+      overlay_group: "page9_dsp_space"      # Same group = shared address space
+      overlay_selector:
+        register: "DSP_CTRL"
+        field: "BIQUAD_MODE"
+        value: 1                             # Active when BIQUAD_MODE=1
+      description: "Biquad filter coefficients (when BIQUAD_MODE=1)"
+      
+      registers:
+        - name: "BIQUAD_B0_CH1"
+          address: 0x08
+          width_bits: 24
+          access: "RW"
+          description: "Biquad B0 coefficient for channel 1"
+          fields:
+            - name: "COEF"
+              bit_range: "23:0"
+              access: "RW"
+              description: "24-bit signed coefficient"
+
+    # Mixer interpretation of Page 9 (same addresses!)
+    - name: "Page 9 Mixer Configuration"
+      page: 9
+      base_address: 0x08                     # Same base address - allowed!
+      size_bytes: 120
+      overlay_group: "page9_dsp_space"       # Same group
+      overlay_selector:
+        register: "DSP_CTRL"
+        field: "BIQUAD_MODE"
+        value: 0                             # Active when BIQUAD_MODE=0
+      description: "Mixer configuration registers (when BIQUAD_MODE=0)"
+      
+      registers:
+        - name: "MIXER_GAIN_CH1"
+          address: 0x08
+          width_bits: 16
+          access: "RW"
+          description: "Channel 1 mixer gain"
+```
+
+##### Overlay Validation Rules
+
+| Code | Severity | Description |
+|------|----------|-------------|
+| E060 | Error | `overlay_group` requires `overlay_selector` |
+| E061 | Error | `overlay_selector.value` must be unique within group |
+| E062 | Error | `overlay_selector.register` must exist |
+| E063 | Error | `overlay_selector.field` must exist in register |
+| W082 | Warning | `overlay_group` defined but no address overlap found |
+
+**Key Benefits:**
+- **Explicit mode linking** - Tools know exactly which register/field controls overlay selection
+- **Validated references** - Selector register and field references are validated
+- **Address conflict resolution** - Linter allows address conflicts within same overlay_group
+- **Code generation** - Drivers can generate mode-aware register access functions
+
+#### Reserved Bits (v0.1.2)
+
+ICED v0.1.2 introduces `reserved_bits` for compact notation of reserved/undocumented register bits. This is more concise than creating individual RESERVED fields.
+
+##### reserved_bits Property
+
+| Property | Level | Type | Required | Description |
+|----------|-------|------|----------|-------------|
+| `reserved_bits` | register | string or array | No | Bits that are reserved/undocumented |
+
+##### Compact String Notation
+
+```yaml
+registers:
+  - name: "CONFIG"
+    address: 0x10
+    reserved_bits: "7:4,2,0"  # bits 7,6,5,4,2,0 are reserved
+    fields:
+      - name: "ENABLE"
+        bit_range: "3"
+        access: "RW"
+      - name: "MODE"
+        bit_range: "1"
+        access: "RW"
+```
+
+##### Format Rules
+
+- **Range**: `"7:4"` means bits 7,6,5,4 (high:low notation)
+- **Single bit**: `"2"` means just bit 2
+- **Multiple**: `"7:4,2,0"` combines ranges and singles with commas
+- **Whitespace**: Spaces around colons/commas are allowed
+
+##### Alternative Array Notation
+
+For programmatic generation, an array format is also supported:
+
+```yaml
+reserved_bits:
+  - "7:4"
+  - 2
+  - 0
+```
+
+##### Validation Rules
+
+| Code | Severity | Description |
+|------|----------|-------------|
+| E033 | Error | reserved_bits overlap with field bit_range |
+| E034 | Error | reserved_bits exceed register width |
+| W030 | Warning | Bits not covered by fields or reserved_bits (reduced severity) |
+
+##### Use Cases
+
+1. **Undocumented bits** - Datasheet shows bits as "Reserved" without details
+2. **Future expansion** - Bits reserved for future silicon revisions  
+3. **Reducing lint noise** - Silence W030 warnings for intentionally undefined bits
+
+##### Effect on Linting
+
+- **E021 (reset mismatch)**: Only checked when fields + reserved_bits fully cover register
+- **W030 (undocumented bits)**: Excludes reserved_bits from the uncovered check
+
+#### Reserved Addresses (v0.1.2)
+
+For address blocks with intentional gaps, use `reserved_addresses` to suppress W001 warnings:
+
+```yaml
+address_blocks:
+  - name: "Control Block"
+    page: 0
+    base_address: 0x00
+    reserved_addresses:
+      - 0x05
+      - { start: 0x10, end: 0x1F }
+    registers:
+      - name: "CONFIG"
+        address: 0x00
+      - name: "STATUS"  
+        address: 0x20
+```
+
+##### Format
+
+| Format | Example | Description |
+|--------|---------|-------------|
+| Single | `0x05` | Single reserved address |
+| Range | `{ start: 0x10, end: 0x1F }` | Inclusive address range |
+
+#### Address Range (v0.1.2)
+
+Optionally specify expected contiguous address range for a block:
+
+```yaml
+address_blocks:
+  - name: "Page 0 Registers"
+    page: 0
+    base_address: 0x00
+    address_range:
+      start: 0x00
+      end: 0x7F
+    registers: [...]
+```
+
+This helps tools validate that all expected addresses are covered.
 
 #### Width Inheritance
 
@@ -560,46 +800,44 @@ registers:
 
 **Default Behavior**: If `reset_type` is omitted, the implementation may choose a safe default (typically `POWER_ON` for configuration registers, `SYNC` for others).
 
-#### Two Register Map Approaches
+#### Register Map Structure
 
-ICED supports two approaches depending on device complexity:
-
-##### 1. **Detailed Approach** (Template-based devices)
-
-Use `address_blocks[]` for devices with:
-
-- Multiple register groups/pages
-- Template-based configuration
-- Hierarchical organization
+All devices use `address_blocks[]` for register organization. For simple devices, use a single unnamed block:
 
 ```yaml
+# Simple device (no pages, flat address space)
 register_map:
-  addressing: { ... }
+  addressing:
+    address_width_bits: 8
+    data_width_bits: 8
+  address_blocks:
+    - registers:
+        - name: "CONFIG"
+          address: 0x00
+          access: "RW"
+        - name: "STATUS"
+          address: 0x01
+          access: "R"
+```
+
+For complex devices, use named blocks with pages and reserved addresses:
+
+```yaml
+# Complex device (paged, multiple blocks)
+register_map:
+  addressing:
+    page_based: true
+    reserved_pages: "2, 4-7"
   address_blocks:
     - name: "Control Block"
+      page: 0
+      base_address: 0x00
+      reserved_addresses: "0x08-0x0F"
       registers: [...]
-    - name: "Status Block"
+    - name: "DSP Block"
+      page: 1
       registers: [...]
 ```
-
-##### 2. **Simple Approach** (Standalone devices)
-
-Use `key_registers[]` for simple devices with:
-
-- Few critical registers
-- No template inheritance
-- Flat address space
-
-```yaml
-register_map:
-  addressing: { ... }
-  key_registers:
-    - name: "CONTROL"
-      address: 0x00
-      fields: [...]
-```
-
-Both approaches are valid ICED v1.0. Choose based on device complexity and maintenance requirements.
 
 ---
 
@@ -1127,7 +1365,7 @@ register_map:
 
           fields:
             - name: "TEMP"
-              bit_range: "[15:4]"
+              bit_range: "15:4"
               access: "R"
               description: "Temperature value (signed)"
 ```
@@ -1219,7 +1457,7 @@ register_map:
               width_bits: 4 # Optional explicit width
               access: "RW"
               reset_value: 1
-              enumerations:
+              enums:
                 - { value: 0, name: "RATE_1KHZ", description: "1 kHz" }
                 - {
                     value: 1,
@@ -1233,7 +1471,7 @@ register_map:
               bit_range: "1:0"
               access: "RW"
               reset_value: 0
-              enumerations:
+              enums:
                 - { value: 0, name: "RES_12BIT" }
                 - { value: 1, name: "RES_14BIT" }
                 - { value: 2, name: "RES_16BIT" }
@@ -1378,11 +1616,13 @@ evo-cli iced codegen tac5212_iced_v1.0.yaml --lang c --output tac5212.h
 
 | Date       | Version | Changes                                                                                          |
 | ---------- | ------- | ------------------------------------------------------------------------------------------------ |
+| 2026-01-11 | 0.1.2   | Added reserved_bits, reserved_addresses, address_range; improved E021 coverage check             |
+| 2026-01-11 | 0.1.1   | Added overlay support (overlay_group, overlay_selector) and hw_access field                     |
 | 2025-01-20 | 1.0.0   | Initial v1.0 specification documenting current implementation                                    |
 | 2025-01-20 | 1.0.1   | Added SystemRDL properties documentation (width inheritance, behavioral properties, reset types) |
 
 ---
 
-**Document Status**: ✅ Accurate to implementation  
-**Last Updated**: 2025-01-20  
+**Document Status**: Current with v0.1.2 implementation  
+**Last Updated**: 2026-01-11  
 **Maintainer**: thuvasooriya

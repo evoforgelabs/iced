@@ -1,0 +1,905 @@
+# Mixers Module
+# Consolidated from page10_adc_mixer.yml, page17_asi_mixer.yml, page19_dac_mixer.yml
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "ADC Mixer Coefficients"
+      base_address: 0x00
+      page: 10
+      reserved_addresses: "0x01-0x07, 0x68-0x77"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "ADC_MIX1_CH1_BYT1"
+          address: 0x08
+          access: rw
+          reset_value: 0x7F
+          description: "Digital mixer 1, ADC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH1_BYT2"
+          address: 0x09
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 1, ADC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH1_BYT3"
+          address: 0x0A
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 1, ADC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH1_BYT4"
+          address: 0x0B
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 1, ADC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH2_BYT1"
+          address: 0x0C
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH2_BYT2"
+          address: 0x0D
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH2_BYT3"
+          address: 0x0E
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH2_BYT4"
+          address: 0x0F
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH3_BYT1"
+          address: 0x10
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH3_BYT2"
+          address: 0x11
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH3_BYT3"
+          address: 0x12
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH3_BYT4"
+          address: 0x13
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH4_BYT1"
+          address: 0x14
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH4_BYT2"
+          address: 0x15
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH4_BYT3"
+          address: 0x16
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX1_CH4_BYT4"
+          address: 0x17
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 1, ADC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH1_BYT1"
+          address: 0x18
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH1_BYT2"
+          address: 0x19
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH1_BYT3"
+          address: 0x1A
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH1_BYT4"
+          address: 0x1B
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH2_BYT1"
+          address: 0x1C
+          access: rw
+          reset_value: 0x7F
+          description: "Digital mixer 2, ADC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH2_BYT2"
+          address: 0x1D
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 2, ADC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH2_BYT3"
+          address: 0x1E
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 2, ADC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH2_BYT4"
+          address: 0x1F
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 2, ADC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH3_BYT1"
+          address: 0x20
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH3_BYT2"
+          address: 0x21
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH3_BYT3"
+          address: 0x22
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH3_BYT4"
+          address: 0x23
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH4_BYT1"
+          address: 0x24
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH4_BYT2"
+          address: 0x25
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH4_BYT3"
+          address: 0x26
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX2_CH4_BYT4"
+          address: 0x27
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 2, ADC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH1_BYT1"
+          address: 0x28
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH1_BYT2"
+          address: 0x29
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH1_BYT3"
+          address: 0x2A
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH1_BYT4"
+          address: 0x2B
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH2_BYT1"
+          address: 0x2C
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH2_BYT2"
+          address: 0x2D
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH2_BYT3"
+          address: 0x2E
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH2_BYT4"
+          address: 0x2F
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH3_BYT1"
+          address: 0x30
+          access: rw
+          reset_value: 0x7F
+          description: "Digital mixer 3, ADC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH3_BYT2"
+          address: 0x31
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 3, ADC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH3_BYT3"
+          address: 0x32
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 3, ADC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH3_BYT4"
+          address: 0x33
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 3, ADC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH4_BYT1"
+          address: 0x34
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH4_BYT2"
+          address: 0x35
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH4_BYT3"
+          address: 0x36
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX3_CH4_BYT4"
+          address: 0x37
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 3, ADC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH1_BYT1"
+          address: 0x38
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH1_BYT2"
+          address: 0x39
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH1_BYT3"
+          address: 0x3A
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH1_BYT4"
+          address: 0x3B
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 1 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH2_BYT1"
+          address: 0x3C
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 2 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH2_BYT2"
+          address: 0x3D
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 2 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH2_BYT3"
+          address: 0x3E
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 2 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH2_BYT4"
+          address: 0x3F
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 2 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH3_BYT1"
+          address: 0x40
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 3 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH3_BYT2"
+          address: 0x41
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 3 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH3_BYT3"
+          address: 0x42
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 3 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH3_BYT4"
+          address: 0x43
+          access: rw
+          reset_value: 0x00
+          description: "Digital mixer 4, ADC channel 3 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH4_BYT1"
+          address: 0x44
+          access: rw
+          reset_value: 0x7F
+          description: "Digital mixer 4, ADC channel 4 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH4_BYT2"
+          address: 0x45
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 4, ADC channel 4 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH4_BYT3"
+          address: 0x46
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 4, ADC channel 4 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_MIX4_CH4_BYT4"
+          address: 0x47
+          access: rw
+          reset_value: 0xFF
+          description: "Digital mixer 4, ADC channel 4 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH1_BYT1"
+          address: 0x48
+          access: rw
+          reset_value: 0x7F
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 1<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH1_BYT2"
+          address: 0x49
+          access: rw
+          reset_value: 0xFF
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 1<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH1_BYT3"
+          address: 0x4A
+          access: rw
+          reset_value: 0xFF
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 1<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH1_BYT4"
+          address: 0x4B
+          access: rw
+          reset_value: 0xFF
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 1<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH2_BYT1"
+          address: 0x4C
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 2<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH2_BYT2"
+          address: 0x4D
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 2<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH2_BYT3"
+          address: 0x4E
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 2<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH2_BYT4"
+          address: 0x4F
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 2<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH3_BYT1"
+          address: 0x50
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 3<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH3_BYT2"
+          address: 0x51
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 3<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH3_BYT3"
+          address: 0x52
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 3<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH3_BYT4"
+          address: 0x53
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 3<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH4_BYT1"
+          address: 0x54
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 4<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH4_BYT2"
+          address: 0x55
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 4<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH4_BYT3"
+          address: 0x56
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 4<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX1_CH4_BYT4"
+          address: 0x57
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 1, ADC channel 4<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH1_BYT1"
+          address: 0x58
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 1<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH1_BYT2"
+          address: 0x59
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 1<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH1_BYT3"
+          address: 0x5A
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 1<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH1_BYT4"
+          address: 0x5B
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 1<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH2_BYT1"
+          address: 0x5C
+          access: rw
+          reset_value: 0x7F
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 2<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH2_BYT2"
+          address: 0x5D
+          access: rw
+          reset_value: 0xFF
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 2<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH2_BYT3"
+          address: 0x5E
+          access: rw
+          reset_value: 0xFF
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 2<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH2_BYT4"
+          address: 0x5F
+          access: rw
+          reset_value: 0xFF
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 2<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH3_BYT1"
+          address: 0x60
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 3<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH3_BYT2"
+          address: 0x61
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 3<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH3_BYT3"
+          address: 0x62
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 3<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH3_BYT4"
+          address: 0x63
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 3<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH4_BYT1"
+          address: 0x64
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 4<br>coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH4_BYT2"
+          address: 0x65
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 4<br>coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH4_BYT3"
+          address: 0x66
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 4<br>coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_LB_MIX2_CH4_BYT4"
+          address: 0x67
+          access: rw
+          reset_value: 0x00
+          description: "Digital loopback (ADC to DAC) mixer 2, ADC channel 4<br>coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_IIR_N0_BYT1"
+          address: 0x78
+          access: rw
+          reset_value: 0x7F
+          description: "Programmable ADC first-order IIR, N0 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_IIR_N0_BYT2"
+          address: 0x79
+          access: rw
+          reset_value: 0xFF
+          description: "Programmable ADC first-order IIR, N0 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_IIR_N0_BYT3"
+          address: 0x7A
+          access: rw
+          reset_value: 0xFF
+          description: "Programmable ADC first-order IIR, N0 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_IIR_N0_BYT4"
+          address: 0x7B
+          access: rw
+          reset_value: 0xFF
+          description: "Programmable ADC first-order IIR, N0 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_IIR_N1_BYT1"
+          address: 0x7C
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, N1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_IIR_N1_BYT2"
+          address: 0x7D
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, N1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_IIR_N1_BYT3"
+          address: 0x7E
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, N1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_IIR_N1_BYT4"
+          address: 0x7F
+          access: rw
+          reset_value: 0x00
+          description: "Programmable ADC first-order IIR, N1 coefficient byte[7:0]"
+          width_bits: 8
+
+    - name: "ASI DIN Mixer Coefficients"
+      base_address: 0x00
+      page: 17
+      reserved_addresses: "0x01-0x77"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "DAC_IIR_N0_BYT1"
+          address: 0x78
+          access: rw
+          reset_value: 0x7F
+          description: "Programmable DAC first-order IIR, N0 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_IIR_N0_BYT2"
+          address: 0x79
+          access: rw
+          reset_value: 0xFF
+          description: "Programmable DAC first-order IIR, N0 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_IIR_N0_BYT3"
+          address: 0x7A
+          access: rw
+          reset_value: 0xFF
+          description: "Programmable DAC first-order IIR, N0 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_IIR_N0_BYT4"
+          address: 0x7B
+          access: rw
+          reset_value: 0xFF
+          description: "Programmable DAC first-order IIR, N0 coefficient byte[7:0]"
+          width_bits: 8
+        - name: "DAC_IIR_N1_BYT1"
+          address: 0x7C
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, N1 coefficient byte[31:24]"
+          width_bits: 8
+        - name: "DAC_IIR_N1_BYT2"
+          address: 0x7D
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, N1 coefficient byte[23:16]"
+          width_bits: 8
+        - name: "DAC_IIR_N1_BYT3"
+          address: 0x7E
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, N1 coefficient byte[15:8]"
+          width_bits: 8
+        - name: "DAC_IIR_N1_BYT4"
+          address: 0x7F
+          access: rw
+          reset_value: 0x00
+          description: "Programmable DAC first-order IIR, N1 coefficient byte[7:0]"
+          width_bits: 8
+
+    - name: "DAC Mixer Coefficients"
+      base_address: 0x00
+      page: 19
+      reserved_addresses: "0x01-0x67"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "ADC_CH1_SF1_BYT1"
+          address: 0x58
+          access: rw
+          reset_value: 0x04
+          description: "ADC CH1 MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_CH1_SF1_BYT2"
+          address: 0x59
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH1 MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_CH1_SF1_BYT3"
+          address: 0x5A
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH1 MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_CH1_SF1_BYT4"
+          address: 0x5B
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH1 MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_CH2_SF1_BYT1"
+          address: 0x5C
+          access: rw
+          reset_value: 0x04
+          description: "ADC CH2 MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_CH2_SF1_BYT2"
+          address: 0x5D
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH2 MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_CH2_SF1_BYT3"
+          address: 0x5E
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH2 MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_CH2_SF1_BYT4"
+          address: 0x5F
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH2 MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_CH3_SF1_BYT1"
+          address: 0x60
+          access: rw
+          reset_value: 0x04
+          description: "ADC CH3 MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_CH3_SF1_BYT2"
+          address: 0x61
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH3 MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_CH3_SF1_BYT3"
+          address: 0x62
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH3 MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_CH3_SF1_BYT4"
+          address: 0x63
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH3 MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "ADC_CH4_SF1_BYT1"
+          address: 0x64
+          access: rw
+          reset_value: 0x04
+          description: "ADC CH4 MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "ADC_CH4_SF1_BYT2"
+          address: 0x65
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH4 MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "ADC_CH4_SF1_BYT3"
+          address: 0x66
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH4 MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "ADC_CH4_SF1_BYT4"
+          address: 0x67
+          access: rw
+          reset_value: 0x00
+          description: "ADC CH4 MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "LDAC_SF1_BYT1"
+          address: 0x68
+          access: rw
+          reset_value: 0x04
+          description: "LDAC MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "LDAC_SF1_BYT2"
+          address: 0x69
+          access: rw
+          reset_value: 0x00
+          description: "LDAC MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "LDAC_SF1_BYT3"
+          address: 0x6A
+          access: rw
+          reset_value: 0x00
+          description: "LDAC MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "LDAC_SF1_BYT4"
+          address: 0x6B
+          access: rw
+          reset_value: 0x00
+          description: "LDAC MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "RDAC_SF1_BYT1"
+          address: 0x6C
+          access: rw
+          reset_value: 0x04
+          description: "RDAC MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "RDAC_SF1_BYT2"
+          address: 0x6D
+          access: rw
+          reset_value: 0x00
+          description: "RDAC MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "RDAC_SF1_BYT3"
+          address: 0x6E
+          access: rw
+          reset_value: 0x00
+          description: "RDAC MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "RDAC_SF1_BYT4"
+          address: 0x6F
+          access: rw
+          reset_value: 0x00
+          description: "RDAC MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "LDAC2_SF1_BYT1"
+          address: 0x70
+          access: rw
+          reset_value: 0x04
+          description: "LDAC2 MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "LDAC2_SF1_BYT2"
+          address: 0x71
+          access: rw
+          reset_value: 0x00
+          description: "LDAC2 MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "LDAC2_SF1_BYT3"
+          address: 0x72
+          access: rw
+          reset_value: 0x00
+          description: "LDAC2 MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "LDAC2_SF1_BYT4"
+          address: 0x73
+          access: rw
+          reset_value: 0x00
+          description: "LDAC2 MSA coefficient byte[7:0]"
+          width_bits: 8
+        - name: "RDAC2_SF1_BYT1"
+          address: 0x74
+          access: rw
+          reset_value: 0x04
+          description: "RDAC2 MSA coefficient byte[31:24]"
+          width_bits: 8
+        - name: "RDAC2_SF1_BYT2"
+          address: 0x75
+          access: rw
+          reset_value: 0x00
+          description: "RDAC2 MSA coefficient byte[23:16]"
+          width_bits: 8
+        - name: "RDAC2_SF1_BYT3"
+          address: 0x76
+          access: rw
+          reset_value: 0x00
+          description: "RDAC2 MSA coefficient byte[15:8]"
+          width_bits: 8
+        - name: "RDAC2_SF1_BYT4"
+          address: 0x77
+          access: rw
+          reset_value: 0x00
+          description: "RDAC2 MSA coefficient byte[7:0]"
+          width_bits: 8

@@ -42,6 +42,9 @@ htmlcov/
 *.tmp
 *.bak
 
+# Generated output files (resolved devices, generated schemas)
+generated/
+
 # Parser artifacts
 parser/__pycache__/
 parser/*.pyc
@@ -52,3 +55,4 @@ parser/dist/
 *.yaml.bak
 *.iced.bak
 v1/devices/*.bak
+*.bak.yml

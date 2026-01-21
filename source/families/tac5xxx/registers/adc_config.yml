@@ -1,0 +1,123 @@
+# TAC5xxx ADC Configuration Registers
+# ADC-specific registers for TAC5xxx family
+iced_version: "0.2.0"
+
+registers:
+  - name: "ADC_CH1_CFG0"
+    address: 0x50
+    access: rw
+    reset_value: 0x00
+    description: "ADC Channel 1 configuration 0"
+    width_bits: 8
+    fields:
+      - name: "INSRC"
+        bit_range: "7:6"
+        access: rw
+        description: "Input source"
+        enums:
+          - { value: 0, name: "DIFF", description: "Differential input" }
+          - { value: 1, name: "SE", description: "Single-ended" }
+          - { value: 2, name: "SE_INP", description: "Single-ended positive" }
+          - { value: 3, name: "SE_INM", description: "Single-ended negative" }
+      - name: "IMP"
+        bit_range: "5:4"
+        access: rw
+        description: "Input impedance"
+        enums:
+          - { value: 0, name: "5K", description: "5 kohm" }
+          - { value: 1, name: "10K", description: "10 kohm" }
+          - { value: 2, name: "40K", description: "40 kohm" }
+      - name: "CM_TOL"
+        bit_range: "3:2"
+        access: rw
+        description: "Common-mode tolerance"
+      - name: "FULLSCALE"
+        bit_range: "1"
+        access: rw
+        description: "Full-scale (0=2Vrms, 1=4Vrms)"
+      - name: "BW_MODE"
+        bit_range: "0"
+        access: rw
+        description: "Bandwidth (0=24kHz, 1=96kHz)"
+
+  - name: "ADC_CH1_VOL"
+    address: 0x51
+    access: rw
+    reset_value: 0xCF
+    description: "ADC Channel 1 digital volume"
+    width_bits: 8
+
+  - name: "ADC_CH1_CFG1"
+    address: 0x52
+    access: rw
+    reset_value: 0x00
+    description: "ADC Channel 1 configuration 1"
+    width_bits: 8
+    fields:
+      - name: "DITHER_EN"
+        bit_range: "7"
+        access: rw
+        description: "Enable dithering"
+      - name: "HPF_EN"
+        bit_range: "6"
+        access: rw
+        description: "Enable DC blocking HPF"
+      - name: "PHASE_INV"
+        bit_range: "5"
+        access: rw
+        description: "Invert phase"
+
+  - name: "ADC_CH2_CFG0"
+    address: 0x55
+    access: rw
+    reset_value: 0x00
+    description: "ADC Channel 2 configuration 0"
+    width_bits: 8
+    fields:
+      - name: "INSRC"
+        bit_range: "7:6"
+        access: rw
+        description: "Input source"
+      - name: "IMP"
+        bit_range: "5:4"
+        access: rw
+        description: "Input impedance"
+      - name: "CM_TOL"
+        bit_range: "3:2"
+        access: rw
+        description: "Common-mode tolerance"
+      - name: "FULLSCALE"
+        bit_range: "1"
+        access: rw
+        description: "Full-scale"
+      - name: "BW_MODE"
+        bit_range: "0"
+        access: rw
+        description: "Bandwidth"
+
+  - name: "ADC_CH2_VOL"
+    address: 0x56
+    access: rw
+    reset_value: 0xCF
+    description: "ADC Channel 2 digital volume"
+    width_bits: 8
+
+  - name: "ADC_CH2_CFG1"
+    address: 0x57
+    access: rw
+    reset_value: 0x00
+    description: "ADC Channel 2 configuration 1"
+    width_bits: 8
+    fields:
+      - name: "DITHER_EN"
+        bit_range: "7"
+        access: rw
+        description: "Enable dithering"
+      - name: "HPF_EN"
+        bit_range: "6"
+        access: rw
+        description: "Enable DC blocking HPF"
+      - name: "PHASE_INV"
+        bit_range: "5"
+        access: rw
+        description: "Invert phase"

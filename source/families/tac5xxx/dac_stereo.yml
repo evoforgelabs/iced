@@ -1,0 +1,68 @@
+# TAC5xxx DAC Stereo Module
+# DAC functional block for TAC5xxx family (TAC5212 only)
+iced_version: "0.2.0"
+
+functional_blocks:
+  - id: "dac"
+    name: "Digital-to-Analog Converter"
+    type: "dac"
+    channels: 2
+    specifications:
+      - parameter: "resolution"
+        typ: 24
+        unit: "bit"
+      - parameter: "dynamic_range"
+        typ: 120
+        unit: "dB"
+        when: "performance_tier == 'high'"
+      - parameter: "dynamic_range"
+        typ: 114
+        unit: "dB"
+        when: "performance_tier == 'standard'"
+      - parameter: "snr"
+        typ: 120
+        unit: "dB"
+        when: "performance_tier == 'high'"
+      - parameter: "snr"
+        typ: 114
+        unit: "dB"
+        when: "performance_tier == 'standard'"
+      - parameter: "thd_n"
+        typ: -100
+        unit: "dB"
+
+  - id: "headphone_amp"
+    name: "Headphone Amplifier"
+    type: "amplifier"
+    specifications:
+      - parameter: "output_power"
+        typ: 25
+        unit: "mW"
+        condition: "32 ohm load"
+      - parameter: "output_impedance"
+        typ: 0.5
+        unit: "ohm"
+
+interfaces:
+  $append:
+    - id: "audio_serial_input"
+      name: "Audio Serial Input Interface"
+      type: "audio_serial"
+      role: "target"
+      formats:
+        - "i2s"
+        - "left_justified"
+        - "tdm"
+      word_lengths: [16, 20, 24, 32]
+      pins:
+        - signal: "DIN"
+          pin: "DIN"
+
+register_map:
+  address_blocks:
+    $append:
+      - name: "DAC Configuration"
+        base_address: 0x64
+        page: 0
+        registers:
+          - $ref: "registers/dac_config.yml#/registers"

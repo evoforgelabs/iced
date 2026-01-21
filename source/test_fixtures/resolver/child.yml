@@ -1,0 +1,14 @@
+iced_version: "0.2.0"
+
+extends:
+  - "base.yml"
+
+device:
+  metadata:
+    part_number: "CHILD001"
+
+pins:
+  $append:
+    - pin: 3
+      signal: "DATA"
+      type: "DIGITAL"

@@ -1,0 +1,88 @@
+# TAC5212 ICED Descriptor
+# Texas Instruments High-Performance Stereo Audio Codec
+# Modular v0.2.0 - Extends TAC5xxx family base + ADC + DAC
+iced_version: "0.2.0"
+
+extends:
+  - "../families/tac5xxx/base.yml"
+  - "../families/tac5xxx/adc_stereo.yml"
+  - "../families/tac5xxx/dac_stereo.yml"
+  - "../families/tac5xxx/registers.yml"
+  - "../families/tac5xxx/specifications/high_performance.yml"
+  - "../families/tac5xxx/sequences/power_up.yml"
+
+parameters:
+  performance_tier: "high"
+  adc_channels: 2
+  dac_channels: 2
+
+device:
+  metadata:
+    part_number: "TAC5212"
+    description: "High-performance stereo audio codec with 119dB dynamic range ADC and 120dB dynamic range DAC."
+    features:
+      - "Stereo high-performance audio ADC (119dB dynamic range, –98dB THD+N)"
+      - "Stereo differential or Quad single-ended high performance audio DAC (120dB dynamic range, –104dB THD+N)"
+      - "ADC/DAC sample rate (fS) = 4kHz to 768kHz"
+      - "Programmable microphone bias (up to 3V)"
+      - "Up to 4 Record Channels (2 Analog + 2 Digital, 1 Analog + 3 Digital, or 4 Digital)"
+      - "I2C or SPI control interface"
+      - "Audio serial interface supporting TDM, I2S, or Left-justified (LJ)"
+      - "Low power modes: 8mW for 2-Ch recording, 11mW for 2-Ch playback"
+    links:
+      - title: "Datasheet"
+        url: "https://www.ti.com/product/tac5212?qgpn=tac5212"
+    datasheet_reference:
+      document_id: "SLASF23A"
+      title: "TAC5212 High-Performance Stereo Audio Codec"
+      revision: "January 2025"
+      url: "https://www.ti.com/lit/ds/symlink/tac5212.pdf"
+
+  classification:
+    category: "AUDIO_CODEC"
+    sub_category: "ADC_DAC_STEREO"
+
+  compatibility:
+    pin_to_pin_with:
+      - "TAC5112"
+      - "TAC5211"
+      - "TAC5111"
+    register_compatible: true
+
+pins:
+  package_type: "VQFN-24"
+  thermal_pad:
+    connection: "GND"
+
+functional_blocks:
+  $append:
+    - id: "pll"
+      name: "Phase-Locked Loop"
+      type: "pll"
+      specifications:
+        - parameter: "input_frequency"
+          max: 50000000
+          unit: "Hz"
+
+constraints:
+  - id: "power_sequence"
+    type: "power_sequence"
+    description: "AVDD must be applied before or simultaneously with IOVDD"
+    severity: "error"
+    rule: "avdd.rise_time <= iovdd.rise_time"
+
+  - id: "vref_settling"
+    type: "timing"
+    description: "Wait 50ms after VREF enable before enabling ADC"
+    severity: "error"
+    after_event: "VREF_PDZ = 1"
+    before_event: "ADC_PDZ = 1"
+    min_delay_ms: 50
+
+  - id: "dac_settling"
+    type: "timing"
+    description: "Wait 10ms after DAC enable before audio output"
+    severity: "warning"
+    after_event: "DAC_PDZ = 1"
+    before_event: "audio_output"
+    min_delay_ms: 10

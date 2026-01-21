@@ -1,0 +1,19 @@
+iced_version: "0.2.0"
+
+device:
+  metadata:
+    vendor: "Test Vendor"
+    family: "Test Family"
+
+interfaces:
+  - id: "i2c"
+    type: "i2c"
+    role: "target"
+
+pins:
+  - pin: 1
+    signal: "VDD"
+    type: "POWER"
+  - pin: 2
+    signal: "GND"
+    type: "GND"

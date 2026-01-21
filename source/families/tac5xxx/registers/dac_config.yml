@@ -1,0 +1,110 @@
+# TAC5xxx DAC Configuration Registers
+# DAC-specific registers for TAC5xxx family (TAC5212 only)
+iced_version: "0.2.0"
+
+registers:
+  - name: "DAC_CH1_CFG0"
+    address: 0x64
+    access: rw
+    reset_value: 0x00
+    description: "DAC Channel 1 configuration 0"
+    width_bits: 8
+    fields:
+      - name: "GAIN"
+        bit_range: "7:6"
+        access: rw
+        description: "Output gain setting"
+        enums:
+          - { value: 0, name: "0DB", description: "0 dB gain" }
+          - { value: 1, name: "6DB", description: "+6 dB gain" }
+          - { value: 2, name: "12DB", description: "+12 dB gain" }
+      - name: "MUTE"
+        bit_range: "5"
+        access: rw
+        description: "Mute output"
+      - name: "PHASE_INV"
+        bit_range: "4"
+        access: rw
+        description: "Invert phase"
+
+  - name: "DAC_CH1_VOL"
+    address: 0x65
+    access: rw
+    reset_value: 0xCF
+    description: "DAC Channel 1 digital volume"
+    width_bits: 8
+
+  - name: "DAC_CH1_CFG1"
+    address: 0x66
+    access: rw
+    reset_value: 0x00
+    description: "DAC Channel 1 configuration 1"
+    width_bits: 8
+    fields:
+      - name: "DITHER_EN"
+        bit_range: "7"
+        access: rw
+        description: "Enable dithering"
+      - name: "CLIP_DET_EN"
+        bit_range: "6"
+        access: rw
+        description: "Enable clip detection"
+
+  - name: "DAC_CH2_CFG0"
+    address: 0x6B
+    access: rw
+    reset_value: 0x00
+    description: "DAC Channel 2 configuration 0"
+    width_bits: 8
+    fields:
+      - name: "GAIN"
+        bit_range: "7:6"
+        access: rw
+        description: "Output gain setting"
+      - name: "MUTE"
+        bit_range: "5"
+        access: rw
+        description: "Mute output"
+      - name: "PHASE_INV"
+        bit_range: "4"
+        access: rw
+        description: "Invert phase"
+
+  - name: "DAC_CH2_VOL"
+    address: 0x6C
+    access: rw
+    reset_value: 0xCF
+    description: "DAC Channel 2 digital volume"
+    width_bits: 8
+
+  - name: "DAC_CH2_CFG1"
+    address: 0x6D
+    access: rw
+    reset_value: 0x00
+    description: "DAC Channel 2 configuration 1"
+    width_bits: 8
+    fields:
+      - name: "DITHER_EN"
+        bit_range: "7"
+        access: rw
+        description: "Enable dithering"
+      - name: "CLIP_DET_EN"
+        bit_range: "6"
+        access: rw
+        description: "Enable clip detection"
+
+  - name: "DSP_CFG1"
+    address: 0x73
+    access: rw
+    reset_value: 0x00
+    description: "DAC DSP configuration"
+    width_bits: 8
+    fields:
+      - name: "DAC_INTERP"
+        bit_range: "7:6"
+        access: rw
+        description: "DAC interpolation filter"
+        enums:
+          - { value: 0, name: "LOWLAT", description: "Low latency" }
+          - { value: 1, name: "SHARP", description: "Sharp roll-off" }
+          - { value: 2, name: "SLOW", description: "Slow roll-off" }

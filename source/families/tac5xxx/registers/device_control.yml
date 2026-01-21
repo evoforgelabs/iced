@@ -1,0 +1,2642 @@
+# Device Control Module
+# Consolidated from page0_control.yml, page0_device_part1.yml, page0_device_part2.yml
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "Device Control"
+      base_address: 0x00
+      page: 0
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "Page selection register"
+          width_bits: 8
+          fields:
+        - name: "PAGE"
+          bit_range: "7:0"
+          access: rw
+          description: "Active register page (0-255)"
+
+        - name: "SW_RESET"
+          address: 0x01
+          access: rw
+          reset_value: 0x00
+          description: "Software reset register"
+          width_bits: 8
+          fields:
+        - name: "SW_RESET"
+          bit_range: "0"
+          access: rw
+          description: "Software reset (self-clearing)"
+          onwrite: self_clear
+          modifiers:
+          - "self_clearing"
+
+        - name: "DEV_MISC_CFG"
+          address: 0x02
+          access: rw
+          reset_value: 0x00
+          description: "Device miscellaneous configuration"
+          width_bits: 8
+          reserved_bits: "7:6"
+          fields:
+        - name: "VREF_QCHG"
+          bit_range: "5:4"
+          access: rw
+          description: "VREF quick-charge duration"
+          enums:
+          - { value: 0, name: "DISABLED", description: "Quick charge disabled" }
+          - { value: 1, name: "3_5MS", description: "3.5ms charge time" }
+          - { value: 2, name: "10MS", description: "10ms charge time" }
+          - { value: 3, name: "50MS", description: "50ms charge time" }
+        - name: "SLEEP_EXIT_VREF_EN"
+          bit_range: "3"
+          access: rw
+          description: "Enable VREF quick-charge on sleep exit"
+        - name: "AVDD_MODE"
+          bit_range: "2"
+          access: rw
+          description: "AVDD voltage mode (0=3.3V, 1=1.8V)"
+        - name: "IOVDD_IO_MODE"
+          bit_range: "1"
+          access: rw
+          description: "IOVDD I/O mode selection"
+        - name: "SLEEP_ENZ"
+          bit_range: "0"
+          access: rw
+          description: "Sleep enable (0=sleep, 1=active)"
+
+        - name: "SLEEP_CFG"
+          address: 0x04
+          access: rw
+          reset_value: 0x00
+          description: "Sleep mode configuration"
+          width_bits: 8
+          reserved_bits: "7,3:0"
+          fields:
+        - name: "IGNORE_CLK_ERR"
+          bit_range: "6"
+          access: rw
+          description: "Ignore clock errors during sleep exit"
+        - name: "DEEPSLEEP_EXIT_EN"
+          bit_range: "5"
+          access: rw
+          description: "Enable deep sleep exit via I2C/SPI"
+        - name: "DEEPSLEEP_EN"
+          bit_range: "4"
+          access: rw
+          description: "Enable deep sleep mode"
+
+        - name: "ASI_CFG0"
+          address: 0x18
+          access: rw
+          reset_value: 0x00
+          description: "Audio serial interface configuration 0"
+          width_bits: 8
+          fields:
+        - name: "ASI_FORMAT"
+          bit_range: "7:6"
+          access: rw
+          description: "Audio interface format"
+          enums:
+          - { value: 0, name: "I2S", description: "I2S format" }
+          - { value: 1, name: "LJ", description: "Left-justified format" }
+          - { value: 2, name: "TDM", description: "TDM format" }
+        - name: "ASI_WLEN"
+          bit_range: "5:4"
+          access: rw
+          description: "Word length"
+          enums:
+          - { value: 0, name: "16BIT", description: "16-bit" }
+          - { value: 1, name: "20BIT", description: "20-bit" }
+          - { value: 2, name: "24BIT", description: "24-bit" }
+          - { value: 3, name: "32BIT", description: "32-bit" }
+        - name: "ASI_MODE"
+          bit_range: "0"
+          access: rw
+          description: "ASI clock mode (0=target, 1=controller)"
+
+        - name: "CUSTOM_CLK_CFG"
+          address: 0x32
+          access: rw
+          reset_value: 0x00
+          description: "Custom clock configuration"
+          width_bits: 8
+          fields:
+        - name: "CUSTOM_CLK_EN"
+          bit_range: "0"
+          access: rw
+          description: "Disable auto clock detection"
+
+        - name: "CLK_SRC_SEL"
+          address: 0x34
+          access: rw
+          reset_value: 0x00
+          description: "Clock source selection"
+          width_bits: 8
+          fields:
+        - name: "CLK_SRC"
+          bit_range: "3:1"
+          access: rw
+          description: "PLL reference clock source"
+          enums:
+          - { value: 0, name: "MCLK", description: "MCLK input" }
+          - { value: 1, name: "BCLK", description: "BCLK input" }
+          - { value: 2, name: "GPIO", description: "GPIO clock input" }
+
+        - name: "CH_EN"
+          address: 0x76
+          access: rw
+          reset_value: 0xC0
+          description: "Channel enable register"
+          width_bits: 8
+          fields:
+        - name: "ADC_CH1_EN"
+          bit_range: "7"
+          access: rw
+          description: "ADC Channel 1 enable"
+        - name: "ADC_CH2_EN"
+          bit_range: "6"
+          access: rw
+          description: "ADC Channel 2 enable"
+        - name: "DAC_CH1_EN"
+          bit_range: "3"
+          access: rw
+          description: "DAC Channel 1 enable"
+          when: "dac_channels > 0"
+        - name: "DAC_CH2_EN"
+          bit_range: "2"
+          access: rw
+          description: "DAC Channel 2 enable"
+          when: "dac_channels > 0"
+
+        - name: "PWR_CFG"
+          address: 0x78
+          access: rw
+          reset_value: 0x00
+          description: "Power configuration"
+          width_bits: 8
+          fields:
+        - name: "DAC_PDZ"
+          bit_range: "6"
+          access: rw
+          description: "DAC power down (0=down, 1=up)"
+          when: "dac_channels > 0"
+        - name: "ADC_PDZ"
+          bit_range: "5"
+          access: rw
+          description: "ADC power down (0=down, 1=up)"
+        - name: "VREF_PDZ"
+          bit_range: "4"
+          access: rw
+          description: "VREF power down (0=down, 1=up)"
+        - name: "MICBIAS_PDZ"
+          bit_range: "3"
+          access: rw
+          description: "MICBIAS power down (0=down, 1=up)"
+
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+        - name: "SW_RESET"
+          address: 0x01
+          access: rw
+          reset_value: 0x00
+          description: "This register is the software reset register."
+          width_bits: 8
+          reserved_bits: "7:1"
+          fields:
+        - name: "SW_RESET"
+          bit_range: "0"
+          access: rw
+          description: "Software reset. This bit is self clearing."
+          enums:
+          - { value: 1, name: "RESET_ALL_REGISTERS_TO_THEIR_RESET_VALUE", description: "Reset all registers to their reset values" }
+        - name: "DEV_MISC_CFG"
+          address: 0x02
+          access: rw
+          reset_value: 0x00
+          description: "This register configures miscellaneous device registers."
+          width_bits: 8
+          reserved_bits: "7:6"
+          fields:
+        - name: "VREF_QCHG"
+          bit_range: "5:4"
+          access: rw
+          description: "The duration of the quick-charge for the VREF external capacitor is set using an internal series impedance of 200Ω."
+          enums:
+          - { value: 3, name: "VREF_QUICKCHARGE_DURATION_OF_100_MS_TYPI", description: "VREF quick-charge duration of 100 ms (typical)" }
+        - name: "SLEEP_EXIT_VREF_EN"
+          bit_range: "3"
+          access: rw
+          description: "Sleep mode exit configuration"
+          enums:
+          - { value: 1, name: "DREG_AND_VREF_ENABLED", description: "DREG and VREF enabled" }
+        - name: "AVDD_MODE"
+          bit_range: "2"
+          access: rw
+          description: "AVDD mode configuration. 3.3V Operation) AVDD 1.8V Operation)"
+        - name: "IOVDD_IO_MODE"
+          bit_range: "1"
+          access: rw
+          description: "IOVDD mode configuration. 1.8V and 1.2V Operation) use this setting for IOVDD 3.3V Operation)."
+        - name: "SLEEP_ENZ"
+          bit_range: "0"
+          access: rw
+          description: "Sleep mode setting."
+          enums:
+          - { value: 1, name: "DEVICE_IS_NOT_IN_SLEEP_MODE", description: "Device is not in sleep mode" }
+        - name: "AVDD_IOVDD_STS"
+          address: 0x03
+          access: rw
+          reset_value: 0x00
+          description: "This register contains status of the supply detection and brown-out."
+          width_bits: 8
+          reserved_bits: "0, 5:2"
+          fields:
+        - name: "AVDD_MODE_STS"
+          bit_range: "7"
+          access: r
+          description: "AVDD mode status flag register."
+          enums:
+          - { value: 1, name: "AVDD_33V_OPERATION_AVDD_MODE_FORCED_TO_0", description: "AVDD 3.3V Operation (AVDD_MODE forced to 0d)" }
+        - name: "IOVDD_IO_MODE_STS"
+          bit_range: "6"
+          access: r
+          description: "IOVDD mode status flag register."
+          enums:
+          - { value: 1, name: "IOVDD_33V_OPERATION_IOVDD_IO_MODE_FORCED", description: "IOVDD 3.3V Operation (IOVDD_IO_MODE forced to 0d)" }
+        - name: "BRWNOUT_SHDN_STS"
+          bit_range: "1"
+          access: r
+          description: "Brownout shutdown status"
+          enums:
+          - { value: 1, name: "BROWNOUT_SHUTDOWN", description: "Brownout shutdown" }
+        - name: "MISC_CFG"
+          address: 0x04
+          access: rw
+          reset_value: 0x00
+          description: "This register configures miscellaneous configuration registers."
+          width_bits: 8
+          reserved_bits: "0, 5:2, 7"
+          fields:
+        - name: "IGNORE_CLK_ERR"
+          bit_range: "6"
+          access: rw
+          description: "Clock error detection action 0b = Clock error enabled 1b = Clock error disabled"
+        - name: "I2C_BRDCAST_EN"
+          bit_range: "1"
+          access: rw
+          description: "2C broadcast addressing setting. I with pin-controlled LSB bits as '0'"
+        - name: "MISC_CFG1"
+          address: 0x05
+          access: rw
+          reset_value: 0x15
+          description: "This register configures the miscellaneous configuration register 1."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+        - name: "INCAP_QCHG"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 0
+          description: "The duration of the quick-charge for the external AC-coupling capacitor is set using an internal series impedance of 800Ω."
+          enums:
+          - { value: 3, name: "INXP_INXM_QUICKCHARGE_DURATION_OF_50_MS_", description: "INxP, INxM quick-charge duration of 50 ms (typical)" }
+        - name: "SHDN_CFG"
+          bit_range: "5:4"
+          access: rw
+          reset_value: 1
+          description: "Shutdown configuration. out (DREG_KA_TIME) is reached; after the time-out period, DREG is forced to power off"
+          enums:
+          - { value: 3, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "DREG_KA_TIME"
+          bit_range: "3:2"
+          access: rw
+          reset_value: 1
+          description: "These bits set how long DREG remains active after IOVDD is deasserted."
+          enums:
+          - { value: 3, name: "DREG_REMAINS_ACTIVE_FOR_5_MS_TYPICAL", description: "DREG remains active for 5 ms (typical)" }
+        - name: "DAC_CFG_A0"
+          address: 0x06
+          access: rw
+          reset_value: 0x35
+          description: "This register configures the device DAC de-pop."
+          width_bits: 8
+        - name: "MISC_CFG0"
+          address: 0x07
+          access: rw
+          reset_value: 0x00
+          description: "This register configures the miscellaneous configuration register 0."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+        - name: "DAC_ST_W_CAP_DIS"
+          bit_range: "7"
+          access: rw
+          description: "DAC start with dc blocking capacitor discharge sequence."
+          enums:
+          - { value: 1, name: "ENABLE", description: "enable" }
+        - name: "DAC_DLYD_PWRUP"
+          bit_range: "6"
+          access: rw
+          description: "DAC power up delayed config. DAC_DLYD_PWRUP_TIME config)"
+        - name: "GPIO1_CFG0"
+          address: 0x0A
+          access: rw
+          reset_value: 0x32
+          description: "This register is the GPIO1 configuration register 0."
+          width_bits: 8
+          reserved_bits: "3"
+          fields:
+        - name: "GPIO1_CFG"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 3
+          description: "GPIO1 configuration. other input function 14d to"
+          enums:
+          - { value: 15, name: "RESERVED", description: "Reserved" }
+        - name: "GPIO1_DRV"
+          bit_range: "2:0"
+          access: rw
+          reset_value: 2
+          description: "GPIO1 output drive configuration. (Not valid if GPIO1_CFG configured as I2S out) 6d to"
+          enums:
+          - { value: 7, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "GPIO2_CFG0"
+          address: 0x0B
+          access: rw
+          reset_value: 0x00
+          description: "This register is the GPIO2 configuration register 0."
+          width_bits: 8
+          reserved_bits: "3"
+          fields:
+        - name: "GPIO2_CFG"
+          bit_range: "7:4"
+          access: rw
+          description: "GPIO2 configuration. other input function 14d to"
+          enums:
+          - { value: 15, name: "RESERVED", description: "Reserved" }
+        - name: "GPIO2_DRV"
+          bit_range: "2:0"
+          access: rw
+          description: "GPIO2 output drive configuration. (Not valid if GPIO2_CFG configured as I2S out) 6d to"
+          enums:
+          - { value: 7, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "GPO1_CFG0"
+          address: 0x0C
+          access: rw
+          reset_value: 0x00
+          description: "This register is the GPO1 configuration register 0."
+          width_bits: 8
+          reserved_bits: "3"
+          fields:
+        - name: "GPO1_CFG"
+          bit_range: "7:4"
+          access: rw
+          description: "GPO1 configuration. (For SPI mode, this pin act as POCI and the below configuration settings are not applicable) (Always buskeeper en is not supported when used as DOUT) 14d to"
+          enums:
+          - { value: 15, name: "RESERVED", description: "Reserved" }
+        - name: "GPO1_DRV"
+          bit_range: "2:0"
+          access: rw
+          description: "GPO1 output drive configuration. (Not valid if GPO1_CFG configured as I2S out) (For SPI mode, this pin act as CSZ and the below configuration settings are not applicable) 6d to"
+          enums:
+          - { value: 7, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "GPI_CFG"
+          address: 0x0D
+          access: rw
+          reset_value: 0x00
+          description: "This register is the GPI1 configuration register 0."
+          width_bits: 8
+          reserved_bits: "0, 7:2"
+          fields:
+        - name: "GPI1_CFG"
+          bit_range: "1"
+          access: rw
+          description: "GPI1 configuration. (For SPI mode, this pin act as CSZ and the below configuration settings are not applicable) other input function"
+        - name: "GPO_GPI_VAL"
+          address: 0x0E
+          access: rw
+          reset_value: 0x00
+          description: "This register is the GPIO and GPO output value register."
+          width_bits: 8
+          reserved_bits: "0, 4"
+          fields:
+        - name: "GPIO1_VAL"
+          bit_range: "7"
+          access: rw
+          description: "GPIO1 output value when configured as a GPO."
+          enums:
+          - { value: 1, name: "DRIVE_THE_OUTPUT_WITH_A_VALUE_OF_1", description: "Drive the output with a value of 1" }
+        - name: "GPIO2_VAL"
+          bit_range: "6"
+          access: rw
+          description: "GPIO2 output value when configured as a GPO."
+          enums:
+          - { value: 1, name: "DRIVE_THE_OUTPUT_WITH_A_VALUE_OF_1", description: "Drive the output with a value of 1" }
+        - name: "GPO1_VAL"
+          bit_range: "5"
+          access: rw
+          description: "GPO1 output value when configured as a GPO."
+          enums:
+          - { value: 1, name: "DRIVE_THE_OUTPUT_WITH_A_VALUE_OF_1", description: "Drive the output with a value of 1" }
+        - name: "GPIO1_MON"
+          bit_range: "3"
+          access: r
+          description: "GPIO1 monitor value when configured as a GPI."
+          enums:
+          - { value: 1, name: "INPUT_MONITOR_VALUE_1", description: "Input monitor value 1" }
+        - name: "GPIO2_MON"
+          bit_range: "2"
+          access: r
+          description: "GPIO2 monitor value when configured as a GPI."
+          enums:
+          - { value: 1, name: "INPUT_MONITOR_VALUE_1", description: "Input monitor value 1" }
+        - name: "GPI1_MON"
+          bit_range: "1"
+          access: r
+          description: "GPI1 monitor value when configured as a GPI."
+          enums:
+          - { value: 1, name: "INPUT_MONITOR_VALUE_1", description: "Input monitor value 1" }
+        - name: "INTF_CFG0"
+          address: 0x0F
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interface configuration register 0."
+          width_bits: 8
+          reserved_bits: "7"
+          fields:
+        - name: "CCLK_SEL"
+          bit_range: "6:5"
+          access: rw
+          description: "CCLK select configuration."
+          enums:
+          - { value: 3, name: "GPI1", description: "GPI1" }
+        - name: "PASI_DIN2_SEL"
+          bit_range: "4:2"
+          access: rw
+          description: "Primary ASI DIN2 select configuration. 6d to"
+          enums:
+          - { value: 7, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_BCLK_SEL"
+          bit_range: "1"
+          access: rw
+          description: "Primary ASI BCLK select configuration."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_BCLK_IS_SECONDARY_ASI_BCLK", description: "Primary ASI BCLK is Secondary ASI BCLK" }
+        - name: "PASI_FSYNC_SEL"
+          bit_range: "0"
+          access: rw
+          description: "Primary ASI FSYNC select configuration."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_FSYNC_IS_SECONDARY_ASI_FSYNC", description: "Primary ASI FSYNC is Secondary ASI FSYNC" }
+        - name: "INTF_CFG1"
+          address: 0x10
+          access: rw
+          reset_value: 0x52
+          description: "This register is the interface configuration register 1."
+          width_bits: 8
+          fields:
+        - name: "DOUT_SEL"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 5
+          description: "DOUT select configuration."
+          enums:
+          - { value: 15, name: "RESERVED", description: "Reserved" }
+        - name: "DOUT_VAL"
+          bit_range: "3"
+          access: rw
+          reset_value: 0
+          description: "DOUT output value when configured as a GPO."
+          enums:
+          - { value: 1, name: "DRIVE_THE_OUTPUT_WITH_A_VALUE_OF_1", description: "Drive the output with a value of 1" }
+        - name: "DOUT_DRV"
+          bit_range: "2:0"
+          access: rw
+          reset_value: 2
+          description: "DOUT output drive configuration. 6d to"
+          enums:
+          - { value: 7, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "INTF_CFG2"
+          address: 0x11
+          access: rw
+          reset_value: 0x80
+          description: "This register is the interface configuration register 2."
+          width_bits: 8
+          fields:
+        - name: "PASI_DIN_EN"
+          bit_range: "7"
+          access: rw
+          reset_value: 1
+          description: "Primary ASI DIN enable configuration."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_DIN_IS_ENABLED", description: "Primary ASI DIN is enabled" }
+        - name: "SASI_FSYNC_SEL"
+          bit_range: "6:4"
+          access: rw
+          reset_value: 0
+          description: "Secondary ASI FSYNC select configuration."
+          enums:
+          - { value: 7, name: "RESERVED", description: "Reserved" }
+        - name: "SASI_BCLK_SEL"
+          bit_range: "3:1"
+          access: rw
+          reset_value: 0
+          description: "Secondary ASI BCLK select configuration."
+          enums:
+          - { value: 7, name: "RESERVED", description: "Reserved" }
+        - name: "RESERVED_BIT0"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "Reserved bit 0"
+        - name: "INTF_CFG3"
+          address: 0x12
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interface configuration register 3."
+          width_bits: 8
+          fields:
+        - name: "SASI_DIN_SEL"
+          bit_range: "7:5"
+          access: rw
+          description: "Secondary ASI DIN select configuration."
+          enums:
+          - { value: 0, name: "DISABLED", description: "Secondary ASI DIN is disabled" }
+          - { value: 1, name: "GPIO1", description: "GPIO1" }
+          - { value: 2, name: "GPIO2", description: "GPIO2" }
+          - { value: 3, name: "GPI1", description: "GPI1" }
+          - { value: 4, name: "DOUT", description: "DOUT" }
+          - { value: 5, name: "PRIMARY_ASI_DIN", description: "Primary ASI DIN" }
+        - name: "SASI_DIN2_SEL"
+          bit_range: "4:2"
+          access: rw
+          description: "Secondary ASI DIN2 select configuration."
+          enums:
+          - { value: 0, name: "DISABLED", description: "Secondary ASI DIN2 is disabled" }
+          - { value: 1, name: "GPIO1", description: "GPIO1" }
+          - { value: 2, name: "GPIO2", description: "GPIO2" }
+          - { value: 3, name: "GPI1", description: "GPI1" }
+          - { value: 4, name: "DOUT", description: "DOUT" }
+          - { value: 5, name: "PRIMARY_ASI_DIN", description: "Primary ASI DIN" }
+        - name: "RESERVED"
+          bit_range: "1:0"
+          access: r
+          description: "Reserved bits; Write only reset values"
+        - name: "INTF_CFG4"
+          address: 0x13
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interface configuration register 4."
+          width_bits: 8
+          fields:
+        - name: "PDM_CH1_SEL"
+          bit_range: "7"
+          access: rw
+          description: "PDM select configuration for channel 1 of record path."
+          enums:
+          - { value: 1, name: "CHANNEL_1_IS_DIGITAL_PDM_TYPE_ON_THE_REC", description: "Channel 1 is digital (PDM) type on the record path" }
+        - name: "PDM_CH2_SEL"
+          bit_range: "6"
+          access: rw
+          description: "PDM select configuration for channel 2 of record path."
+          enums:
+          - { value: 1, name: "CHANNEL_2_IS_DIGITAL_PDM_TYPE_ON_THE_REC", description: "Channel 2 is digital (PDM) type on the record path" }
+        - name: "PDMDIN1_EDGE"
+          bit_range: "5"
+          access: rw
+          description: "PDMCLK latching edge used for channel 1 and channel 2 data. data are latched on the positive edge are latched on the negative edge"
+        - name: "PDMDIN2_EDGE"
+          bit_range: "4"
+          access: rw
+          description: "PDMCLK latching edge used for channel 3 and channel 4 data. data are latched on the positive edge are latched on the negative edge"
+        - name: "PDM_DIN1_SEL"
+          bit_range: "3:2"
+          access: rw
+          description: "PDM data channels 1 and 2 select configuration."
+          enums:
+          - { value: 3, name: "GPI1", description: "GPI1" }
+        - name: "PDM_DIN2_SEL"
+          bit_range: "1:0"
+          access: rw
+          description: "PDM data channels 3 and 4 select configuration."
+          enums:
+          - { value: 3, name: "GPI1", description: "GPI1" }
+        - name: "INTF_CFG5"
+          address: 0x14
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interface configuration register 5."
+          width_bits: 8
+          fields:
+        - name: "PDM_DIN_SEL_OVRD"
+          bit_range: "7"
+          access: rw
+          description: "PDM data channels (1 and 2)/(3 and 4) select configuration override. DIN"
+        - name: "DOUT_WITH_DIN"
+          bit_range: "6"
+          access: rw
+          description: "DOUT used as both ASI OUT and ASI IN"
+          enums:
+          - { value: 1, name: "DOUT_USED_AS_BOTH_ASI_OUT_AND_ASI_DIN", description: "DOUT used as both ASI OUT and ASI DIN" }
+        - name: "PD_ADC_GPIO"
+          bit_range: "5:4"
+          access: rw
+          description: "Power down ADC using GPIO select configuration.(ADC powered down if any one of the PD_ADC_GPIO/ADC_PDZ is configured power down)"
+          enums:
+          - { value: 3, name: "POWER_DOWN_ADC_USING_GPI1", description: "Power down ADC using GPI1" }
+        - name: "PD_DAC_GPIO"
+          bit_range: "3:2"
+          access: rw
+          description: "Power down DAC using GPIO select configuration.(DAC powered down if any one of the PD_DAC_GPIO/ADC_PDZ is configured power down)"
+          enums:
+          - { value: 3, name: "POWER_DOWN_DAC_USING_GPI1", description: "Power down DAC using GPI1" }
+        - name: "PLIM_GPIO"
+          bit_range: "1"
+          access: rw
+          description: "PLIM using GPIO1 configuration."
+          enums:
+          - { value: 1, name: "PLIM_USING_GPIO1", description: "PLIM using GPIO1" }
+        - name: "GPA_GPIO"
+          bit_range: "0"
+          access: rw
+          description: "GPA using GPIO1 configuration."
+          enums:
+          - { value: 1, name: "GPA_USING_GPIO1", description: "GPA using GPIO1" }
+        - name: "INTF_CFG6"
+          address: 0x15
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interface configuration register 6."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+        - name: "EN_MBIAS_GPIO"
+          bit_range: "7:6"
+          access: rw
+          description: "Enable MICBIAS using GPIO select configuration."
+          enums:
+          - { value: 3, name: "ENABLE_MICBIAS_USING_GPI1", description: "Enable MICBIAS using GPI1" }
+        - name: "ASI_CFG0"
+          address: 0x18
+          access: rw
+          reset_value: 0x40
+          description: "This register is the ASI configuration register 0."
+          width_bits: 8
+          fields:
+        - name: "PASI_DIS"
+          bit_range: "7"
+          access: rw
+          reset_value: 0
+          description: "Disable or enable primary ASI (PASI)."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_DISABLED", description: "Primary ASI disabled" }
+        - name: "SASI_DIS"
+          bit_range: "6"
+          access: rw
+          reset_value: 1
+          description: "Disable or enable secondary ASI (SASI)."
+          enums:
+          - { value: 1, name: "SECONDARY_ASI_DISABLED", description: "Secondary ASI disabled" }
+        - name: "SASI_CFG_GANG"
+          bit_range: "5"
+          access: rw
+          reset_value: 0
+          description: "All configurations of secondary ASI ganged with primary ASI."
+          enums:
+          - { value: 1, name: "SECONDARY_ASI_CONFIGURATIONS_SAME_AS_PRI", description: "Secondary ASI configurations same as primary ASI" }
+        - name: "DAISY_EN"
+          bit_range: "4:3"
+          access: rw
+          reset_value: 0
+          description: "Daisy chain feature enable (Only 1 ASI with 1 DOUT AND DIN available)"
+          enums:
+          - { value: 3, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "DAISY_IN_SEL"
+          bit_range: "2:0"
+          access: rw
+          reset_value: 0
+          description: "Daisy input select configuration. 6d to"
+          enums:
+          - { value: 7, name: "RESERVED", description: "Reserved" }
+        - name: "ASI_CFG1"
+          address: 0x19
+          access: rw
+          reset_value: 0x00
+          description: "This register is the ASI configuration register 1."
+          width_bits: 8
+          reserved_bits: "2:0"
+          fields:
+        - name: "ASI_DOUT_CFG"
+          bit_range: "7:6"
+          access: rw
+          description: "ASI data output configuration. ASI"
+          enums:
+          - { value: 3, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "ASI_DIN_CFG"
+          bit_range: "5:4"
+          access: rw
+          description: "ASI data input configuration."
+          enums:
+          - { value: 3, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "DAISY_DIR"
+          bit_range: "3"
+          access: rw
+          description: "Daisy direction configuration."
+          enums:
+          - { value: 1, name: "ASI_DIN_DAISY", description: "ASI DIN daisy" }
+        - name: "PASI_CFG0"
+          address: 0x1A
+          access: rw
+          reset_value: 0x30
+          description: "This register is the ASI configuration register 0."
+          width_bits: 8
+          fields:
+        - name: "PASI_FORMAT"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 0
+          description: "Primary ASI protocol format."
+          enums:
+          - { value: 3, name: "RESERVED_DONT_USE", description: "Reserved; Don't use" }
+        - name: "PASI_WLEN"
+          bit_range: "5:4"
+          access: rw
+          reset_value: 3
+          description: "Primary ASI word or slot length. impedance configuration)"
+        - name: "PASI_FSYNC_POL"
+          bit_range: "3"
+          access: rw
+          reset_value: 0
+          description: "ASI FSYNC polarity (for PASI protocol only)."
+          enums:
+          - { value: 1, name: "INVERTED_POLARITY_WITH_RESPECT_TO_STANDA", description: "Inverted polarity with respect to standard protocol" }
+        - name: "PASI_BCLK_POL"
+          bit_range: "2"
+          access: rw
+          reset_value: 0
+          description: "ASI BCLK polarity (for PASI protocol only)."
+          enums:
+          - { value: 1, name: "INVERTED_POLARITY_WITH_RESPECT_TO_STANDA", description: "Inverted polarity with respect to standard protocol" }
+        - name: "PASI_BUS_ERR"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "ASI bus error detection."
+          enums:
+          - { value: 1, name: "DISABLE_BUS_ERROR_DETECTION", description: "Disable bus error detection" }
+        - name: "PASI_BUS_ERR_RCOV"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "ASI bus error auto resume. powered down until host configures the device"
+        - name: "PASI_TX_CFG0"
+          address: 0x1B
+          access: rw
+          reset_value: 0x00
+          description: "This register is the PASI TX configuration register 0."
+          width_bits: 8
+          reserved_bits: "2:0"
+          fields:
+        - name: "PASI_TX_EDGE"
+          bit_range: "7"
+          access: rw
+          description: "Primary ASI data output (on the primary and secondary data pin) transmit edge. PASI_BCLK_POL default edge setting"
+        - name: "PASI_TX_FILL"
+          bit_range: "6"
+          access: rw
+          description: "Primary ASI data output (on the primary and secondary data pin) for any unused cycles"
+          enums:
+          - { value: 1, name: "ALWAYS_USE_HIZ_FOR_UNUSED_CYCLES", description: "Always use Hi-Z for unused cycles" }
+        - name: "PASI_TX_LSB"
+          bit_range: "5"
+          access: rw
+          description: "Primary ASI data output (on the primary and secondary data pin) for LSB transmissions. half cycle"
+        - name: "PASI_TX_KEEPER"
+          bit_range: "4:3"
+          access: rw
+          description: "Primary ASI data output (on the primary and secondary data pin) bus keeper. cycle and half cycles"
+        - name: "PASI_TX_CFG1"
+          address: 0x1C
+          access: rw
+          reset_value: 0x00
+          description: "This register is the PASI TX configuration register 1."
+          width_bits: 8
+          reserved_bits: "7:5"
+          fields:
+        - name: "PASI_TX_OFFSET"
+          bit_range: "4:0"
+          access: rw
+          description: "Primary ASI output data MSB slot 0 offset (on the primary and secondary data pin). protocol is the left and right slot 0) offset of one BCLK cycle with respect to standard protocol is the left and right slot 0) offset of two BCLK cycles with respect to standard protocol 3d to mode is the left and right slot 0) offset assigned as per configuration is the left and right slot 0) offset of 31 BCLK cycles with respect to standard protocol"
+        - name: "PASI_TX_CFG2"
+          address: 0x1D
+          access: rw
+          reset_value: 0x00
+          description: "This register is the PASI TX configuration register 2."
+          width_bits: 8
+          fields:
+        - name: "PASI_TX_CH8_SEL"
+          bit_range: "7"
+          access: rw
+          description: "Primary ASI output channel 8 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_8_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 8 output is on DOUT2" }
+        - name: "PASI_TX_CH7_SEL"
+          bit_range: "6"
+          access: rw
+          description: "Primary ASI output channel 7 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_7_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 7 output is on DOUT2" }
+        - name: "PASI_TX_CH6_SEL"
+          bit_range: "5"
+          access: rw
+          description: "Primary ASI output channel 6 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_6_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 6 output is on DOUT2" }
+        - name: "PASI_TX_CH5_SEL"
+          bit_range: "4"
+          access: rw
+          description: "Primary ASI output channel 5 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_5_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 5 output is on DOUT2" }
+        - name: "PASI_TX_CH4_SEL"
+          bit_range: "3"
+          access: rw
+          description: "Primary ASI output channel 4 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_4_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 4 output is on DOUT2" }
+        - name: "PASI_TX_CH3_SEL"
+          bit_range: "2"
+          access: rw
+          description: "Primary ASI output channel 3 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_3_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 3 output is on DOUT2" }
+        - name: "PASI_TX_CH2_SEL"
+          bit_range: "1"
+          access: rw
+          description: "Primary ASI output channel 2 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_2_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 2 output is on DOUT2" }
+        - name: "PASI_TX_CH1_SEL"
+          bit_range: "0"
+          access: rw
+          description: "Primary ASI output channel 1 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_1_OUTPUT_IS_ON_DOUT2", description: "Primary ASI channel 1 output is on DOUT2" }
+        - name: "PASI_TX_CH1_CFG"
+          address: 0x1E
+          access: rw
+          reset_value: 0x20
+          description: "This register is the PASI TX Channel 1 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_TX_CH1_CFG"
+          bit_range: "5"
+          access: rw
+          reset_value: 1
+          description: "Primary ASI output channel 1 configuration. Channel 1 data"
+        - name: "PASI_TX_CH2_CFG"
+          address: 0x1F
+          access: rw
+          reset_value: 0x21
+          description: "This register is the PASI TX Channel 2 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_TX_CH2_CFG"
+          bit_range: "5"
+          access: rw
+          reset_value: 1
+          description: "Primary ASI output channel 2 configuration. Channel 2 data"
+        - name: "PASI_TX_CH3_CFG"
+          address: 0x20
+          access: rw
+          reset_value: 0x02
+          description: "This register is the PASI TX Channel 3 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_TX_CH3_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI output channel 3 configuration. data"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_TX_CH4_CFG"
+          address: 0x21
+          access: rw
+          reset_value: 0x03
+          description: "This register is the PASI TX Channel 4 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_TX_CH4_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI output channel 4 configuration. data"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_TX_CH5_CFG"
+          address: 0x22
+          access: rw
+          reset_value: 0x04
+          description: "This register is the PASI TX Channel 5 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_TX_CH5_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI output channel 5 configuration. 1 loopback data Channel 1 data"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_TX_CH6_CFG"
+          address: 0x23
+          access: rw
+          reset_value: 0x05
+          description: "This register is the PASI TX Channel 6 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_TX_CH6_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI output channel 6 configuration. 2 loopback data Channel 2 data"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_TX_CH7_CFG"
+          address: 0x24
+          access: rw
+          reset_value: 0x06
+          description: "This register is the PASI TX Channel 7 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_TX_CH7_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI output channel 7 configuration. TEMP_WLby2} echo_ref_ch2}"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_TX_CH8_CFG"
+          address: 0x25
+          access: rw
+          reset_value: 0x07
+          description: "This register is the PASI TX Channel 8 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_TX_CH8_CFG"
+          bit_range: "5"
+          access: rw
+          description: "Primary ASI output channel 8 configuration."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_8_OUTPUT_CORRESPONDS", description: "Primary ASI channel 8 output corresponds to ICLA data" }
+        - name: "PASI_RX_CFG0"
+          address: 0x26
+          access: rw
+          reset_value: 0x00
+          description: "This register is the PASI RX configuration register 0."
+          width_bits: 8
+          reserved_bits: "6:5"
+          fields:
+        - name: "PASI_RX_EDGE"
+          bit_range: "7"
+          access: rw
+          description: "Primary ASI data input (on the primary and secondary data pin) receive edge. PASI_BCLK_POL default edge setting"
+        - name: "PASI_RX_OFFSET"
+          bit_range: "4:0"
+          access: rw
+          description: "Primary ASI data input MSB slot 0 offset (on the primary and secondary data pin). protocol is the left and right slot 0) offset of one BCLK cycle with respect to standard protocol is the left and right slot 0) offset of two BCLK cycles with respect to standard protocol 3d to mode is the left and right slot 0) offset assigned as per configuration is the left and right slot 0) offset of 31 BCLK cycles with respect to standard protocol"
+        - name: "PASI_RX_CFG1"
+          address: 0x27
+          access: rw
+          reset_value: 0x00
+          description: "This register is the PASI RX configuration register 1."
+          width_bits: 8
+          fields:
+        - name: "PASI_RX_CH8_SEL"
+          bit_range: "7"
+          access: rw
+          description: "Primary ASI input channel 8 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_8_INPUT_IS_ON_DIN2", description: "Primary ASI channel 8 input is on DIN2" }
+        - name: "PASI_RX_CH7_SEL"
+          bit_range: "6"
+          access: rw
+          description: "Primary ASI input channel 7 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_7_INPUT_IS_ON_DIN2", description: "Primary ASI channel 7 input is on DIN2" }
+        - name: "PASI_RX_CH6_SEL"
+          bit_range: "5"
+          access: rw
+          description: "Primary ASI input channel 6 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_6_INPUT_IS_ON_DIN2", description: "Primary ASI channel 6 input is on DIN2" }
+        - name: "PASI_RX_CH4_SEL"
+          bit_range: "3"
+          access: rw
+          description: "Primary ASI input channel 4 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_4_INPUT_IS_ON_DIN2", description: "Primary ASI channel 4 input is on DIN2" }
+        - name: "PASI_RX_CH3_SEL"
+          bit_range: "2"
+          access: rw
+          description: "Primary ASI input channel 3 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_3_INPUT_IS_ON_DIN2", description: "Primary ASI channel 3 input is on DIN2" }
+        - name: "PASI_RX_CH2_SEL"
+          bit_range: "1"
+          access: rw
+          description: "Primary ASI input channel 2 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_2_INPUT_IS_ON_DIN2", description: "Primary ASI channel 2 input is on DIN2" }
+        - name: "PASI_RX_CH1_SEL"
+          bit_range: "0"
+          access: rw
+          description: "Primary ASI input channel 1 select."
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_CHANNEL_1_INPUT_IS_ON_DIN2", description: "Primary ASI channel 1 input is on DIN2" }
+        - name: "PASI_RX_CH1_CFG"
+          address: 0x28
+          access: rw
+          reset_value: 0x20
+          description: "This register is the PASI RX Channel 1 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_RX_CH1_CFG"
+          bit_range: "5"
+          access: rw
+          reset_value: 1
+          description: "Primary ASI input channel 1 configuration. data"
+        - name: "PASI_RX_CH2_CFG"
+          address: 0x29
+          access: rw
+          reset_value: 0x21
+          description: "This register is the PASI RX Channel 2 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_RX_CH2_CFG"
+          bit_range: "5"
+          access: rw
+          reset_value: 1
+          description: "Primary ASI input channel 2 configuration. data"
+        - name: "PASI_RX_CH3_CFG"
+          address: 0x2A
+          access: rw
+          reset_value: 0x02
+          description: "This register is the PASI RX Channel 3 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_RX_CH3_CFG"
+          bit_range: "5"
+          access: rw
+          description: "Primary ASI input channel 3 configuration. data"
+        - name: "PASI_RX_CH4_CFG"
+          address: 0x2B
+          access: rw
+          reset_value: 0x03
+          description: "This register is the PASI RX Channel 4 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7:6"
+          fields:
+        - name: "PASI_RX_CH4_CFG"
+          bit_range: "5"
+          access: rw
+          description: "Primary ASI input channel 4 configuration. data"
+        - name: "PASI_RX_CH5_CFG"
+          address: 0x2C
+          access: rw
+          reset_value: 0x04
+          description: "This register is the PASI RX Channel 5 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_RX_CH5_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI input channel 5 configuration. data output loopback"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_RX_CH6_CFG"
+          address: 0x2D
+          access: rw
+          reset_value: 0x05
+          description: "This register is the PASI RX Channel 6 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_RX_CH6_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI input channel 6 configuration. data output loopback"
+          enums:
+          - { value: 3, name: "PRIMARY_ASI_CHANNEL_6_INPUT_CORRESPONDS_", description: "Primary ASI channel 6 input corresponds to ICLA device 1 data" }
+        - name: "PASI_RX_CH7_CFG"
+          address: 0x2E
+          access: rw
+          reset_value: 0x06
+          description: "This register is the PASI RX Channel 7 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_RX_CH7_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI input channel 7 configuration. data output loopback"
+          enums:
+          - { value: 3, name: "PRIMARY_ASI_CHANNEL_7_INPUT_CORRESPONDS_", description: "Primary ASI channel 7 input corresponds to ICLA device 2 data" }
+        - name: "PASI_RX_CH8_CFG"
+          address: 0x2F
+          access: rw
+          reset_value: 0x07
+          description: "This register is the PASI RX Channel 8 configuration register."
+          width_bits: 8
+          reserved_bits: "4:0, 7"
+          fields:
+        - name: "PASI_RX_CH8_CFG"
+          bit_range: "6:5"
+          access: rw
+          description: "Primary ASI input channel 8 configuration. data output loopback"
+          enums:
+          - { value: 3, name: "PRIMARY_ASI_CHANNEL_8_INPUT_CORRESPONDS_", description: "Primary ASI channel 8 input corresponds to ICLA device 3 data" }
+        - name: "CLK_CFG0"
+          address: 0x32
+          access: rw
+          reset_value: 0x00
+          description: "This register is the clock configuration register 0."
+          width_bits: 8
+          fields:
+        - name: "PASI_SAMP_RATE"
+          bit_range: "7:2"
+          access: rw
+          description: "Primary ASI sample rate configurationTypical (Allowed Range) 41d-"
+          enums:
+          - { value: 63, name: "RESERVED", description: "Reserved" }
+        - name: "PASI_FS_RATE_NO_LIM"
+          bit_range: "1"
+          access: rw
+          description: "Limit sampling rate to standard audio sample rates only. mode mode"
+        - name: "CUSTOM_CLK_CFG"
+          bit_range: "0"
+          access: rw
+          description: "Custom clock configuration enable, all dividers and mux selects need to be manually configured."
+          enums:
+          - { value: 1, name: "CUSTOM_CLOCK_CONFIGURATION", description: "Custom clock configuration" }
+        - name: "CLK_CFG1"
+          address: 0x33
+          access: rw
+          reset_value: 0x00
+          description: "This register is the clock configuration register 1."
+          width_bits: 8
+          reserved_bits: "0"
+          fields:
+        - name: "SASI_SAMP_RATE"
+          bit_range: "7:2"
+          access: rw
+          description: "Secondary ASI sample rate configurationTypical (Range) 41d-"
+          enums:
+          - { value: 63, name: "RESERVED", description: "Reserved" }
+        - name: "SASI_FS_RATE_NO_LIM"
+          bit_range: "1"
+          access: rw
+          description: "Limit sampling rate to standard audio sample rates only. mode mode"
+        - name: "CLK_CFG2"
+          address: 0x34
+          access: rw
+          reset_value: 0x40
+          description: "This register is the clock configuration register 2."
+          width_bits: 8
+          reserved_bits: "5:4"
+          fields:
+        - name: "PLL_DIS"
+          bit_range: "7"
+          access: rw
+          reset_value: 0
+          description: "Custom/Auto clock mode PLL setting. based on DSP MIPS requirement in auto clock mode"
+          enums:
+          - { value: 1, name: "PLL_IS_DISABLED", description: "PLL is disabled" }
+        - name: "AUTO_PLL_FR_ALLOW"
+          bit_range: "6"
+          access: rw
+          reset_value: 1
+          description: "Allow the PLL to operate in fractional mode of operation."
+          enums:
+          - { value: 1, name: "PLL_FRACTIONAL_MODE_ALLOWED", description: "PLL fractional mode allowed" }
+        - name: "CLK_SRC_SEL"
+          bit_range: "3:1"
+          access: rw
+          description: "Input clock source select. source clock source configuration) in custom clock configuration) 6d to"
+          enums:
+          - { value: 7, name: "RESERVED", description: "Reserved" }
+        - name: "RATIO_CLK_EDGE"
+          bit_range: "0"
+          access: rw
+          description: "Edge selection for clock source ratio detection. secondary FSYNC secondary FSYNC"
+        - name: "CNT_CLK_CFG0"
+          address: 0x35
+          access: rw
+          reset_value: 0x00
+          description: "This register is the controller mode clock configuration register 0."
+          width_bits: 8
+          reserved_bits: "5:0"
+          fields:
+        - name: "PDM_CLK_CFG"
+          bit_range: "7:6"
+          access: rw
+          description: "PDM_CLK configuration."
+          enums:
+          - { value: 3, name: "PDM_CLK_IS_56448_MHZ_OR_6144_MHZ", description: "PDM_CLK is 5.6448 MHz or 6.144 MHz" }
+        - name: "CNT_CLK_CFG1"
+          address: 0x36
+          access: rw
+          reset_value: 0x00
+          description: "This register is the controller mode clock configuration register 1."
+          width_bits: 8
+        - name: "CNT_CLK_CFG2"
+          address: 0x37
+          access: rw
+          reset_value: 0x20
+          description: "This register is the controller mode clock configuration register 2."
+          width_bits: 8
+          reserved_bits: "2:1"
+          fields:
+        - name: "CCLK_FREQ_SEL"
+          bit_range: "7:5"
+          access: rw
+          reset_value: 1
+          description: "These bits select the CCLK input frequency (used only in controller mode configuration)."
+        - name: "PASI_CNT_CFG"
+          bit_range: "4"
+          access: rw
+          reset_value: 0
+          description: "Primary ASI controller or target configuration"
+          enums:
+          - { value: 1, name: "PRIMARY_ASI_IN_CONTROLLER_CONFIGURATION", description: "Primary ASI in controller configuration" }
+        - name: "SASI_CNT_CFG"
+          bit_range: "3"
+          access: rw
+          description: "Secondary ASI controller or target configuration"
+          enums:
+          - { value: 1, name: "SECONDARY_ASI_IN_CONTROLLER_CONFIGURATIO", description: "Secondary ASI in controller configuration" }
+        - name: "FS_MODE"
+          bit_range: "0"
+          access: rw
+          description: "Sample rate setting (valid when the device is in controller mode). This is applicable for both PASI and SASI."
+          enums:
+          - { value: 1, name: "SAMPLING_RATE_IS_A_MULTIPLE_OR_SUBMULTIP", description: "sampling rate is a multiple (or submultiple) of 44.1 kHz" }
+        - name: "CNT_CLK_CFG3"
+          address: 0x38
+          access: rw
+          reset_value: 0x00
+          description: "This register is the controller mode clock configuration register 3."
+          width_bits: 8
+        - name: "CNT_CLK_CFG4"
+          address: 0x39
+          access: rw
+          reset_value: 0x00
+          description: "This register is the controller mode clock configuration register 4."
+          width_bits: 8
+        - name: "CNT_CLK_CFG5"
+          address: 0x3A
+          access: rw
+          reset_value: 0x00
+          description: "This register is the controller mode clock configuration register 5."
+          width_bits: 8
+        - name: "CNT_CLK_CFG6"
+          address: 0x3B
+          access: rw
+          reset_value: 0x00
+          description: "This register is the controller mode clock configuration register 6."
+          width_bits: 8
+        - name: "CLK_ERR_STS0"
+          address: 0x3C
+          access: rw
+          reset_value: 0x00
+          description: "This register is the clock error and status register 0."
+          width_bits: 8
+          reserved_bits: "1:0, 6:5"
+          fields:
+        - name: "DSP_CLK_ERR"
+          bit_range: "7"
+          access: r
+          description: "Flag indicating ratio error between FSYNC and selected clock source. selected clock source"
+        - name: "SRC_RATIO_ERR"
+          bit_range: "4"
+          access: r
+          description: "Flag indicating that SRC m:n ratio is unsupported. (not valid for custom m/n ratio config)."
+          enums:
+          - { value: 1, name: "UNSUPPORTED_MN_RATIO_ERROR", description: "Unsupported m:n ratio error" }
+        - name: "DEM_RATE_ERR"
+          bit_range: "3"
+          access: r
+          description: "Flag indicating that clock configuration does not allow valid DEM rate."
+          enums:
+          - { value: 1, name: "DEM_CLOCK_RATE_ERROR_IN_SELECTED_CLOCK_C", description: "DEM clock rate error in selected clock configuration" }
+        - name: "PDM_CLK_ERR"
+          bit_range: "2"
+          access: r
+          description: "Flag indicating that clock configuration does not allow valid PDM clock generation."
+          enums:
+          - { value: 1, name: "PDM_CLOCK_GENERATION_ERROR_IN_SELECTED_C", description: "PDM clock generation error in selected clock configuration" }
+
+        - name: "CLK_ERR_STS1"
+          address: 0x3D
+          access: rw
+          reset_value: 0x00
+          description: "This register is the clock error and status register 1."
+          width_bits: 8
+          reserved_bits: "2, 7:6"
+          fields:
+        - name: "CCLK_FS_RATIO_ERR"
+          bit_range: "5"
+          access: r
+          description: "Flag indicating CCLK fsync ratio error."
+          enums:
+          - { value: 1, name: "CCLK_FSYNC_RATIO_ERROR", description: "CCLK fsync ratio error" }
+        - name: "PASI_FS_ERR"
+          bit_range: "4"
+          access: r
+          description: "Flag indicating PASI FS rate change or halt error."
+          enums:
+          - { value: 1, name: "PASI_FS_RATE_CHANGE_OR_HALT_DETECTED", description: "PASI FS rate change or halt detected" }
+        - name: "SASI_FS_ERR"
+          bit_range: "3"
+          access: r
+          description: "Flag indicating SASI FS rate change or halt error."
+          enums:
+          - { value: 1, name: "SASI_FS_RATE_CHANGE_OR_HALT_DETECTED", description: "SASI FS rate change or halt detected" }
+        - name: "PLL_MODE_STS"
+          bit_range: "1:0"
+          access: r
+          description: "PLL usage status."
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "CLK_DET_STS0"
+          address: 0x3E
+          access: r
+          reset_value: 0x00
+          description: "This register is the clock ratio detection register 0."
+          width_bits: 8
+          fields:
+        - name: "PASI_SAMP_RATE_STS"
+          bit_range: "7:2"
+          access: r
+          description: "Primary ASI Sample rate detected status."
+        - name: "PLL_MODE_STS"
+          bit_range: "1:0"
+          access: r
+          description: "PLL usage status. 0=integer, 1=fractional, 2=not used"
+          enums:
+          - { value: 0, name: "PLL_INTEGER_MODE", description: "PLL used in integer mode" }
+          - { value: 1, name: "PLL_FRACTIONAL_MODE", description: "PLL used in fractional mode" }
+          - { value: 2, name: "PLL_NOT_USED", description: "PLL not used" }
+        - name: "CLK_DET_STS1"
+          address: 0x3F
+          access: rw
+          reset_value: 0x00
+          description: "This register is the clock ratio detection register 1."
+          width_bits: 8
+        - name: "CLK_DET_STS2"
+          address: 0x40
+          access: r
+          reset_value: 0x00
+          description: "This register is the clock ratio detection register 2."
+          width_bits: 8
+          fields:
+        - name: "RESERVED"
+          bit_range: "7:6"
+          access: r
+          description: "Reserved bits; Write only reset values"
+        - name: "FS_CLKSRC_RATIO_DET_MSB_STS"
+          bit_range: "5:0"
+          access: r
+          description: "MSB bits for primary ASI or secondary ASI FSYNC to clock source ratio detected."
+        - name: "CLK_DET_STS3"
+          address: 0x41
+          access: r
+          reset_value: 0x00
+          description: "This register is the clock ratio detection register 3."
+          width_bits: 8
+          fields:
+        - name: "FS_CLKSRC_RATIO_DET_LSB_STS"
+          bit_range: "7:0"
+          access: r
+          description: "LSB byte for primary ASI or secondary ASI FSYNC to clock source ratio detected."
+        - name: "INT_CFG"
+          address: 0x42
+          access: rw
+          reset_value: 0x00
+          description: "This register is the interrupt configuration register."
+          width_bits: 8
+          fields:
+        - name: "INT_POL"
+          bit_range: "7"
+          access: rw
+          description: "Interrupt polarity. 0b = Active low (IRQZ) 1b = Active high (IRQ)"
+        - name: "INT_EVENT"
+          bit_range: "6:5"
+          access: rw
+          description: "Interrupt event configuration. on any unmasked latched interrupts event unmasked interrupts event"
+        - name: "PD_ON_FLT_CFG"
+          bit_range: "4:3"
+          access: rw
+          description: "Power down configuration during fault for chx and micbias."
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "LTCH_READ_CFG"
+          bit_range: "2"
+          access: rw
+          description: "Interrupt latch registers readback configuration. 0b = All interrupts can be read through the LTCH registers 1b = Only unmasked interrupts can be read through the LTCH registers"
+        - name: "PD_ON_FLT_RCV_CFG"
+          bit_range: "1"
+          access: rw
+          description: "Configuration for Power down ADC channels on fault 0b = Auto recovery, ADC channels are re-powered up when fault goes away 1b = Manual recovery, ADC channels are not re-powered up when fault goes away"
+        - name: "LTCH_CLR_ON_READ"
+          bit_range: "0"
+          access: rw
+          description: "Cfgn for clearing LTCH register bits"
+          enums:
+          - { value: 1, name: "LTCH_REG_BITS_ARE_CLEARED_ON_REG_READ_IR", description: "LTCH reg bits are cleared on reg read irrespective of live status" }
+        - name: "DAC_FLT_CFG"
+          address: 0x43
+          access: rw
+          reset_value: 0x54
+          description: "This register is the interrupt configuration register."
+          width_bits: 8
+          reserved_bits: "0, 7:4"
+          fields:
+        - name: "OUT_CHx_PD_FLT_STS"
+          bit_range: "3"
+          access: r
+          reset_value: 0
+          description: "Status for PD on OUTxx faults"
+          enums:
+          - { value: 1, name: "SOME_DAC_CHANNEL_IS_POWERED_DOWN_DUE_TO_", description: "Some DAC Channel is Powered Down due to fault/s" }
+        - name: "DAC_DIS_PD_W_PU"
+          bit_range: "2"
+          access: rw
+          reset_value: 1
+          description: "Disable power down on DRVR VG fault while powering up DAC 0b = Power down DAC on DRVR VG fault while power up 1b = Disable power down DAC on DRVR VG fault while power up"
+        - name: "DAC_FLT_DET_DIS"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "DAC vg_fault/sc_fault detect config 0b = enable 1b = disable"
+        - name: "ADC_DAC_MISC_CFG"
+          address: 0x4B
+          access: rw
+          reset_value: 0x00
+          description: "This register is the ADC overload response configuration register."
+          width_bits: 8
+        - name: "IADC_CFG"
+          address: 0x4C
+          access: rw
+          reset_value: 0x5C
+          description: "This register is the IADC configuration register."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+        - name: "IADC_NSKIP_SEL"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 1
+          description: "IADC NSKIP configuration. 6d-"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "IADC_NRESET_SEL"
+          bit_range: "5:4"
+          access: rw
+          reset_value: 1
+          description: "IADC NRESET configuration. 6d-"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "IADC_NSETTLE_SEL"
+          bit_range: "3:2"
+          access: rw
+          reset_value: 3
+          description: "IADC NSETTLE configuration. 6d-"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "VREF_MICBIAS_CFG"
+          address: 0x4D
+          access: rw
+          reset_value: 0x00
+          description: "This register is the configuration register for VREF and MICBIAS."
+          width_bits: 8
+          reserved_bits: "7:5"
+          fields:
+        - name: "MICBIAS_LDO_GAIN"
+          bit_range: "4"
+          access: rw
+          description: "MICBIAS Output Gain Setting"
+          enums:
+          - { value: 1, name: "LDO_GAIN__1096", description: "LDO gain = 1.096" }
+        - name: "MICBIAS_VAL"
+          bit_range: "3:2"
+          access: rw
+          description: "MICBIAS Output Setting VREF_FSCALE 0 or 1 setting)"
+          enums:
+          - { value: 3, name: "MICROPHONE_BIAS_OUTPUT_IS_BYPASSED_TO_AV", description: "Microphone Bias output is bypassed to AVDD" }
+        - name: "VREF_FSCALE"
+          bit_range: "1:0"
+          access: rw
+          description: "VREF/Full-Scale Setting (Need to configure this based on AVDD min voltage used) VRMS for Single-Ended Input 0.909 VRMS for Single-Ended Input 0.5 VRMS for Single-Ended Input"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "PWR_TUNE_CFG0"
+          address: 0x4E
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 0 for power tune configuration."
+          width_bits: 8
+          reserved_bits: "1:0, 3"
+          fields:
+        - name: "ADC_CLK_BY2_MODE"
+          bit_range: "7"
+          access: rw
+          description: "ADC MOD CLK select configuration."
+          enums:
+          - { value: 1, name: "MOD_CLK_1536MHZ_OR_14112MHZ", description: "MOD CLK 1.536MHz or 1.4112MHz" }
+        - name: "ADC_CIC_ORDER"
+          bit_range: "6"
+          access: rw
+          description: "ADC CIC order configuration."
+        - name: "ADC_FIR_BYPASS"
+          bit_range: "5"
+          access: rw
+          description: "ADC FIR bypass configuration."
+          enums:
+          - { value: 1, name: "BYPASS_ENABLE", description: "Bypass enable" }
+        - name: "ADC_DEM_RATE_OVRD"
+          bit_range: "4"
+          access: rw
+          description: "ADC DEM rate override configuration."
+        - name: "ADC_LOW_PWR_FILT"
+          bit_range: "2"
+          access: rw
+          description: "Low Power filter configuration for ADC"
+          enums:
+          - { value: 1, name: "ENABLE", description: "Enable" }
+        - name: "PWR_TUNE_CFG1"
+          address: 0x4F
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register for power tune configuration."
+          width_bits: 8
+          reserved_bits: "0, 3, 6:5"
+          fields:
+        - name: "DAC_CLK_BY2_MODE"
+          bit_range: "7"
+          access: rw
+          description: "DAC MOD CLK select configuration."
+          enums:
+          - { value: 1, name: "MOD_CLK_15MHZ", description: "MOD CLK 1.5MHz" }
+        - name: "DAC_DEM_RATE_OVRD"
+          bit_range: "4"
+          access: rw
+          description: "DAC DEM rate override configuration."
+        - name: "DAC_LOW_PWR_FILT"
+          bit_range: "2"
+          access: rw
+          description: "Low Power Filter configuration for DAC"
+          enums:
+          - { value: 1, name: "ENABLE", description: "Enable" }
+        - name: "DAC_POWER_SCAL"
+          bit_range: "1"
+          access: rw
+          description: "DAC IREF select configuration."
+          enums:
+          - { value: 1, name: "VREF2R", description: "Vref/2R" }
+        - name: "ADC_CH1_CFG0"
+          address: 0x50
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 0 for ADC channel 1."
+          width_bits: 8
+          reserved_bits: "1"
+          fields:
+        - name: "ADC_CH1_INSRC"
+          bit_range: "7:6"
+          access: rw
+          description: "ADC Channel 1 input configuration."
+          enums:
+          - { value: 3, name: "ANALOG_SINGLEENDED_MUX_INM1_INPUT", description: "Analog single-ended mux INM1 input" }
+        - name: "ADC_CH1_IMP"
+          bit_range: "5:4"
+          access: rw
+          description: "ADC Channel 1 input impedance (applicable for the analog input)."
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "ADC_CH1_CM_TOL"
+          bit_range: "3:2"
+          access: rw
+          description: "ADC Channel 1 input coupling (applicable for the analog input). supported 50 mVpp for single ended and 100 mVpp for differential configuration tolerance supported 500 mVpp for single ended and 1 Vpp for differential configuration tolerance supported rail to rail (supply to ground) (High CMRR tolerance mode)"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "ADC_CH1_BW_MODE"
+          bit_range: "0"
+          access: rw
+          description: "ADC Channel 1 band-width selection. coupling (applicable for the analog input). impedance case)"
+        - name: "IADC_CH_CFG"
+          address: 0x51
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register for ADC channels in IADC mode."
+          width_bits: 8
+          reserved_bits: "4:0"
+          fields:
+        - name: "IADC_EN"
+          bit_range: "7"
+          access: rw
+          description: "IADC enable configuration."
+          enums:
+          - { value: 1, name: "IADC_ENABLED", description: "IADC enabled" }
+        - name: "IADC_MODE"
+          bit_range: "6:5"
+          access: rw
+          description: "IADC mode configuration. (for single channel mode channel select is controlled by ADC_INSRC SE_MUX config)"
+          enums:
+          - { value: 3, name: "SEQUENTIAL_MULTI_CHANNEL", description: "Sequential multi channel" }
+        - name: "ADC_CH1_CFG2"
+          address: 0x52
+          access: rw
+          reset_value: 0xA1
+          description: "This register is configuration register 2 for ADC channel 1."
+          width_bits: 8
+          fields:
+        - name: "ADC_CH1_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 161
+          description: "Channel 1 digital volume control. 3d to 163d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_IS_SET_TO_47_DB", description: "Digital volume control is set to 47 dB" }
+        - name: "ADC_CH1_CFG3"
+          address: 0x53
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 3 for ADC channel 1."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "ADC_CH1_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "ADC channel 1 fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 15, name: "FINE_GAIN_IS_SET_TO_07_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "ADC_CH1_CFG4"
+          address: 0x54
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 4 for ADC channel 1."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+        - name: "ADC_CH1_PCAL"
+          bit_range: "7:2"
+          access: rw
+          description: "ADC channel 1 phase calibration with modulator clock resolution. clock clock 3d to clock"
+        - name: "ADC_CH2_CFG0"
+          address: 0x55
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 0 for ADC channel 2."
+          width_bits: 8
+          fields:
+        - name: "ADC_CH2_INSRC"
+          bit_range: "7:6"
+          access: rw
+          description: "ADC Channel 2 input configuration."
+          enums:
+          - { value: 0, name: "ANALOG_DIFFERENTIAL_INPUT", description: "Analog differential input" }
+          - { value: 1, name: "ANALOG_SINGLEENDED_INPUT", description: "Analog single-ended input" }
+          - { value: 2, name: "ANALOG_SINGLEENDED_MUX_INP2_INPUT", description: "Analog single-ended mux INP2 input" }
+          - { value: 3, name: "ANALOG_SINGLEENDED_MUX_INM2_INPUT", description: "Analog single-ended mux INM2 input" }
+        - name: "ADC_CH2_IMP"
+          bit_range: "5:4"
+          access: rw
+          description: "ADC Channel 2 input impedance (applicable for the analog input)."
+          enums:
+          - { value: 0, name: "IMP_5K", description: "Typical 5k ohm input impedance" }
+          - { value: 1, name: "IMP_10K", description: "Typical 10k ohm input impedance" }
+          - { value: 2, name: "IMP_40K", description: "Typical 40k ohm input impedance" }
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "ADC_CH2_CM_TOL"
+          bit_range: "3:2"
+          access: rw
+          description: "ADC Channel 2 input coupling tolerance."
+          enums:
+          - { value: 0, name: "AC_COUPLED_50MV", description: "AC-coupled 50mVpp tolerance" }
+          - { value: 1, name: "AC_DC_COUPLED_500MV", description: "AC/DC-coupled 500mVpp tolerance" }
+          - { value: 2, name: "AC_DC_COUPLED_RAIL_TO_RAIL", description: "AC/DC-coupled rail to rail" }
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "ADC_CH2_FULLSCALE_VAL"
+          bit_range: "1"
+          access: rw
+          description: "ADC Channel 2 Full-scale value for VREF=2.75V."
+          enums:
+          - { value: 0, name: "FS_2VRMS", description: "2 Vrms differential (1 Vrms single-ended)" }
+          - { value: 1, name: "FS_4VRMS", description: "4 Vrms differential (2 Vrms single-ended)" }
+        - name: "ADC_CH2_BW_MODE"
+          bit_range: "0"
+          access: rw
+          description: "ADC Channel 2 band-width selection."
+          enums:
+          - { value: 0, name: "AUDIO_BW", description: "Audio band-width (24 kHz mode)" }
+          - { value: 1, name: "WIDE_BW", description: "Wide band-width (96 kHz mode)" }
+        - name: "ADC_CH2_CFG2"
+          address: 0x57
+          access: rw
+          reset_value: 0xA1
+          description: "ADC Channel 2 configuration register 2 - digital volume control."
+          width_bits: 8
+          fields:
+        - name: "ADC_CH2_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 161
+          description: "Channel 2 digital volume control. 0=mute, 1=-80dB, 161=0dB, 255=47dB"
+        - name: "ADC_CH2_CFG3"
+          address: 0x58
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 3 for ADC Channel 2."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "ADC_CH2_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "ADC Channel 2 fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 15, name: "FINE_GAIN_IS_SET_TO_07_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "ADC_CH2_CFG4"
+          address: 0x59
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 4 for ADC Channel 2."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+        - name: "ADC_CH2_PCAL"
+          bit_range: "7:2"
+          access: rw
+          description: "ADC Channel 2 phase calibration with modulator clock resolution. clock clock 3d to clock"
+        - name: "ADC_CH3_CFG0"
+          address: 0x5A
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 0 for ADC channel 3."
+          width_bits: 8
+          reserved_bits: "6:0"
+          fields:
+        - name: "ADC_CH3_CLONE"
+          bit_range: "7"
+          access: rw
+          description: "ADC Channel 3 input configuration. Digital Filter Input (Cloned Input)"
+        - name: "ADC_CH3_CFG2"
+          address: 0x5B
+          access: rw
+          reset_value: 0xA1
+          description: "This register is configuration register 2 for ADC channel 3."
+          width_bits: 8
+          fields:
+        - name: "ADC_CH3_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 161
+          description: "Channel 3 digital volume control. 3d to 163d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_IS_SET_TO_47_DB", description: "Digital volume control is set to 47 dB" }
+        - name: "ADC_CH3_CFG3"
+          address: 0x5C
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 3 for ADC channel 3."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "ADC_CH3_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "ADC channel 3 fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 15, name: "FINE_GAIN_IS_SET_TO_07_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "ADC_CH3_CFG4"
+          address: 0x5D
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 4 for ADC channel 3."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+        - name: "ADC_CH3_PCAL"
+          bit_range: "7:2"
+          access: rw
+          description: "ADC channel 3 phase calibration with modulator clock resolution. clock clock 3d to clock"
+        - name: "ADC_CH4_CFG0"
+          address: 0x5E
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 0 for ADC Channel 4."
+          width_bits: 8
+          reserved_bits: "6:0"
+          fields:
+        - name: "ADC_CH4_CLONE"
+          bit_range: "7"
+          access: rw
+          description: "ADC Channel 4 input configuration. Digital Filter Input (Cloned Input)"
+        - name: "ADC_CH4_CFG2"
+          address: 0x5F
+          access: rw
+          reset_value: 0xA1
+          description: "This register is configuration register 2 for channel 4."
+          width_bits: 8
+          fields:
+        - name: "ADC_CH4_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 161
+          description: "Channel 4 digital volume control. 3d to 163d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_IS_SET_TO_47_DB", description: "Digital volume control is set to 47 dB" }
+        - name: "ADC_CH4_CFG3"
+          address: 0x60
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 3 for ADC Channel 4."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "ADC_CH4_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "ADC Channel 4 fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 15, name: "FINE_GAIN_IS_SET_TO_07_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "ADC_CH4_CFG4"
+          address: 0x61
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 4 for ADC Channel 4."
+          width_bits: 8
+          reserved_bits: "1:0"
+          fields:
+        - name: "ADC_CH4_PCAL"
+          bit_range: "7:2"
+          access: rw
+          description: "ADC Channel 4 phase calibration with modulator clock resolution. clock clock 3d to clock"
+        - name: "ADC_CFG1"
+          address: 0x62
+          access: rw
+          reset_value: 0x00
+          description: "This register is configuration register 1 for the ADC."
+          width_bits: 8
+          reserved_bits: "1:0, 3, 7:6"
+          fields:
+        - name: "ADC_PINCM_TRIM"
+          bit_range: "5:4"
+          access: rw
+          description: "Bit to tweak the Input common mode voltage of the ADC channel in AC coupled mode. Connects the following resistor from input pin to AVDD to have slight adjustments (increments) to the common mode voltage"
+          enums:
+          - { value: 3, name: "RESERVED", description: "Reserved" }
+        - name: "ADC_DATA_INVERT"
+          bit_range: "2"
+          access: rw
+          description: "Bit to Invert ADC Data"
+        - name: "OUT1x_CFG0"
+          address: 0x64
+          access: rw
+          reset_value: 0x20
+          description: "Configuration register 0 for Channel OUT1x."
+          width_bits: 8
+          reserved_bits: "0"
+          fields:
+        - name: "OUT1x_SRC"
+          bit_range: "7:5"
+          access: rw
+          reset_value: 1
+          description: "OUT1x Source Configuration."
+          enums:
+          - { value: 0, name: "RESERVED", description: "Reserved; Don't use" }
+          - { value: 1, name: "DAC_SIGNAL_CHAIN", description: "Input from DAC signal chain" }
+          - { value: 2, name: "ANALOG_BYPASS", description: "Input from Analog bypass path" }
+          - { value: 3, name: "DAC_AND_BYPASS", description: "Input from both DAC signal chain and Analog bypass path" }
+          - { value: 4, name: "INDEPENDENT_DAC_OUT1P", description: "Independent input (DAC -> OUT1P, IN1P -> OUT1M)" }
+          - { value: 5, name: "INDEPENDENT_DAC_OUT1M", description: "Independent input (IN1M -> OUT1P, DAC -> OUT1M)" }
+          - { value: 6, name: "RESERVED_6", description: "Reserved; Don't use" }
+          - { value: 7, name: "RESERVED_7", description: "Reserved; Don't use" }
+        - name: "OUT1x_CFG"
+          bit_range: "4:2"
+          access: rw
+          reset_value: 0
+          description: "OUT1x DAC / Analog Bypass Routing Configuration."
+          enums:
+          - { value: 0, name: "DIFFERENTIAL", description: "Differential output" }
+          - { value: 1, name: "STEREO_SE", description: "Stereo single-ended" }
+          - { value: 2, name: "MONO_SE_OUT1P", description: "Mono single-ended at OUT1P" }
+          - { value: 3, name: "MONO_SE_OUT1M", description: "Mono single-ended at OUT1M" }
+          - { value: 4, name: "PSEUDO_DIFF_OUT1M_VCOM", description: "Pseudo differential with OUT1M as VCOM" }
+          - { value: 5, name: "PSEUDO_DIFF_EXT_SENSE", description: "Pseudo differential with external sensing" }
+          - { value: 6, name: "PSEUDO_DIFF_OUT1P_VCOM", description: "Pseudo differential with OUT1P as VCOM" }
+          - { value: 7, name: "RESERVED", description: "Reserved; Don't use" }
+        - name: "OUT1x_VCOM"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "Channel OUT1x VCOM configuration."
+          enums:
+          - { value: 0, name: "VREF_0_6", description: "0.6 * Vref" }
+          - { value: 1, name: "AVDD_BY_2", description: "AVDD by 2" }
+        - name: "OUT1x_CFG1"
+          address: 0x65
+          access: rw
+          reset_value: 0x20
+          description: "Configuration register 1 for Channel OUT1x."
+          width_bits: 8
+          fields:
+        - name: "OUT1P_DRIVE"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 0
+          description: "Channel OUT1P drive configuration."
+          enums:
+          - { value: 0, name: "LINE_OUT_300OHM", description: "Line out driver with minimum 300 ohm SE impedance" }
+          - { value: 1, name: "HEADPHONE_16OHM", description: "Headphone driver with minimum 16 ohm SE impedance" }
+          - { value: 2, name: "DRIVE_4OHM", description: "To drive minimum of 4 ohm SE impedance" }
+          - { value: 3, name: "HIGH_DR_SNR_FD", description: "For higher DR/SNR for FD receiver loads" }
+        - name: "OUT1P_LVL_CTRL"
+          bit_range: "5:3"
+          access: rw
+          reset_value: 4
+          description: "Channel OUT1P level control configuration."
+          enums:
+          - { value: 0, name: "RESERVED_0", description: "Reserved; Don't use" }
+          - { value: 1, name: "RESERVED_1", description: "Reserved; Don't use" }
+          - { value: 2, name: "PLUS_12DB", description: "12 dB (bypass only mode)" }
+          - { value: 3, name: "PLUS_6DB", description: "6 dB (bypass or mix mode)" }
+          - { value: 4, name: "ZERO_DB", description: "0 dB" }
+          - { value: 5, name: "MINUS_6DB", description: "-6 dB (bypass or mix mode)" }
+          - { value: 6, name: "MINUS_12DB", description: "-12 dB (bypass or mix mode)" }
+          - { value: 7, name: "RESERVED_7", description: "Reserved; Don't use" }
+        - name: "AIN1M_BYP_IMP"
+          bit_range: "2"
+          access: rw
+          reset_value: 0
+          description: "AIN1M Analog Bypass input impedance."
+          enums:
+          - { value: 0, name: "IMP_4_4K", description: "4.4k ohm" }
+          - { value: 1, name: "IMP_20K", description: "20k ohm" }
+        - name: "AIN1x_BYP_CFG"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "IN1x Analog Bypass input config."
+          enums:
+          - { value: 0, name: "FD_PSEUDO_DIFF", description: "FD / Pseudo Diff" }
+          - { value: 1, name: "SE", description: "SE" }
+        - name: "DAC_CH1_BW_MODE"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "DAC Channel 1 band-width selection."
+          enums:
+          - { value: 0, name: "AUDIO_BW_24KHZ", description: "audio band-width (24 kHz mode)" }
+          - { value: 1, name: "WIDE_BW_96KHZ", description: "wide band-width (96 kHz mode)" }
+        - name: "OUT1x_CFG2"
+          address: 0x66
+          access: rw
+          reset_value: 0x20
+          description: "Configuration register 2 for Channel OUT1x."
+          width_bits: 8
+          reserved_bits: "1"
+          fields:
+        - name: "OUT1M_DRIVE"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 0
+          description: "Channel OUT1M drive configuration."
+          enums:
+          - { value: 0, name: "LINE_OUT_300OHM", description: "Line out driver with minimum 300 ohm SE impedance" }
+          - { value: 1, name: "HEADPHONE_16OHM", description: "Headphone driver with minimum 16 ohm SE impedance" }
+          - { value: 2, name: "DRIVE_4OHM", description: "To drive minimum of 4 ohm SE impedance" }
+          - { value: 3, name: "HIGH_DR_SNR_FD", description: "For higher DR/SNR for FD receiver loads" }
+        - name: "OUT1M_LVL_CTRL"
+          bit_range: "5:3"
+          access: rw
+          reset_value: 4
+          description: "Channel OUT1M level control configuration."
+          enums:
+          - { value: 0, name: "RESERVED_0", description: "Reserved; Don't use" }
+          - { value: 1, name: "RESERVED_1", description: "Reserved; Don't use" }
+          - { value: 2, name: "PLUS_12DB", description: "12 dB (bypass only mode)" }
+          - { value: 3, name: "PLUS_6DB", description: "6 dB (bypass or mix mode)" }
+          - { value: 4, name: "ZERO_DB", description: "0 dB" }
+          - { value: 5, name: "MINUS_6DB", description: "-6 dB (bypass or mix mode)" }
+          - { value: 6, name: "MINUS_12DB", description: "-12 dB (bypass or mix mode)" }
+          - { value: 7, name: "RESERVED_7", description: "Reserved; Don't use" }
+        - name: "AIN1P_BYP_IMP"
+          bit_range: "2"
+          access: rw
+          reset_value: 0
+          description: "AIN1P Analog Bypass input impedance."
+          enums:
+          - { value: 0, name: "IMP_4_4K", description: "4.4k ohm" }
+          - { value: 1, name: "IMP_20K", description: "20k ohm" }
+        - name: "DAC_CH1_CM_TOL"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "DAC Channel 1 input coupling (applicable for the analog input)."
+          enums:
+          - { value: 0, name: "AC_COUPLED", description: "AC-coupled input" }
+          - { value: 1, name: "AC_DC_COUPLED", description: "AC-coupled / DC-coupled input" }
+        - name: "DAC_CH1A_CFG0"
+          address: 0x67
+          access: rw
+          reset_value: 0xC9
+          description: "This register is configuration register 0 for DAC channel 1A."
+          width_bits: 8
+          fields:
+        - name: "DAC_CH1A_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 201
+          description: "Channel 1A digital volume control. 3d to 203d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_SET_TO_27_DB", description: "Digital Volume Control set to +27 dB" }
+        - name: "DAC_CH1A_CFG1"
+          address: 0x68
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 1 for DAC channel 1A."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "DAC_CH1A_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "DAC channel 1A fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 14, name: "FINE_GAIN_IS_SET_TO_06_DB", description: "Fine gain is set to 0.6 dB" }
+        - name: "DAC_CH1B_CFG0"
+          address: 0x69
+          access: rw
+          reset_value: 0xC9
+          description: "This register is configuration register 0 for DAC channel 1B."
+          width_bits: 8
+          fields:
+        - name: "DAC_CH1B_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 201
+          description: "Channel 1B digital volume control. 3d to 203d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_SET_TO_27_DB", description: "Digital Volume Control set to +27 dB" }
+        - name: "DAC_CH1B_CFG1"
+          address: 0x6A
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 1 for DAC channel 1B."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "DAC_CH1B_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "DAC channel 1B fine gain calibration."
+          enums:
+          - { value: 0, name: "MINUS_0_8_DB", description: "Fine gain is set to -0.8 dB" }
+          - { value: 8, name: "ZERO_DB", description: "Fine gain is set to 0 dB" }
+          - { value: 15, name: "PLUS_0_7_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "OUT2x_CFG0"
+          address: 0x6B
+          access: rw
+          reset_value: 0x20
+          description: "Configuration register 0 for Channel OUT2x."
+          width_bits: 8
+          reserved_bits: "0"
+          fields:
+        - name: "OUT2x_SRC"
+          bit_range: "7:5"
+          access: rw
+          reset_value: 1
+          description: "OUT2x Source Configuration."
+          enums:
+          - { value: 0, name: "RESERVED", description: "Reserved; Don't use" }
+          - { value: 1, name: "DAC_SIGNAL_CHAIN", description: "Input from DAC signal chain" }
+          - { value: 2, name: "ANALOG_BYPASS", description: "Input from Analog bypass path" }
+          - { value: 3, name: "DAC_AND_BYPASS", description: "Input from both DAC signal chain and Analog bypass path" }
+          - { value: 4, name: "INDEPENDENT_DAC_OUT2P", description: "Independent input (DAC -> OUT2P, IN2P -> OUT2M)" }
+          - { value: 5, name: "INDEPENDENT_DAC_OUT2M", description: "Independent input (IN2M -> OUT2P, DAC -> OUT2M)" }
+          - { value: 6, name: "RESERVED_6", description: "Reserved; Don't use" }
+          - { value: 7, name: "RESERVED_7", description: "Reserved; Don't use" }
+        - name: "OUT2x_CFG"
+          bit_range: "4:2"
+          access: rw
+          reset_value: 0
+          description: "OUT2x DAC / Analog Bypass Routing Configuration."
+          enums:
+          - { value: 0, name: "DIFFERENTIAL", description: "Differential output" }
+          - { value: 1, name: "STEREO_SE", description: "Stereo single-ended" }
+          - { value: 2, name: "MONO_SE_OUT2P", description: "Mono single-ended at OUT2P" }
+          - { value: 3, name: "MONO_SE_OUT2M", description: "Mono single-ended at OUT2M" }
+          - { value: 4, name: "PSEUDO_DIFF_OUT2M_VCOM", description: "Pseudo differential with OUT2M as VCOM" }
+          - { value: 5, name: "PSEUDO_DIFF_EXT_SENSE", description: "Pseudo differential with external sensing" }
+          - { value: 6, name: "PSEUDO_DIFF_OUT2P_VCOM", description: "Pseudo differential with OUT2P as VCOM" }
+          - { value: 7, name: "RESERVED", description: "Reserved; Don't use" }
+        - name: "OUT2x_VCOM"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "Channel OUT2x VCOM configuration."
+          enums:
+          - { value: 0, name: "VREF_0_6", description: "0.6 * Vref" }
+          - { value: 1, name: "AVDD_BY_2", description: "AVDD by 2" }
+        - name: "OUT2x_CFG1"
+          address: 0x6C
+          access: rw
+          reset_value: 0x20
+          description: "Configuration register 1 for Channel OUT2x."
+          width_bits: 8
+          fields:
+        - name: "OUT2P_DRIVE"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 0
+          description: "Channel OUT2P drive configuration."
+          enums:
+          - { value: 0, name: "LINE_OUT_300OHM", description: "Line out driver with minimum 300 ohm SE impedance" }
+          - { value: 1, name: "HEADPHONE_16OHM", description: "Headphone driver with minimum 16 ohm SE impedance" }
+          - { value: 2, name: "DRIVE_4OHM", description: "To drive minimum of 4 ohm SE impedance" }
+          - { value: 3, name: "HIGH_DR_SNR_FD", description: "For higher DR/SNR for FD receiver loads" }
+        - name: "OUT2P_LVL_CTRL"
+          bit_range: "5:3"
+          access: rw
+          reset_value: 4
+          description: "Channel OUT2P level control configuration."
+          enums:
+          - { value: 0, name: "RESERVED_0", description: "Reserved; Don't use" }
+          - { value: 1, name: "RESERVED_1", description: "Reserved; Don't use" }
+          - { value: 2, name: "PLUS_12DB", description: "12 dB (bypass only mode)" }
+          - { value: 3, name: "PLUS_6DB", description: "6 dB (bypass or mix mode)" }
+          - { value: 4, name: "ZERO_DB", description: "0 dB" }
+          - { value: 5, name: "MINUS_6DB", description: "-6 dB (bypass or mix mode)" }
+          - { value: 6, name: "MINUS_12DB", description: "-12 dB (bypass or mix mode)" }
+          - { value: 7, name: "RESERVED_7", description: "Reserved; Don't use" }
+        - name: "AIN2M_BYP_IMP"
+          bit_range: "2"
+          access: rw
+          reset_value: 0
+          description: "AIN2M Analog Bypass input impedance."
+          enums:
+          - { value: 0, name: "IMP_4_4K", description: "4.4k ohm" }
+          - { value: 1, name: "IMP_20K", description: "20k ohm" }
+        - name: "AIN2x_BYP_CFG"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "IN2x Analog Bypass input config."
+          enums:
+          - { value: 0, name: "FD_PSEUDO_DIFF", description: "FD / Pseudo Diff" }
+          - { value: 1, name: "SE", description: "SE" }
+        - name: "DAC_CH2_BW_MODE"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "DAC Channel 2 band-width selection."
+          enums:
+          - { value: 0, name: "AUDIO_BW_24KHZ", description: "audio band-width (24 kHz mode)" }
+          - { value: 1, name: "WIDE_BW_96KHZ", description: "wide band-width (96 kHz mode)" }
+        - name: "OUT2x_CFG2"
+          address: 0x6D
+          access: rw
+          reset_value: 0x20
+          description: "Configuration register 2 for Channel OUT2x."
+          width_bits: 8
+          reserved_bits: "1"
+          fields:
+        - name: "OUT2M_DRIVE"
+          bit_range: "7:6"
+          access: rw
+          reset_value: 0
+          description: "Channel OUT2M drive configuration."
+          enums:
+          - { value: 0, name: "LINE_OUT_300OHM", description: "Line out driver with minimum 300 ohm SE impedance" }
+          - { value: 1, name: "HEADPHONE_16OHM", description: "Headphone driver with minimum 16 ohm SE impedance" }
+          - { value: 2, name: "DRIVE_4OHM", description: "To drive minimum of 4 ohm SE impedance" }
+          - { value: 3, name: "HIGH_DR_SNR_FD", description: "For higher DR/SNR for FD receiver loads" }
+        - name: "OUT2M_LVL_CTRL"
+          bit_range: "5:3"
+          access: rw
+          reset_value: 4
+          description: "Channel OUT2M level control configuration."
+          enums:
+          - { value: 0, name: "RESERVED_0", description: "Reserved; Don't use" }
+          - { value: 1, name: "RESERVED_1", description: "Reserved; Don't use" }
+          - { value: 2, name: "PLUS_12DB", description: "12 dB (bypass only mode)" }
+          - { value: 3, name: "PLUS_6DB", description: "6 dB (bypass or mix mode)" }
+          - { value: 4, name: "ZERO_DB", description: "0 dB" }
+          - { value: 5, name: "MINUS_6DB", description: "-6 dB (bypass or mix mode)" }
+          - { value: 6, name: "MINUS_12DB", description: "-12 dB (bypass or mix mode)" }
+          - { value: 7, name: "RESERVED_7", description: "Reserved; Don't use" }
+        - name: "AIN2P_BYP_IMP"
+          bit_range: "2"
+          access: rw
+          reset_value: 0
+          description: "AIN2P Analog Bypass input impedance."
+          enums:
+          - { value: 0, name: "IMP_4_4K", description: "4.4k ohm" }
+          - { value: 1, name: "IMP_20K", description: "20k ohm" }
+        - name: "DAC_CH2_CM_TOL"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "DAC Channel 2 input coupling (applicable for the analog input)."
+          enums:
+          - { value: 0, name: "AC_COUPLED", description: "AC-coupled input" }
+          - { value: 1, name: "AC_DC_COUPLED", description: "AC-coupled / DC-coupled input" }
+        - name: "DAC_CH2A_CFG0"
+          address: 0x6E
+          access: rw
+          reset_value: 0xC9
+          description: "This register is configuration register 0 for DAC channel 2A."
+          width_bits: 8
+          fields:
+        - name: "DAC_CH2A_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 201
+          description: "Channel 2A digital volume control. 3d to 203d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_SET_TO_27_DB", description: "Digital Volume Control set to +27 dB" }
+        - name: "DAC_CH2A_CFG1"
+          address: 0x6F
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 1 for DAC channel 2A."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "DAC_CH2A_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "DAC channel 2A fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 15, name: "FINE_GAIN_IS_SET_TO_07_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "DAC_CH2B_CFG0"
+          address: 0x70
+          access: rw
+          reset_value: 0xC9
+          description: "This register is configuration register 0 for DAC channel 2B."
+          width_bits: 8
+          fields:
+        - name: "DAC_CH2B_DVOL"
+          bit_range: "7:0"
+          access: rw
+          reset_value: 201
+          description: "Channel 2B digital volume control. 3d to 203d to"
+          enums:
+          - { value: 255, name: "DIGITAL_VOLUME_CONTROL_SET_TO_27_DB", description: "Digital Volume Control set to +27 dB" }
+        - name: "DAC_CH2B_CFG1"
+          address: 0x71
+          access: rw
+          reset_value: 0x80
+          description: "This register is configuration register 1 for DAC channel 2B."
+          width_bits: 8
+          reserved_bits: "3:0"
+          fields:
+        - name: "DAC_CH2B_FGAIN"
+          bit_range: "7:4"
+          access: rw
+          reset_value: 8
+          description: "DAC channel 2B fine gain calibration. 3d to 10d to"
+          enums:
+          - { value: 15, name: "FINE_GAIN_IS_SET_TO_07_DB", description: "Fine gain is set to 0.7 dB" }
+        - name: "DSP_CFG0"
+          address: 0x72
+          access: rw
+          reset_value: 0x18
+          description: "This register is the digital signal processor (DSP) configuration register 0."
+          width_bits: 8
+          reserved_bits: "1, 7:6"
+          fields:
+        - name: "ADC_DSP_HPF_SEL"
+          bit_range: "5:4"
+          access: rw
+          reset_value: 1
+          description: "ADC channel high-pass filter (HPF) selection. coefficient values in P10_R120-127 and P11_R8-11 set as the all pass filter selected selected"
+          enums:
+          - { value: 3, name: "HPF_WITH_A_CUTOFF_OF_0002_X_FS_96_HZ_AT_", description: "HPF with a cutoff of 0.002 x fS (96 Hz at fS = 48 kHz) is selected" }
+        - name: "ADC_DSP_BQ_CFG"
+          bit_range: "3:2"
+          access: rw
+          reset_value: 2
+          description: "Number of biquads per ADC channel configuration."
+        - name: "ADC_DSP_DVOL_GANG"
+          bit_range: "0"
+          access: rw
+          description: "DVOL control ganged across ADC channels. in the ADC_CHx_DVOL bits (ADC_CH1_DVOL) irrespective of whether channel 1 is turned on or not"
+        - name: "DSP_CFG1"
+          address: 0x73
+          access: rw
+          reset_value: 0x18
+          description: "This register is the digital signal processor (DSP) configuration register 0."
+          width_bits: 8
+          reserved_bits: "1, 7:6"
+          fields:
+        - name: "DAC_DSP_HPF_SEL"
+          bit_range: "5:4"
+          access: rw
+          reset_value: 1
+          description: "DAC channel high-pass filter (HPF) selection. coefficient values in P17_R120-127 and P18_R8-11 set as the all pass filter selected selected"
+          enums:
+          - { value: 3, name: "HPF_WITH_A_CUTOFF_OF_0002_X_FS_96_HZ_AT_", description: "HPF with a cutoff of 0.002 x fS (96 Hz at fS = 48 kHz) is selected" }
+        - name: "DAC_DSP_BQ_CFG"
+          bit_range: "3:2"
+          access: rw
+          reset_value: 2
+          description: "Number of biquads per DAC channel configuration."
+        - name: "DAC_DSP_DVOL_GANG"
+          bit_range: "0"
+          access: rw
+          description: "DVOL control ganged across DAC channels. programmed in the DAC_CHx_DVOL bits (DAC_CH1_DVOL) irrespective of whether channel 1 is turned on or not"
+        - name: "CH_EN"
+          address: 0x76
+          access: rw
+          reset_value: 0xCC
+          description: "This register is the channel enable configuration register."
+          width_bits: 8
+          fields:
+        - name: "IN_CH1_EN"
+          bit_range: "7"
+          access: rw
+          reset_value: 1
+          description: "Input channel 1 enable setting."
+          enums:
+          - { value: 1, name: "INPUT_CHANNEL_1_IS_ENABLED", description: "Input channel 1 is enabled" }
+        - name: "IN_CH2_EN"
+          bit_range: "6"
+          access: rw
+          reset_value: 1
+          description: "Input channel 2 enable setting."
+          enums:
+          - { value: 1, name: "INPUT_CHANNEL_2_IS_ENABLED", description: "Input channel 2 is enabled" }
+        - name: "IN_CH3_EN"
+          bit_range: "5"
+          access: rw
+          reset_value: 0
+          description: "Input channel 3 enable setting."
+          enums:
+          - { value: 1, name: "INPUT_CHANNEL_3_IS_ENABLED", description: "Input channel 3 is enabled" }
+        - name: "IN_CH4_EN"
+          bit_range: "4"
+          access: rw
+          reset_value: 0
+          description: "Input channel 4 enable setting."
+          enums:
+          - { value: 1, name: "INPUT_CHANNEL_4_IS_ENABLED", description: "Input channel 4 is enabled" }
+        - name: "OUT_CH1_EN"
+          bit_range: "3"
+          access: rw
+          reset_value: 1
+          description: "Output channel 1 enable setting."
+          enums:
+          - { value: 1, name: "OUTPUT_CHANNEL_1_IS_ENABLED", description: "Output channel 1 is enabled" }
+        - name: "OUT_CH2_EN"
+          bit_range: "2"
+          access: rw
+          reset_value: 1
+          description: "Output channel 2 enable setting."
+          enums:
+          - { value: 1, name: "OUTPUT_CHANNEL_2_IS_ENABLED", description: "Output channel 2 is enabled" }
+        - name: "OUT_CH3_EN"
+          bit_range: "1"
+          access: rw
+          reset_value: 0
+          description: "Output channel 3 enable setting."
+          enums:
+          - { value: 1, name: "OUTPUT_CHANNEL_3_IS_ENABLED", description: "Output channel 3 is enabled" }
+        - name: "OUT_CH4_EN"
+          bit_range: "0"
+          access: rw
+          reset_value: 0
+          description: "Output channel 4 enable setting."
+          enums:
+          - { value: 1, name: "OUTPUT_CHANNEL_4_IS_ENABLED", description: "Output channel 4 is enabled" }
+        - name: "DYN_PUPD_CFG"
+          address: 0x77
+          access: rw
+          reset_value: 0x00
+          description: "This register is the power-up configuration register."
+          width_bits: 8
+          reserved_bits: "3:2"
+          fields:
+        - name: "ADC_DYN_PUPD_EN"
+          bit_range: "7"
+          access: rw
+          description: "Dynamic channel power-up, power-down enable for record path. recording is on channel recording is on"
+        - name: "ADC_DYN_MAXCH_SEL"
+          bit_range: "6"
+          access: rw
+          description: "Dynamic mode maximum channel select configuration for record path. power-up, power-down feature enabled up, power-down feature enabled"
+        - name: "DAC_DYN_PUPD_EN"
+          bit_range: "5"
+          access: rw
+          description: "Dynamic channel power-up, power-down enable for playback path. playback is on channel playback is on"
+        - name: "DAC_DYN_MAXCH_SEL"
+          bit_range: "4"
+          access: rw
+          description: "Dynamic mode maximum channel select configuration for playback path. power-up, power-down feature enabled up, power-down feature enabled"
+        - name: "ADC_CH_SWAP"
+          bit_range: "1"
+          access: rw
+          description: "ADC channel swap enable configuration."
+          enums:
+          - { value: 1, name: "ADC_CHANNEL_1_AND_2_ARE_SWAPPED", description: "ADC channel 1 and 2 are swapped" }
+        - name: "DAC_CH_SWAP"
+          bit_range: "0"
+          access: rw
+          description: "DAC channel swap enable configuration."
+          enums:
+          - { value: 1, name: "DAC_CHANNEL_1_AND_2_ARE_SWAPPED", description: "DAC channel 1 and 2 are swapped" }
+        - name: "PWR_CFG"
+          address: 0x78
+          access: rw
+          reset_value: 0x00
+          description: "This register is the power-up configuration register."
+          width_bits: 8
+          reserved_bits: "0"
+          fields:
+        - name: "ADC_PDZ"
+          bit_range: "7"
+          access: rw
+          description: "Power control for ADC and PDM channels."
+          enums:
+          - { value: 1, name: "POWER_UP_ALL_ENABLED_ADC_AND_PDM_CHANNEL", description: "Power up all enabled ADC and PDM channels" }
+        - name: "DAC_PDZ"
+          bit_range: "6"
+          access: rw
+          description: "Power control for DAC channels."
+          enums:
+          - { value: 1, name: "POWER_UP_ALL_ENABLED_DAC_CHANNELS", description: "Power up all enabled DAC channels" }
+        - name: "MICBIAS_PDZ"
+          bit_range: "5"
+          access: rw
+          description: "Power control for MICBIAS."
+          enums:
+          - { value: 1, name: "POWER_UP_MICBIAS", description: "Power up MICBIAS" }
+        - name: "VREF_PDZ"
+          bit_range: "4"
+          access: rw
+          description: "VREF Power Down (Active Low)"
+          enums:
+          - { value: 1, name: "POWER_UP_VREF", description: "Power up VREF" }
+        - name: "UAD_EN"
+          bit_range: "3"
+          access: rw
+          description: "Enable ultrasound activity detection (UAD) algorithm."
+          enums:
+          - { value: 1, name: "UAD_IS_ENABLED", description: "UAD is enabled" }
+        - name: "VAD_EN"
+          bit_range: "2"
+          access: rw
+          description: "Enable voice activity detection (VAD) algorithm."
+          enums:
+          - { value: 1, name: "VAD_IS_ENABLED", description: "VAD is enabled" }
+        - name: "UAG_EN"
+          bit_range: "1"
+          access: rw
+          description: "Enable ultrasound activity detection (UAG) algorithm."
+          enums:
+          - { value: 1, name: "UAG_IS_ENABLED", description: "UAG is enabled" }
+        - name: "DEV_STS0"
+          address: 0x79
+          access: rw
+          reset_value: 0x00
+          description: "This register is the device status value register 0."
+          width_bits: 8
+          fields:
+        - name: "IN_CH1_STATUS"
+          bit_range: "7"
+          access: r
+          description: "ADC or PDM channel 1 power status."
+          enums:
+          - { value: 1, name: "ADC_OR_PDM_CHANNEL_IS_POWERED_UP", description: "ADC or PDM channel is powered up" }
+        - name: "IN_CH2_STATUS"
+          bit_range: "6"
+          access: r
+          description: "ADC or PDM channel 2 power status."
+          enums:
+          - { value: 1, name: "ADC_OR_PDM_CHANNEL_IS_POWERED_UP", description: "ADC or PDM channel is powered up" }
+        - name: "IN_CH3_STATUS"
+          bit_range: "5"
+          access: r
+          description: "ADC or PDM channel 1 power status."
+          enums:
+          - { value: 1, name: "ADC_OR_PDM_CHANNEL_IS_POWERED_UP", description: "ADC or PDM channel is powered up" }
+        - name: "IN_CH4_STATUS"
+          bit_range: "4"
+          access: r
+          description: "ADC or PDM channel 2 power status."
+          enums:
+          - { value: 1, name: "ADC_OR_PDM_CHANNEL_IS_POWERED_UP", description: "ADC or PDM channel is powered up" }
+        - name: "OUT_CH1_STATUS"
+          bit_range: "3"
+          access: r
+          description: "DAC channel 1 power status."
+          enums:
+          - { value: 1, name: "DAC_CHANNEL_IS_POWERED_UP", description: "DAC channel is powered up" }
+        - name: "OUT_CH2_STATUS"
+          bit_range: "2"
+          access: r
+          description: "DAC channel 2 power status."
+          enums:
+          - { value: 1, name: "DAC_CHANNEL_IS_POWERED_UP", description: "DAC channel is powered up" }
+        - name: "OUT_CH3_STATUS"
+          bit_range: "1"
+          access: r
+          description: "DAC channel 3 power status."
+          enums:
+          - { value: 1, name: "DAC_CHANNEL_IS_POWERED_UP", description: "DAC channel is powered up" }
+        - name: "OUT_CH4_STATUS"
+          bit_range: "0"
+          access: r
+          description: "DAC channel 4 power status."
+          enums:
+          - { value: 1, name: "DAC_CHANNEL_IS_POWERED_UP", description: "DAC channel is powered up" }
+        - name: "DEV_STS1"
+          address: 0x7A
+          access: rw
+          reset_value: 0x80
+          description: "This register is the device status value register 1."
+          width_bits: 8
+          fields:
+        - name: "MODE_STS"
+          bit_range: "7:5"
+          access: r
+          reset_value: 4
+          description: "Device mode status. 0- turned off channel turned on"
+        - name: "PLL_STS"
+          bit_range: "4"
+          access: r
+          reset_value: 0
+          description: "PLL status."
+          enums:
+          - { value: 1, name: "PLL_IS_ENABLED", description: "PLL is enabled" }
+        - name: "MICBIAS_STS"
+          bit_range: "3"
+          access: r
+          reset_value: 0
+          description: "MICBIAS status."
+          enums:
+          - { value: 1, name: "MICBIAS_IS_ENABLED", description: "MICBIAS is enabled" }
+        - name: "BOOST_STS"
+          bit_range: "2"
+          access: r
+          reset_value: 0
+          description: "Boost status."
+          enums:
+          - { value: 1, name: "BOOST_IS_ENABLED", description: "Boost is enabled" }
+        - name: "CHx_PD_FLT_STS"
+          bit_range: "1"
+          access: r
+          reset_value: 0
+          description: "Status for PD on INxx Analog inputs faults inputs INxx inputs INxx"
+        - name: "ALL_CHx_PD_FLT_STS"
+          bit_range: "0"
+          access: r
+          reset_value: 0
+          description: "Status for PD on Micbias faults Micbias Micbias"
+        - name: "I2C_CKSUM"
+          address: 0x7E
+          access: rw
+          reset_value: 0x00
+          description: "This register returns the I2C transactions checksum value."
+          width_bits: 8
+          fields:
+        - name: "I2C_CKSUM"
+          bit_range: "7:0"
+          access: rw
+          description: "These bits return the I2C transactions checksum value. Writing to this register resets the checksum to the written value. This register is updated on writes to other registers on all pages."

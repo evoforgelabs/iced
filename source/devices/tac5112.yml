@@ -1,0 +1,133 @@
+# TAC5112 ICED Descriptor
+# Texas Instruments Standard Stereo Audio ADC
+# Modular v0.2.0 - Extends TAC5xxx family base
+iced_version: "0.2.0"
+
+extends:
+  - "../families/tac5xxx/base.yml"
+  - "../families/tac5xxx/adc_stereo.yml"
+  - "../families/tac5xxx/board_requirements.yml"
+
+parameters:
+  performance_tier: "standard"
+  adc_channels: 2
+  dac_channels: 0
+
+device:
+  metadata:
+    part_number: "TAC5112"
+    vendor: "Texas Instruments"
+    variant: "ADC-Only"
+    datasheet_reference:
+      document_id: "SLASF24"
+      revision: "January 2025"
+      url: "https://www.ti.com/lit/ds/symlink/tac5112.pdf"
+
+  classification:
+    category: "AUDIO_ADC"
+    sub_category: "ADC_STEREO"
+
+pins:
+  total_count: 24
+  package_type: "VQFN-24"
+  pin_mapping:
+    - { pin: 1, signal: "DREG", type: "POWER", description: "Digital regulator output 1.0V" }
+    - { pin: 2, signal: "BCLK", type: "DIGITAL", description: "Bit clock I/O", direction: "BIDIR" }
+    - { pin: 3, signal: "FSYNC", type: "DIGITAL", description: "Frame sync I/O", direction: "BIDIR" }
+    - { pin: 4, signal: "DOUT", type: "DIGITAL", description: "ADC data output", direction: "OUTPUT" }
+    - { pin: 5, signal: "NC", type: "NC", description: "No connection (no DAC)" }
+    - { pin: 6, signal: "IOVDD", type: "POWER", description: "Digital I/O supply" }
+    - { pin: 7, signal: "GPIO1", type: "DIGITAL", description: "GPIO/IRQ", direction: "BIDIR" }
+    - { pin: 8, signal: "GPIO2", type: "DIGITAL", description: "GPIO/MCLK", direction: "BIDIR" }
+    - { pin: 9, signal: "SCL_SCLK", type: "DIGITAL", description: "I2C clock / SPI clock", direction: "INPUT" }
+    - { pin: 10, signal: "SDA_PICO", type: "DIGITAL", description: "I2C data / SPI MOSI", direction: "BIDIR" }
+    - { pin: 11, signal: "GPO1_SS", type: "DIGITAL", description: "GPO / SPI SS", direction: "INPUT" }
+    - { pin: 12, signal: "GPI1_POCI", type: "DIGITAL", description: "GPI / SPI MISO", direction: "BIDIR" }
+    - { pin: 13, signal: "ADDR", type: "DIGITAL", description: "I2C address select", direction: "INPUT" }
+    - { pin: 14, signal: "AVDD", type: "POWER", description: "Analog supply 1.8V/3.3V" }
+    - { pin: 15, signal: "IN1P", type: "ANALOG", description: "ADC Ch1 positive input" }
+    - { pin: 16, signal: "IN1M", type: "ANALOG", description: "ADC Ch1 negative input" }
+    - { pin: 17, signal: "IN2P", type: "ANALOG", description: "ADC Ch2 positive input" }
+    - { pin: 18, signal: "IN2M", type: "ANALOG", description: "ADC Ch2 negative input" }
+    - { pin: 19, signal: "MICBIAS", type: "ANALOG", description: "Microphone bias output" }
+    - { pin: 20, signal: "VREF", type: "ANALOG", description: "Voltage reference output" }
+    - { pin: 21, signal: "NC", type: "NC", description: "No connection" }
+    - { pin: 22, signal: "NC", type: "NC", description: "No connection" }
+    - { pin: 23, signal: "NC", type: "NC", description: "No connection" }
+    - { pin: 24, signal: "NC", type: "NC", description: "No connection" }
+
+functional_blocks:
+  - id: "pll"
+    name: "Phase-Locked Loop"
+    type: "pll"
+    specifications:
+      - parameter: "input_frequency"
+        max: 50000000
+        unit: "Hz"
+
+specifications:
+  electrical:
+    adc:
+      - parameter: "dynamic_range"
+        typ: 105
+        unit: "dB"
+        condition: "performance_tier == 'standard'"
+      - parameter: "snr"
+        typ: 105
+        unit: "dB"
+        condition: "performance_tier == 'standard'"
+      - parameter: "thd_n"
+        typ: -95
+        unit: "dB"
+        condition: "performance_tier == 'standard'"
+
+sequences:
+  - id: "power_up"
+    name: "Standard Power-Up"
+    type: "power_up"
+    description: "Initialize device with VREF quick-charge and wait for stabilization."
+    steps:
+      - type: "wait"
+        description: "Initial power stabilization"
+        duration_ms: 10
+
+      - type: "write"
+        description: "Exit sleep mode and enable VREF quick-charge"
+        register: "DEV_MISC_CFG"
+        value: 0x39 # SLEEP_ENZ=1, SLEEP_EXIT_VREF_EN=1, VREF_QCHG=11 (100ms)
+
+      - type: "poll"
+        description: "Wait for VREF quick-charge to complete (estimated 100ms)"
+        duration_ms: 120
+        interval_ms: 10
+        timeout_ms: 200
+        # No status bit in AVDD_IOVDD_STS for VREF ready, 
+        # but we use poll to check a register that is only 
+        # stable after internal LDOs are up.
+        register: "AVDD_IOVDD_STS"
+        mask: 0xC0 # Check AVDD_MODE_STS and IOVDD_IO_MODE_STS
+        expected: 0x00 # 0=3.3V mode detected (typical lab setup)
+
+      - type: "write"
+        description: "Enable ADC channels"
+        register: "CH_EN"
+        value: 0xC0 # IN_CH1_EN=1, IN_CH2_EN=1
+
+      - type: "wait"
+        description: "Wait for ADC settling"
+        duration_ms: 50
+
+constraints:
+  - id: "power_sequence"
+    type: "power_sequence"
+    description: "AVDD must be applied before or simultaneously with IOVDD"
+    severity: "error"
+    rule: "avdd.rise_time <= iovdd.rise_time"
+
+  - id: "vref_settling"
+    type: "timing"
+    description: "Wait 50ms after VREF enable before enabling ADC"
+    severity: "error"
+    after_event: "DEV_MISC_CFG.SLEEP_ENZ = 1"
+    before_event: "CH_EN.IN_CHx_EN = 1"
+    min_delay_ms: 50

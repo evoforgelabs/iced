@@ -1,129 +1,509 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://evoware.io/schemas/iced/v0.1.2",
-  "title": "ICED - IC Evaluation Configuration & Description",
-  "description": "Domain-Specific Language for IC evaluation and configuration",
-  "version": "0.1.2",
+  "title": "IcedDescriptor",
   "type": "object",
   "required": [
-    "iced_version",
-    "device"
+    "device",
+    "iced_version"
   ],
   "properties": {
+    "constraints": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Constraint"
+      }
+    },
+    "device": {
+      "$ref": "#/definitions/DeviceInfo"
+    },
+    "features": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Feature"
+      }
+    },
+    "functional_blocks": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FunctionalBlock"
+      }
+    },
     "iced_version": {
-      "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "ICED specification version (e.g., 0.1.2)"
+      "type": "string"
     },
     "imports": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string"
       }
     },
-    "device": {
-      "type": "object",
-      "required": [
-        "metadata",
-        "classification"
-      ],
-      "properties": {
-        "metadata": {
-          "$ref": "#/definitions/metadata"
-        },
-        "classification": {
-          "$ref": "#/definitions/classification"
-        },
-        "template_instantiation": {
-          "$ref": "#/definitions/template_instantiation"
-        }
-      }
-    },
     "interfaces": {
+      "default": [],
       "type": "array",
       "items": {
-        "$ref": "#/definitions/interface"
+        "$ref": "#/definitions/Interface"
       }
     },
     "pins": {
-      "$ref": "#/definitions/pins"
-    },
-    "register_map": {
-      "$ref": "#/definitions/register_map"
-    },
-    "functional_blocks": {
-      "type": "array",
-      "items": {
-        "$ref": "#/definitions/functional_block"
-      }
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/PinDefinition"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "power_management": {
-      "$ref": "#/definitions/power_management"
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/PowerManagement"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "register_map": {
+      "default": null,
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RegisterMap"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "sequences": {
+      "default": [],
       "type": "array",
       "items": {
-        "$ref": "#/definitions/sequence"
-      }
-    },
-    "constraints": {
-      "type": "array",
-      "items": {
-        "$ref": "#/definitions/constraint"
+        "$ref": "#/definitions/Sequence"
       }
     }
   },
   "definitions": {
-    "metadata": {
+    "AccessMode": {
+      "type": "string",
+      "enum": [
+        "R",
+        "W",
+        "RW",
+        "RC",
+        "RS",
+        "WC",
+        "WS",
+        "RW1C",
+        "RW1S",
+        "W1C",
+        "W1S",
+        "RO",
+        "WO"
+      ]
+    },
+    "AddressRange": {
+      "description": "Defines expected contiguous address range for a block",
       "type": "object",
       "required": [
-        "part_number",
-        "vendor"
+        "end",
+        "start"
       ],
       "properties": {
-        "part_number": {
-          "type": "string"
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
         },
-        "vendor": {
-          "type": "string"
-        },
-        "family": {
-          "type": "string"
-        },
-        "datasheet_reference": {
-          "type": "object"
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
         }
       }
     },
-    "classification": {
+    "Classification": {
       "type": "object",
+      "required": [
+        "category",
+        "sub_category"
+      ],
       "properties": {
+        "application_domain": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "category": {
           "type": "string"
         },
         "sub_category": {
           "type": "string"
-        },
-        "application_domain": {
+        }
+      }
+    },
+    "Compatibility": {
+      "type": "object",
+      "properties": {
+        "drop_in_upgrade_from": {
+          "default": [],
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        "pin_to_pin_with": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "register_compatible": {
+          "default": false,
+          "type": "boolean"
         }
       }
     },
-    "template_instantiation": {
+    "Constraint": {
       "type": "object",
+      "required": [
+        "constraint_id"
+      ],
       "properties": {
-        "base_template": {
+        "constraint_id": {
           "type": "string"
         },
-        "parameters": {
-          "type": "object"
+        "constraint_type": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "DatasheetReference": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pages_total": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "revision": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
-    "interface": {
+    "DeviceInfo": {
+      "type": "object",
+      "required": [
+        "classification",
+        "metadata"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/definitions/Classification"
+        },
+        "compatibility": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Compatibility"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "$ref": "#/definitions/Metadata"
+        },
+        "template_instantiation": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TemplateInstantiation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Dimensions": {
+      "type": "object",
+      "properties": {
+        "height_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "length_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "width_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        }
+      }
+    },
+    "Feature": {
+      "type": "object",
+      "required": [
+        "feature_id"
+      ],
+      "properties": {
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feature_id": {
+          "type": "string"
+        },
+        "feature_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "Field": {
+      "type": "object",
+      "required": [
+        "access",
+        "bit_range",
+        "name"
+      ],
+      "properties": {
+        "access": {
+          "$ref": "#/definitions/AccessMode"
+        },
+        "bit_range": {
+          "type": "string"
+        },
+        "constraints": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enums": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FieldEnumeration"
+          }
+        },
+        "hw_access": {
+          "description": "Hardware access mode",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HwAccessType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modifiers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "onread": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OnReadBehavior"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onwrite": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OnWriteBehavior"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserved": {
+          "description": "Marks field as reserved (alternative to RESERVED modifier)",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reset_value": {
+          "default": 0,
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        }
+      }
+    },
+    "FieldEnumeration": {
+      "type": "object",
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "FunctionalBlock": {
+      "type": "object",
+      "required": [
+        "block_id"
+      ],
+      "properties": {
+        "block_id": {
+          "type": "string"
+        },
+        "block_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "block_type": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channels": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": true
+    },
+    "HwAccessType": {
+      "type": "string",
+      "enum": [
+        "R",
+        "W",
+        "RW",
+        "RO",
+        "WO",
+        "NA"
+      ]
+    },
+    "Interface": {
       "type": "object",
       "required": [
         "interface_id",
@@ -133,346 +513,698 @@
         "interface_id": {
           "type": "string"
         },
+        "interface_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "interface_type": {
           "type": "string"
         },
         "protocol_reference": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/InterfaceRole"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "InterfaceRole": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "Metadata": {
+      "type": "object",
+      "required": [
+        "part_number",
+        "vendor"
+      ],
+      "properties": {
+        "datasheet_reference": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DatasheetReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "family": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ordering_information": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "package": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Package"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "part_number": {
+          "type": "string"
+        },
+        "variant": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "vendor_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "OnReadBehavior": {
+      "type": "string",
+      "enum": [
+        "CLEAR",
+        "SET",
+        "NONE"
+      ]
+    },
+    "OnWriteBehavior": {
+      "type": "string",
+      "enum": [
+        "CLEAR",
+        "SET",
+        "TOGGLE",
+        "SELF_CLEAR",
+        "NONE"
+      ]
+    },
+    "OverlaySelector": {
+      "description": "Specifies what controls overlay selection",
+      "type": "object",
+      "required": [
+        "register",
+        "value"
+      ],
+      "properties": {
+        "field": {
+          "description": "Field within register (optional)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "description": "Page where selector register is located (for disambiguation)",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "register": {
+          "description": "Register that controls overlay selection",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value that activates this overlay",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "Package": {
+      "type": "object",
+      "required": [
+        "pins",
+        "type"
+      ],
+      "properties": {
+        "dimensions": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pins": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "pitch_mm": {
+          "default": null,
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "thermal_pad": {
+          "default": false,
+          "type": "boolean"
+        },
+        "thermal_pad_connection": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
           "type": "string"
         }
       }
     },
-    "pins": {
+    "Pin": {
       "type": "object",
+      "required": [
+        "pin",
+        "signal",
+        "type"
+      ],
       "properties": {
-        "total_count": {
-          "type": "integer"
+        "alternate_function": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
+        "config_register": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "function": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pin": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "signal": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "PinDefinition": {
+      "type": "object",
+      "required": [
+        "package_type",
+        "total_count"
+      ],
+      "properties": {
         "package_type": {
           "type": "string"
         },
         "pin_groups": {
-          "type": "array"
-        }
-      }
-    },
-    "register_map": {
-      "type": "object",
-      "properties": {
-        "addressing": {
-          "type": "object",
-          "properties": {
-            "address_width_bits": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 64
-            },
-            "data_width_bits": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 64
-            },
-            "page_based": {
-              "type": "boolean"
-            },
-            "pages_total": {
-              "type": "integer"
-            },
-            "default_page": {
-              "type": "integer"
-            },
-            "access_method": {
-              "type": "string",
-              "enum": ["I2C", "SPI", "I2C_SPI", "I2C_PAGED", "I2C_DIRECT", "SPI_DIRECT", "CUSTOM"]
-            },
-            "byte_order": {
-              "type": "string",
-              "enum": ["little_endian", "big_endian", "LITTLE_ENDIAN", "BIG_ENDIAN"]
-            },
-            "bit_order": {
-              "type": "string",
-              "enum": ["lsb0", "msb0"]
-            },
-            "reserved_pages": {
-              "type": "string",
-              "description": "Pages that are intentionally unused (suppresses W011). Compact notation: '2, 4-7, 12-14'",
-              "pattern": "^(\\d+(-\\d+)?(,\\s*\\d+(-\\d+)?)*)?$"
-            }
-          }
+          "default": [],
+          "type": "array",
+          "items": true
         },
-        "page_select_register": {
-          "$ref": "#/definitions/register"
-        },
-        "address_blocks": {
+        "pin_mapping": {
+          "default": [],
           "type": "array",
           "items": {
-            "$ref": "#/definitions/address_block"
+            "$ref": "#/definitions/Pin"
+          }
+        },
+        "thermal_pad": {
+          "default": null
+        },
+        "total_count": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "PowerManagement": {
+      "type": "object",
+      "properties": {
+        "power_modes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerMode"
+          }
+        },
+        "supply_domains": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SupplyDomain"
           }
         }
       }
     },
-    "address_range": {
+    "PowerMode": {
       "type": "object",
-      "description": "Defines the expected contiguous address range for a block",
-      "required": ["start", "end"],
+      "required": [
+        "mode_name"
+      ],
       "properties": {
-        "start": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
-          ],
-          "description": "First address in the range (inclusive)"
+        "mode_name": {
+          "type": "string"
         },
-        "end": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
-          ],
-          "description": "Last address in the range (inclusive)"
+        "mode_type": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         }
-      }
+      },
+      "additionalProperties": true
     },
-    "overlay_selector": {
+    "Register": {
       "type": "object",
-      "description": "Specifies which register/field value activates this overlay interpretation",
-      "required": ["register", "value"],
+      "required": [
+        "access",
+        "address",
+        "name"
+      ],
       "properties": {
-        "register": {
-          "type": "string",
-          "description": "Name of register that controls overlay selection"
+        "access": {
+          "$ref": "#/definitions/AccessMode"
         },
-        "field": {
-          "type": "string",
-          "description": "Name of field within register (optional, defaults to whole register)"
-        },
-        "page": {
+        "address": {
           "type": "integer",
-          "description": "Page number where the selector register is located (for disambiguation when register names are not unique)"
+          "format": "uint32",
+          "minimum": 0.0
         },
-        "value": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
-          ],
-          "description": "Value that activates this overlay"
-        }
-      }
-    },
-    "address_block": {
-      "type": "object",
-      "required": ["name", "base_address"],
-      "properties": {
+        "constraints": {
+          "default": [],
+          "type": "array",
+          "items": true
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fields": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Field"
+          }
+        },
+        "modifiers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "name": {
           "type": "string"
         },
-        "page": {
-          "type": "integer"
-        },
-        "base_address": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
+        "reserved_bits": {
+          "description": "Reserved bits in compact notation (e.g., \"7:4,2,0\")",
+          "type": [
+            "string",
+            "null"
           ]
         },
-        "size_bytes": {
+        "reset_type": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ResetType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reset_value": {
+          "default": 0,
           "type": "integer",
-          "description": "Total size of address block in bytes"
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        }
+      }
+    },
+    "RegisterAddressing": {
+      "type": "object",
+      "properties": {
+        "access_method": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address_width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        },
+        "bit_order": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "byte_order": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_width_bits": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "minimum": 0.0
+        },
+        "default_page": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "page_based": {
+          "default": false,
+          "type": "boolean"
+        },
+        "pages_total": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "reserved_pages": {
+          "description": "Reserved pages that are intentionally unused (suppresses W011) Compact notation: \"2, 4-7, 12-14\"",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "RegisterBlock": {
+      "type": "object",
+      "required": [
+        "base_address",
+        "registers"
+      ],
+      "properties": {
+        "address_range": {
+          "description": "Expected contiguous address range for validation",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AddressRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base_address": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
         },
         "description": {
-          "type": "string"
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        "address_range": {
-          "$ref": "#/definitions/address_range",
-          "description": "Expected contiguous address range; linter uses this to validate coverage"
-        },
-        "reserved_addresses": {
-          "type": "string",
-          "description": "Addresses that are reserved/unused (suppresses E003). Compact notation: '0x01-0x07, 0x10, 0x20-0x2F'",
-          "pattern": "^(0x[0-9A-Fa-f]+(-0x[0-9A-Fa-f]+)?(,\\s*0x[0-9A-Fa-f]+(-0x[0-9A-Fa-f]+)?)*)?$"
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "overlay_group": {
-          "type": "string",
-          "description": "Groups address blocks that share the same physical address space. Blocks in the same overlay_group may have overlapping addresses.",
-          "pattern": "^[a-z][a-z0-9_]*$"
+          "description": "Groups address blocks sharing the same address space",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "overlay_selector": {
-          "$ref": "#/definitions/overlay_selector"
+          "description": "What controls this overlay's activation",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/OverlaySelector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
         },
         "registers": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/register"
+            "$ref": "#/definitions/Register"
           }
+        },
+        "reserved_addresses": {
+          "description": "Reserved addresses within address_range (suppresses gap warnings) Supports compact notation: \"0x01-0x07, 0x10, 0x20-0x2F\"",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size_bytes": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
         }
       }
     },
-    "register": {
+    "RegisterMap": {
       "type": "object",
-      "required": ["name", "address"],
       "properties": {
-        "name": {
-          "type": "string"
-        },
-        "address": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
-          ]
-        },
-        "width_bits": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 64,
-          "description": "Register width in bits (overrides default)"
-        },
-        "access": {
-          "type": "string",
-          "enum": ["R", "W", "RW", "RC", "RW1C", "RW1S", "W1C", "W1S", "RO", "WO"]
-        },
-        "reset_value": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
-          ]
-        },
-        "reset_type": {
-          "type": "string",
-          "enum": ["ASYNC", "SYNC", "POWER_ON"],
-          "description": "Type of reset for this register"
-        },
-        "description": {
-          "type": "string"
-        },
-        "modifiers": {
+        "address_blocks": {
+          "default": [],
           "type": "array",
           "items": {
-            "type": "string",
-            "enum": ["SELF_CLEARING", "VOLATILE", "RESERVED"]
+            "$ref": "#/definitions/RegisterBlock"
           }
         },
-        "reserved_bits": {
-          "type": "string",
-          "description": "Bits that are reserved (not used). Compact notation: '7:4,2,0' means bits 7,6,5,4,2,0",
-          "pattern": "^[0-9]+(:[0-9]+)?(,\\s*[0-9]+(:[0-9]+)?)*$"
-        },
-        "fields": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/field"
-          }
-        }
-      }
-    },
-    "field": {
-      "type": "object",
-      "required": ["name", "bit_range"],
-      "properties": {
-        "name": {
-          "type": "string"
-        },
-        "bit_range": {
-          "type": "string",
-          "pattern": "^[0-9]+(:[0-9]+)?$",
-          "description": "Bit range in format n or m:n (e.g., '7' or '7:0')"
-        },
-        "access": {
-          "type": "string",
-          "enum": ["R", "W", "RW", "RC", "RW1C", "RW1S", "W1C", "W1S", "RO", "WO"]
-        },
-        "hw_access": {
-          "type": "string",
-          "enum": ["R", "W", "RW", "RO", "WO", "NA"],
-          "description": "Hardware access mode (how hardware can access this field)"
-        },
-        "reset_value": {
-          "oneOf": [
-            {"type": "integer"},
-            {"type": "string"}
-          ]
-        },
-        "description": {
-          "type": "string"
-        },
-        "reserved": {
-          "type": "boolean",
-          "description": "Marks field as reserved (alternative to RESERVED modifier or naming convention)"
-        },
-        "onread": {
-          "type": "string",
-          "enum": ["CLEAR", "SET", "NONE"],
-          "description": "Behavior on read operation"
-        },
-        "onwrite": {
-          "type": "string",
-          "enum": ["CLEAR", "SET", "TOGGLE", "SELF_CLEAR", "NONE"],
-          "description": "Behavior on write operation"
-        },
-        "modifiers": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": ["SELF_CLEARING", "VOLATILE", "RESERVED", "STICKY"]
-          }
-        },
-        "enums": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "value": {"type": "integer"},
-              "name": {"type": "string"},
-              "description": {"type": "string"}
+        "addressing": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RegisterAddressing"
+            },
+            {
+              "type": "null"
             }
+          ]
+        }
+      }
+    },
+    "ResetType": {
+      "type": "string",
+      "enum": [
+        "ASYNC",
+        "SYNC",
+        "POWER_ON"
+      ]
+    },
+    "Sequence": {
+      "type": "object",
+      "required": [
+        "sequence_id",
+        "sequence_type"
+      ],
+      "properties": {
+        "prerequisites": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
           }
-        }
-      }
-    },
-    "functional_block": {
-      "type": "object",
-      "properties": {
-        "block_id": {
-          "type": "string"
         },
-        "block_type": {
-          "type": "string"
-        },
-        "specifications": {
-          "type": "array"
-        }
-      }
-    },
-    "power_management": {
-      "type": "object",
-      "properties": {
-        "supply_domains": {
-          "type": "array"
-        },
-        "power_modes": {
-          "type": "array"
-        }
-      }
-    },
-    "sequence": {
-      "type": "object",
-      "properties": {
         "sequence_id": {
           "type": "string"
+        },
+        "sequence_name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "sequence_type": {
           "type": "string"
         },
         "steps": {
-          "type": "array"
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SequenceStep"
+          }
         }
       }
     },
-    "constraint": {
+    "SequenceStep": {
       "type": "object",
+      "required": [
+        "action",
+        "step"
+      ],
       "properties": {
-        "constraint_id": {
+        "action": {
           "type": "string"
         },
-        "constraint_type": {
+        "step": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": true
+    },
+    "SupplyDomain": {
+      "type": "object",
+      "required": [
+        "domain_name"
+      ],
+      "properties": {
+        "domain_name": {
           "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "TemplateInstantiation": {
+      "type": "object",
+      "required": [
+        "base_template"
+      ],
+      "properties": {
+        "base_template": {
+          "type": "string"
+        },
+        "parameters": {
+          "default": {},
+          "type": "object",
+          "additionalProperties": true
+        },
+        "template_version": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     }

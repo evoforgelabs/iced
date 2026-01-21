@@ -1,0 +1,115 @@
+iced_version: "0.2.0"
+
+specifications:
+  absolute_maximum:
+    - parameter: "Supply voltage (AVDD)"
+      max: 3.9
+      unit: "V"
+    - parameter: "Supply voltage (IOVDD)"
+      max: 3.9
+      unit: "V"
+    - parameter: "Ground voltage differences (VSS to VSS)"
+      min: -0.3
+      max: 0.3
+      unit: "V"
+    - parameter: "Analog input pins voltage"
+      max: 5.656
+      unit: "V"
+    - parameter: "Digital input pins voltage"
+      max: "IOVDD + 0.3"
+      unit: "V"
+    - parameter: "Operating ambient temperature (TA)"
+      min: -40
+      max: 125
+      unit: "°C"
+    - parameter: "Junction temperature (TJ)"
+      max: 150
+      unit: "°C"
+
+  recommended_operating:
+    - parameter: "Analog Supply (AVDD 3.3V)"
+      min: 3.0
+      typ: 3.3
+      max: 3.6
+      unit: "V"
+    - parameter: "Analog Supply (AVDD 1.8V)"
+      min: 1.65
+      typ: 1.8
+      max: 1.95
+      unit: "V"
+    - parameter: "IO Supply (IOVDD 3.3V)"
+      min: 3.0
+      typ: 3.3
+      max: 3.6
+      unit: "V"
+    - parameter: "IO Supply (IOVDD 1.8V)"
+      min: 1.65
+      typ: 1.8
+      max: 1.95
+      unit: "V"
+    - parameter: "IO Supply (IOVDD 1.2V)"
+      min: 1.08
+      typ: 1.2
+      max: 1.32
+      unit: "V"
+    - parameter: "Ambient Temperature"
+      min: -40
+      max: 125
+      unit: "°C"
+
+  electrical:
+    adc:
+      - parameter: "Dynamic Range (A-weighted)"
+        typ: 119
+        unit: "dB"
+        condition: "Differential AC-coupled, 0dB gain"
+      - parameter: "THD+N"
+        typ: -98
+        unit: "dB"
+        condition: "Differential AC-coupled, -1dBFS, 0dB gain"
+      - parameter: "Input Full-Scale Voltage (Differential)"
+        typ: 2
+        unit: "VRMS"
+        condition: "AC-coupled or DC-coupled"
+      - parameter: "Input Impedance"
+        typ: 5.5
+        unit: "kΩ"
+        condition: "5kΩ Input Impedance Mode"
+    dac:
+      - parameter: "Dynamic Range (Line Out)"
+        typ: 120
+        unit: "dB"
+        condition: "Differential output, -60dBFS signal, AVDD=3.3V"
+      - parameter: "Dynamic Range (Headphone)"
+        typ: 118
+        unit: "dB"
+        condition: "Differential-output, Receiver load, -60dBFS signal, AVDD=3.3V"
+      - parameter: "THD+N (Line Out)"
+        typ: -104
+        unit: "dB"
+        condition: "Differential output, -1dBFS signal, AVDD=3.3V"
+      - parameter: "Output Power (Headphone)"
+        typ: 62.5
+        unit: "mW"
+        condition: "Single-ended/Pseudo-differential, RL=16Ω, THD+N<0.1%"
+    power:
+      - parameter: "Supply Current (AVDD) - Sleep Mode"
+        typ: 9
+        unit: "µA"
+        condition: "Software shutdown"
+      - parameter: "Supply Current (IOVDD) - Sleep Mode"
+        typ: 1
+        unit: "µA"
+        condition: "Software shutdown"
+      - parameter: "Supply Current (AVDD) - 2-Ch ADC"
+        typ: 8.6
+        unit: "mA"
+        condition: "MICBIAS off, PLL on, fS=48kHz, BCLK=512*fS"
+      - parameter: "Supply Current (AVDD) - 2-Ch DAC"
+        typ: 16
+        unit: "mA"
+        condition: "To Headphone, MICBIAS off, PLL off, fS=48kHz"
+      - parameter: "Total Supply Current (Active)"
+        typ: 28.5
+        unit: "mA"
+        condition: "Stereo ADC + Stereo DAC active, MICBIAS on, PLL on, fS=48kHz"

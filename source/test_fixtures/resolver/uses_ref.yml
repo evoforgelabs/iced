@@ -1,0 +1,10 @@
+iced_version: "0.2.0"
+
+device:
+  metadata:
+    part_number: "REF001"
+
+interfaces:
+  - $ref: "common_i2c.yml#/interfaces/0"
+    id: "i2c_control"
+    max_frequency_khz: 1000

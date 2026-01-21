@@ -1,0 +1,41 @@
+# Common SPI Target Interface Module
+# Reusable across any device that acts as an SPI target/slave
+iced_version: "0.2.0"
+
+# This is a module file - meant to be referenced via $ref
+# Example: $ref: "../../common/interfaces/spi_target.yml#/interface"
+
+interface:
+  type: "spi"
+  role: "target"
+  
+  # Default parameters - override via $ref merge
+  parameters:
+    mode: 0                 # SPI mode (0-3): CPOL | CPHA
+    max_frequency_mhz: 10
+    
+    # Data format
+    word_size_bits: 8
+    msb_first: true
+    
+    # Wire mode
+    wire_mode: "4-wire"     # "3-wire" or "4-wire"
+    
+    # Address/command format (for register access)
+    address_bits: 8
+    read_bit_position: null # e.g. 7 for "bit 7 = 1 for read"
+    read_bit_value: null    # e.g. 1 or 0
+    
+  pins: []                  # Override to specify SCLK/MOSI/MISO/CS pins
+  
+  # Timing specifications
+  timing:
+    t_css:                  # CS setup time
+      min: 10
+      unit: "ns"
+    t_csh:                  # CS hold time
+      min: 10
+      unit: "ns"
+    t_clk:                  # Clock period
+      min: null             # Derived from max_frequency_mhz
+      unit: "ns"

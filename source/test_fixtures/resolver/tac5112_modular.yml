@@ -1,0 +1,62 @@
+# TAC5112 ICED Descriptor (Modular v0.2.0)
+# Texas Instruments Standard Stereo Audio ADC
+# Uses extends to inherit from tac5xxx family base
+iced_version: "0.2.0"
+
+extends:
+  - "../../families/tac5xxx/base.yml"
+
+parameters:
+  performance_tier: "standard"
+  adc_channels: 2
+  dac_channels: 0
+
+device:
+  metadata:
+    part_number: "TAC5112"
+    variant: "ADC-Only"
+    datasheet_reference:
+      document_id: "SLASF24"
+      title: "TAC5112 High-Performance Stereo Audio ADC"
+      revision: "January 2025"
+      url: "https://www.ti.com/lit/ds/symlink/tac5112.pdf"
+
+  classification:
+    category: "AUDIO_ADC"
+    sub_category: "ADC_STEREO"
+
+  compatibility:
+    pin_to_pin_with:
+      - "TAC5212"
+      - "TAC5211"
+      - "TAC5111"
+    register_compatible: true
+
+interfaces:
+  $append:
+    - id: "pdm_mic"
+      name: "PDM Digital Microphone Interface"
+      type: "pdm"
+      role: "controller"
+      clock_frequency_mhz: 3.072
+      pins:
+        - signal: "PDMCLK"
+          pin: "PDMCLK_GPIO4"
+        - signal: "PDMDIN"
+          pin: "PDMDIN_GPIO3"
+
+specifications:
+  electrical:
+    adc:
+      - parameter: "dynamic_range"
+        typ: 105
+        unit: "dB"
+        condition: "A-weighted, 1 kHz"
+      - parameter: "snr"
+        typ: 105
+        unit: "dB"
+        condition: "A-weighted, 1 kHz"
+      - parameter: "thd_n"
+        typ: -95
+        unit: "dB"
+        condition: "1 kHz, -1 dBFS"

@@ -1,0 +1,44 @@
+# TAC5xxx Family - Complete Register Map
+# This file aggregates all page-specific register modules
+iced_version: "0.2.0"
+
+register_map:
+  addressing:
+    address_width_bits: 8
+    data_width_bits: 8
+    page_based: true
+    pages_total: 256
+    default_page: 0
+    access_method: "i2c_spi"
+    byte_order: "big_endian"
+
+  address_blocks:
+     # Page 0 - Device Control
+     - $ref: "registers/device_control.yml#/register_map/address_blocks/0"
+
+     # Page 1-3 - ASI Configuration
+     - $ref: "registers/asi_config.yml#/register_map/address_blocks/0"
+     - $ref: "registers/asi_config.yml#/register_map/address_blocks/1"
+
+     # Page 8-9 - ADC DSP Biquad Filters
+     - $ref: "registers/adc_dsp.yml#/register_map/address_blocks/0"
+     - $ref: "registers/adc_dsp.yml#/register_map/address_blocks/1"
+
+     # Page 11 - ADC HPF
+     - $ref: "registers/page11_adc_hpf.yml#/register_map/address_blocks/0"
+
+     # Page 15-18,26 - DAC DSP
+     - $ref: "registers/dac_dsp.yml#/register_map/address_blocks/0"
+     - $ref: "registers/dac_dsp.yml#/register_map/address_blocks/1"
+     - $ref: "registers/dac_dsp.yml#/register_map/address_blocks/2"
+     - $ref: "registers/dac_dsp.yml#/register_map/address_blocks/3"
+
+     # Page 17-19 - Mixer Coefficients
+     - $ref: "registers/mixers.yml#/register_map/address_blocks/0"
+     - $ref: "registers/mixers.yml#/register_map/address_blocks/1"
+     - $ref: "registers/mixers.yml#/register_map/address_blocks/2"
+
+     # Page 25-28 - Limiter and AGC
+     - $ref: "registers/page25_adc_limiter.yml#/register_map/address_blocks/0"
+     - $ref: "registers/page27_adc_agc1.yml#/register_map/address_blocks/0"
+     - $ref: "registers/page28_adc_agc2.yml#/register_map/address_blocks/0"

@@ -1,0 +1,52 @@
+# ADC DSP Biquad Filters
+# Consolidated from page8_adc_biquad1.yml and page9_adc_biquad2.yml
+# Source: tac5212_monolithic.bak.yml lines 4228-5691
+iced_version: "0.2.0"
+
+register_map:
+  address_blocks:
+    - name: "ADC Biquad Filters 1-6"
+      base_address: 0x00
+      page: 8
+      reserved_addresses: "0x01-0x07"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+      generator:
+        script: "../scripts/gen_tac5xxx_biquads.rhai"
+        arguments:
+          start_page: 8
+          filter_count: 6
+          channel_name: "ADC"
+          start_filter_idx: 1
+
+    - name: "ADC Biquad Filters 7-12"
+      base_address: 0x00
+      page: 9
+      reserved_addresses: "0x01-0x07"
+      registers:
+        - name: "PAGE_CFG"
+          address: 0x00
+          access: rw
+          reset_value: 0x00
+          description: "This register sets the page."
+          width_bits: 8
+      generator:
+        script: "../scripts/gen_tac5xxx_biquads.rhai"
+        arguments:
+          start_page: 9
+          filter_count: 6
+          channel_name: "ADC"
+          start_filter_idx: 7
+
+device:
+  metadata:
+    part_number: "TAC5xxx_fragment"
+    vendor: "Texas Instruments"
+  classification:
+    category: "Audio"
+    sub_category: "Codec"

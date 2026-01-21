@@ -1,0 +1,37 @@
+# TAC5xxx Family Board Requirements
+# Shared hardware constraints for TAC5xxx series
+iced_version: "0.2.0"
+
+board_requirements:
+  components:
+    - id: "C_VREF"
+      type: "capacitor"
+      value: 1.0
+      unit: "uF"
+      tolerance_percent: 20
+      pins: ["VREF"]
+      description: "Critical decoupling capacitor for VREF; affects wake-up time and noise performance."
+
+    - id: "C_DREG"
+      type: "capacitor"
+      value: 1.0
+      unit: "uF"
+      pins: ["DREG"]
+      description: "Digital regulator decoupling."
+
+  power_supplies:
+    - id: "AVDD"
+      voltage:
+        min: 1.65
+        typ: 3.3
+        max: 3.6
+        unit: "V"
+      pins: ["AVDD"]
+
+    - id: "IOVDD"
+      voltage:
+        min: 1.1
+        typ: 1.8
+        max: 3.6
+        unit: "V"
+      pins: ["IOVDD"]

@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://evoware.io/schemas/iced/modular-v0.2.0",
+  "title": "ICED Modular File Schema",
+  "description": "Schema for ICED modular files (base, module, fragment) that use extends, $ref, and merge directives",
+  "version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "iced_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "extends": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "number" },
+          { "type": "boolean" },
+          { "type": "string" }
+        ]
+      },
+      "description": "Device parameters for conditional features and template substitution"
+    },
+    "definitions": {
+      "type": "object"
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "metadata": { "$ref": "#/definitions/metadata_optional" },
+        "classification": { "$ref": "#/definitions/classification" },
+        "compatibility": { "type": "object" }
+      }
+    },
+    "interfaces": { "$ref": "#/definitions/array_or_merge" },
+    "power_stages": { "$ref": "#/definitions/array_or_merge" },
+    "pins": { "$ref": "#/definitions/pins_modular" },
+    "register_map": { "$ref": "#/definitions/register_map_modular" },
+    "functional_blocks": { "$ref": "#/definitions/array_or_merge" },
+    "power_management": { "type": "object" },
+    "specifications": { "type": "object" },
+    "sequences": { "$ref": "#/definitions/array_or_merge" },
+    "constraints": { "$ref": "#/definitions/array_or_merge" },
+    "registers": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/register" },
+      "description": "Fragment: standalone register list"
+    }
+  },
+  "definitions": {
+    "merge_directive": {
+      "type": "object",
+      "properties": {
+        "$append": { "type": "array" },
+        "$prepend": { "type": "array" },
+        "$replace": { "type": "array" }
+      },
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "array_or_merge": {
+      "oneOf": [
+        { "type": "array" },
+        { "$ref": "#/definitions/merge_directive" }
+      ]
+    },
+    "metadata_optional": {
+      "type": "object",
+      "properties": {
+        "part_number": { "type": "string" },
+        "vendor": { "type": "string" },
+        "vendor_id": { "type": "string" },
+        "family": { "type": "string" },
+        "variant": { "type": "string" },
+        "description": { "type": "string" },
+        "package": { "type": "object" },
+        "datasheet_reference": { "type": "object" }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "sub_category": { "type": "string" }
+      }
+    },
+    "pins_modular": {
+      "type": "object",
+      "properties": {
+        "total_count": { "type": "integer" },
+        "package_type": { "type": "string" },
+        "thermal_pad": { "type": "object" },
+        "pin_mapping": { "$ref": "#/definitions/array_or_merge" }
+      }
+    },
+    "register_map_modular": {
+      "type": "object",
+      "properties": {
+        "addressing": { "type": "object" },
+        "address_width_bits": { "type": "integer" },
+        "address_blocks": { "$ref": "#/definitions/array_or_merge" }
+      }
+    },
+    "register": {
+      "type": "object",
+      "required": ["name", "address"],
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "$ref": "#/definitions/hex_or_int" },
+        "width_bits": { "type": "integer" },
+        "access": { "type": "string" },
+        "reset_value": { "$ref": "#/definitions/hex_or_int" },
+        "description": { "type": "string" },
+        "reserved_bits": { "type": "string" },
+        "fields": { "type": "array" },
+        "$ref": { "type": "string" },
+        "when": { "type": "string" }
+      }
+    },
+    "hex_or_int": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "pattern": "^0x[0-9A-Fa-f]+$" }
+      ]
+    }
+  }
+}

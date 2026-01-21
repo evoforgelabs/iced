@@ -1,0 +1,73 @@
+# TAC5xxx ADC Stereo Module
+# ADC functional block for TAC5xxx family
+iced_version: "0.2.0"
+
+functional_blocks:
+  - id: "adc"
+    name: "Analog-to-Digital Converter"
+    type: "adc"
+    channels: 2
+    specifications:
+      - parameter: "resolution"
+        typ: 24
+        unit: "bit"
+      - parameter: "dynamic_range"
+        typ: 119
+        unit: "dB"
+        when: "performance_tier == 'high'"
+      - parameter: "dynamic_range"
+        typ: 105
+        unit: "dB"
+        when: "performance_tier == 'standard'"
+      - parameter: "snr"
+        typ: 119
+        unit: "dB"
+        when: "performance_tier == 'high'"
+      - parameter: "snr"
+        typ: 105
+        unit: "dB"
+        when: "performance_tier == 'standard'"
+      - parameter: "thd_n"
+        typ: -100
+        unit: "dB"
+        when: "performance_tier == 'high'"
+      - parameter: "thd_n"
+        typ: -95
+        unit: "dB"
+        when: "performance_tier == 'standard'"
+
+  - id: "micbias"
+    name: "Microphone Bias"
+    type: "amplifier"
+    specifications:
+      - parameter: "output_voltage"
+        values: [1.8, 2.5, 2.75]
+        unit: "V"
+      - parameter: "output_current"
+        max: 5
+        unit: "mA"
+
+interfaces:
+  $append:
+    - id: "pdm_mic"
+      name: "PDM Digital Microphone Interface"
+      type: "pdm"
+      role: "controller"
+      channels: 4
+      clock_frequency_mhz:
+        min: 0.768
+        max: 6.144
+      pins:
+        - signal: "PDM_CLK"
+          pin: "GPIO1"
+        - signal: "PDM_DATA"
+          pin: "GPIO2"
+
+register_map:
+  address_blocks:
+    $append:
+      - name: "ADC Configuration"
+        base_address: 0x50
+        page: 0
+        registers:
+          - $ref: "registers/adc_config.yml#/registers"

@@ -1,0 +1,256 @@
+# TAC5xxx Family Base Module
+# Common elements shared by all TAC5xxx audio codecs
+# Texas Instruments High-Performance Stereo Audio Codecs
+iced_version: "0.2.0"
+
+parameters:
+  performance_tier: "high"  # "high" (52xx) or "standard" (51xx)
+  adc_channels: 2
+  dac_channels: 0
+
+device:
+  metadata:
+    vendor: "Texas Instruments"
+    vendor_id: "TI"
+    family: "TAC5xxx"
+    package:
+      type: "VQFN"
+      pins: 24
+      pitch_mm: 0.5
+      dimensions:
+        length_mm: 4.0
+        width_mm: 4.0
+        height_mm: 0.9
+      thermal_pad: true
+      thermal_pad_connection: "GND"
+
+  classification:
+    application_domain:
+      - "Professional Audio"
+      - "Industrial"
+      - "Communications"
+
+interfaces:
+  - id: "i2c_control"
+    name: "I2C Control Interface"
+    type: "i2c"
+    role: "target"
+    addresses: [0x50, 0x51]
+    address_select_pin: "ADDR"
+    speed_modes:
+      - "standard"
+      - "fast"
+      - "fast_plus"
+    max_frequency_khz: 1000
+    pins:
+      - signal: "SCL"
+        pin: "SCL"
+      - signal: "SDA"
+        pin: "SDA"
+
+  - id: "spi_control"
+    name: "SPI Control Interface"
+    type: "spi"
+    role: "target"
+    mode: 0
+    max_frequency_mhz: 20
+    word_bits: 8
+    pins:
+      - signal: "SCLK"
+        pin: "SCL"
+      - signal: "MOSI"
+        pin: "SDA"
+      - signal: "MISO"
+        pin: "GPI1"
+      - signal: "CS"
+        pin: "GPO1"
+
+  - id: "audio_serial"
+    name: "Audio Serial Interface"
+    type: "audio_serial"
+    role: "target"
+    formats:
+      - "i2s"
+      - "left_justified"
+      - "tdm"
+    word_lengths: [16, 20, 24, 32]
+    tdm_slots: 32
+    pins:
+      - signal: "BCLK"
+        pin: "BCLK"
+      - signal: "FSYNC"
+        pin: "FSYNC"
+
+pins:
+  total_count: 28
+  package_type: "VQFN-24"
+  thermal_pad:
+    connection: "GND"
+    pin: 25
+  pin_mapping:
+    # Power
+    - { pin: 1, signal: "DREG", type: "POWER" }
+    - { pin: 6, signal: "IOVDD", type: "POWER" }
+    - { pin: 23, signal: "AVDD", type: "POWER" }
+    
+    # Ground (Virtual + Pad)
+    - { pin: 25, signal: "VSS_PAD", type: "GND" }
+    - { pin: 101, signal: "VSS_A1", type: "GND" }
+    - { pin: 102, signal: "VSS_A2", type: "GND" }
+    - { pin: 103, signal: "VSS_A3", type: "GND" }
+    - { pin: 104, signal: "VSS_A4", type: "GND" }
+
+    # Digital
+    - { pin: 2, signal: "BCLK", type: "DIGITAL", direction: "BIDIR" }
+    - { pin: 3, signal: "FSYNC", type: "DIGITAL", direction: "BIDIR" }
+    - { pin: 4, signal: "DOUT", type: "DIGITAL", direction: "OUTPUT" }
+    - { pin: 5, signal: "DIN", type: "DIGITAL", direction: "INPUT" }
+    - { pin: 7, signal: "SCL", type: "DIGITAL", direction: "INPUT" }
+    - { pin: 8, signal: "SDA", type: "DIGITAL", direction: "BIDIR" }
+    - { pin: 9, signal: "GPIO1", type: "DIGITAL", direction: "BIDIR" }
+    - { pin: 10, signal: "GPIO2", type: "DIGITAL", direction: "BIDIR" }
+    - { pin: 11, signal: "GPO1", type: "DIGITAL", direction: "OUTPUT" }
+    - { pin: 12, signal: "GPI1", type: "DIGITAL", direction: "INPUT" }
+    
+    # Analog
+    - { pin: 13, signal: "ADDR", type: "ANALOG", direction: "INPUT" }
+    - { pin: 14, signal: "MICBIAS", type: "ANALOG", direction: "OUTPUT" }
+    - { pin: 15, signal: "IN1P", type: "ANALOG", direction: "INPUT" }
+    - { pin: 16, signal: "IN1M", type: "ANALOG", direction: "INPUT" }
+    - { pin: 17, signal: "IN2P", type: "ANALOG", direction: "INPUT" }
+    - { pin: 18, signal: "IN2M", type: "ANALOG", direction: "INPUT" }
+    - { pin: 19, signal: "OUT1M", type: "ANALOG", direction: "OUTPUT" }
+    - { pin: 20, signal: "OUT1P", type: "ANALOG", direction: "OUTPUT" }
+    - { pin: 21, signal: "OUT2P", type: "ANALOG", direction: "OUTPUT" }
+    - { pin: 22, signal: "OUT2M", type: "ANALOG", direction: "OUTPUT" }
+    - { pin: 24, signal: "VREF", type: "ANALOG", direction: "OUTPUT" }
+
+power_management:
+  supply_domains:
+    - id: "avdd"
+      name: "Analog Supply"
+      voltage:
+        typ: 3.3
+        min: 1.65
+        max: 3.6
+        unit: "V"
+    - id: "iovdd"
+      name: "Digital I/O Supply"
+      voltage:
+        typ: 3.3
+        min: 1.65
+        max: 3.6
+        unit: "V"
+    - id: "dreg"
+      name: "Internal Digital Regulator"
+      voltage:
+        typ: 1.0
+        unit: "V"
+      internal: true
+
+  power_modes:
+    - id: "active"
+      name: "Active Mode"
+      description: "Normal operation"
+    - id: "sleep"
+      name: "Sleep Mode"
+      description: "Low power standby"
+      entry_sequence: "sleep_entry"
+      exit_sequence: "sleep_exit"
+    - id: "power_down"
+      name: "Power Down"
+      description: "Hardware power down via nPD pin"
+      entry_sequence: "power_down"
+
+register_map:
+  addressing:
+    address_width_bits: 8
+    data_width_bits: 8
+    access_method: "i2c_spi"
+    byte_order: "big_endian"
+
+  address_range:
+    start: 0x00
+    end: 0xFF
+    description: "8-bit address space, page-based access"
+
+  address_blocks:
+    - name: "page_control"
+      base_address: 0x00
+      description: "Page selection and device control"
+      registers:
+        - name: "PAGE_SEL"
+          address: 0x00
+          width_bits: 8
+          access: rw
+          reset_value: 0x00
+          description: "Page Select Register"
+          fields:
+            - name: "PAGE"
+              bits: "7:0"
+              access: rw
+              reset_value: 0x00
+              description: "Active register page"
+              enumeration:
+                - value: 0
+                  name: "PAGE0"
+                  description: "Control registers"
+                - value: 1
+                  name: "PAGE1"
+                  description: "Coefficients page 1"
+        - name: "SW_RESET"
+          address: 0x01
+          width_bits: 8
+          access: rw
+          reset_value: 0x00
+          description: "Software Reset"
+          fields:
+            - name: "SW_RST"
+              bits: "0"
+              access: rw
+              reset_value: 0
+              description: "Write 1 to trigger software reset"
+
+sequences:
+  - id: "power_up"
+    name: "Power-Up Sequence"
+    type: "initialization"
+    description: "Standard power-up initialization"
+    steps:
+      - step: 1
+        type: "wait"
+        description: "Wait for power supply stabilization"
+        duration_ms: 10
+
+      - step: 2
+        type: "pin_assert"
+        description: "Release power down"
+        pin: "nPD"
+        state: "high"
+
+      - step: 3
+        type: "wait"
+        description: "Wait for internal reset"
+        duration_ms: 1
+
+      - step: 4
+        type: "register_write"
+        description: "Select page 0"
+        register: "PAGE_SEL"
+        value: 0x00
+
+  - id: "software_reset"
+    name: "Software Reset Sequence"
+    type: "reset"
+    description: "Soft reset via register write"
+    steps:
+      - step: 1
+        type: "register_write"
+        description: "Trigger software reset"
+        register: "SW_RESET"
+        value: 0x01
+
+      - step: 2
+        type: "wait"
+        description: "Wait for reset completion"
+        duration_ms: 1

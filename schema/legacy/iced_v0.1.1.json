@@ -1,9 +1,9 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://evoware.io/schemas/iced/v0.1",
+  "$id": "https://evoware.io/schemas/iced/v0.1.1",
   "title": "ICED - IC Evaluation Configuration & Description",
   "description": "Domain-Specific Language for IC evaluation and configuration",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "object",
   "required": [
     "iced_version",
@@ -13,7 +13,7 @@
     "iced_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "description": "ICED specification version (e.g., 0.1.0)"
+      "description": "ICED specification version (e.g., 0.1.1)"
     },
     "imports": {
       "type": "array",
@@ -205,6 +205,28 @@
         }
       }
     },
+    "overlay_selector": {
+      "type": "object",
+      "description": "Specifies which register/field value activates this overlay interpretation",
+      "required": ["register", "value"],
+      "properties": {
+        "register": {
+          "type": "string",
+          "description": "Name of register that controls overlay selection"
+        },
+        "field": {
+          "type": "string",
+          "description": "Name of field within register (optional, defaults to whole register)"
+        },
+        "value": {
+          "oneOf": [
+            {"type": "integer"},
+            {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
+          ],
+          "description": "Value that activates this overlay"
+        }
+      }
+    },
     "address_block": {
       "type": "object",
       "required": ["name", "base_address"],
@@ -227,6 +249,14 @@
         },
         "description": {
           "type": "string"
+        },
+        "overlay_group": {
+          "type": "string",
+          "description": "Groups address blocks that share the same physical address space. Blocks in the same overlay_group may have overlapping addresses.",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "overlay_selector": {
+          "$ref": "#/definitions/overlay_selector"
         },
         "registers": {
           "type": "array",
@@ -304,6 +334,11 @@
           "type": "string",
           "enum": ["R", "W", "RW", "RC", "RW1C", "RW1S", "W1C", "W1S", "RO", "WO"]
         },
+        "hw_access": {
+          "type": "string",
+          "enum": ["R", "W", "RW", "RO", "WO", "NA"],
+          "description": "Hardware access mode (how hardware can access this field)"
+        },
         "reset_value": {
           "oneOf": [
             {"type": "integer"},
@@ -330,7 +365,7 @@
             "enum": ["SELF_CLEARING", "VOLATILE", "RESERVED", "STICKY"]
           }
         },
-        "enum_values": {
+        "enums": {
           "type": "array",
           "items": {
             "type": "object",

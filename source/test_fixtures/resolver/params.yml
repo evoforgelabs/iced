@@ -1,0 +1,24 @@
+iced_version: "0.2.0"
+
+parameters:
+  num_channels: 2
+  tier: "high"
+
+device:
+  metadata:
+    part_number: "PARAM001"
+
+specs:
+  - name: "always_included"
+    value: 100
+
+  - name: "high_only"
+    value: 200
+    when: "tier == 'high'"
+
+  - name: "standard_only"
+    value: 50
+    when: "tier == 'standard'"
+
+  - name: "channel_count"
+    value: "$num_channels"

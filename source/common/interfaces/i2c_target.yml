@@ -1,0 +1,40 @@
+# Common I2C Target Interface Module
+# Reusable across any device that acts as an I2C target/slave
+iced_version: "0.2.0"
+
+# This is a module file - meant to be referenced via $ref
+# Example: $ref: "../../common/interfaces/i2c_target.yml#/interface"
+
+interface:
+  type: "i2c"
+  role: "target"
+  
+  # Default parameters - override via $ref merge
+  parameters:
+    addresses: []           # 7-bit addresses, e.g. [0x50, 0x51]
+    speed_modes:
+      - "standard"          # 100 kHz
+      - "fast"              # 400 kHz
+    max_frequency_khz: 400
+    
+    # Protocol details
+    addressing_mode: "7-bit"
+    clock_stretching: true
+    
+    # Optional features
+    general_call_support: false
+    crc_support: false
+    crc_polynomial: null    # e.g. "x^8 + x^2 + x + 1" (CRC-8)
+    
+  pins: []                  # Override to specify SCL/SDA pins
+  
+  # Timing specifications (typical values, override as needed)
+  timing:
+    t_hd_sta:               # Hold time START condition
+      min: 4.0
+      unit: "us"
+      mode: "standard"
+    t_su_sto:               # Setup time STOP condition
+      min: 4.0
+      unit: "us"
+      mode: "standard"
